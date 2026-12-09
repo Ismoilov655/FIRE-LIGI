@@ -102,6 +102,16 @@
   --shadow:0 0 0 1px rgba(255,110,190,.08) inset,0 14px 40px rgba(0,0,0,.45);
   --shadow-lg:0 0 0 1px rgba(255,110,190,.14) inset,0 26px 70px rgba(0,0,0,.6),0 0 40px rgba(255,79,163,.10);
 }
+
+/* ---- seasonal palettes (Season.init sets <html data-season="winter|ny">): tokens only, no overlays ---- */
+:root[data-season="winter"]:not([data-theme="dark"]){--bg:#EAF1F8;--bg-2:#DDE9F6;--ink:#12204A;--ink-2:#4A5A86;--ink-3:#8793B4;--glass:rgba(255,255,255,.8);--glass-2:rgba(255,255,255,.84);--face:#F6FAFE;--line:rgba(18,32,74,.12);--accent:#2A63C9;--accent-2:#2FA3B8;--accent-soft:rgba(42,99,201,.10);--shadow:0 1px 0 rgba(255,255,255,.7) inset,0 12px 34px rgba(30,70,140,.13);--shadow-lg:0 1px 0 rgba(255,255,255,.8) inset,0 24px 60px rgba(30,70,140,.22);}
+:root[data-season="winter"][data-theme="dark"]{--bg:#060B18;--bg-2:#0D1B36;--ink:#EAF3FF;--ink-2:#A9BBDA;--ink-3:#71839F;--glass:rgba(13,27,54,.78);--glass-2:rgba(18,34,66,.78);--face:#12244A;--stroke:rgba(140,200,255,.22);--accent:#7CC4FF;--accent-2:#B9E6FF;--accent-soft:rgba(124,196,255,.14);--accent-ink:#03111F;--glow:0 0 18px rgba(124,196,255,.4);--shadow:0 0 0 1px rgba(140,200,255,.08) inset,0 14px 40px rgba(0,0,0,.45);--shadow-lg:0 0 0 1px rgba(140,200,255,.14) inset,0 26px 70px rgba(0,0,0,.6),0 0 40px rgba(124,196,255,.10);}
+:root[data-season="ny"]:not([data-theme="dark"]){--bg:#FBF3EA;--bg-2:#F6E1D8;--ink:#2B1216;--ink-2:#6B4A4F;--ink-3:#A08A8C;--glass:rgba(255,255,255,.8);--glass-2:rgba(255,255,255,.84);--face:#FFF8F2;--line:rgba(43,18,22,.12);--accent:#C8102E;--accent-2:#B8860B;--accent-soft:rgba(200,16,46,.09);--seal:#C8102E;--shadow:0 1px 0 rgba(255,255,255,.7) inset,0 12px 34px rgba(140,40,40,.12);--shadow-lg:0 1px 0 rgba(255,255,255,.8) inset,0 24px 60px rgba(140,40,40,.2);}
+:root[data-season="ny"][data-theme="dark"]{--bg:#12060A;--bg-2:#2A0B14;--ink:#FFF1E6;--ink-2:#D3B3A8;--ink-3:#9A7D78;--glass:rgba(44,15,24,.78);--glass-2:rgba(56,20,30,.78);--face:#34121C;--stroke:rgba(242,193,78,.22);--accent:#FF5468;--accent-2:#F2C14E;--accent-soft:rgba(255,84,104,.14);--accent-ink:#2A0610;--seal:#E0243C;--glow:0 0 18px rgba(255,84,104,.42);--shadow:0 0 0 1px rgba(242,193,78,.08) inset,0 14px 40px rgba(0,0,0,.45);--shadow-lg:0 0 0 1px rgba(242,193,78,.14) inset,0 26px 70px rgba(0,0,0,.6),0 0 40px rgba(255,84,104,.10);}
+html[data-season] .bg-deco::before{content:"";position:absolute;inset:0;opacity:.10;-webkit-mask-image:linear-gradient(#000 0,transparent 55vh);mask-image:linear-gradient(#000 0,transparent 55vh);}
+html[data-season="winter"] .bg-deco::before{background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='40'%20height='20'%20fill='none'%20stroke='%234A78C8'%20stroke-width='1'%3E%3Ccircle%20cx='20'%20cy='20'%20r='18'/%3E%3Ccircle%20cx='20'%20cy='20'%20r='12'/%3E%3Ccircle%20cx='20'%20cy='20'%20r='6'/%3E%3Ccircle%20cx='0'%20cy='10'%20r='18'/%3E%3Ccircle%20cx='0'%20cy='10'%20r='12'/%3E%3Ccircle%20cx='0'%20cy='10'%20r='6'/%3E%3Ccircle%20cx='40'%20cy='10'%20r='18'/%3E%3Ccircle%20cx='40'%20cy='10'%20r='12'/%3E%3Ccircle%20cx='40'%20cy='10'%20r='6'/%3E%3C/svg%3E") 0 0/40px 20px;}
+html[data-season="ny"] .bg-deco::before{background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='40'%20height='40'%20fill='none'%20stroke='%23C9962B'%20stroke-width='1'%3E%3Ccircle%20cx='0'%20cy='0'%20r='20'/%3E%3Ccircle%20cx='40'%20cy='0'%20r='20'/%3E%3Ccircle%20cx='0'%20cy='40'%20r='20'/%3E%3Ccircle%20cx='40'%20cy='40'%20r='20'/%3E%3Ccircle%20cx='20'%20cy='20'%20r='20'/%3E%3C/svg%3E") 0 0/40px 40px;opacity:.16;}
+:root[data-theme="dark"][data-season] .bg-deco::before{opacity:.16;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html{-webkit-text-size-adjust:100%;}
 body{margin:0;min-height:100vh;font-family:var(--font-ui);font-size:15px;line-height:1.5;color:var(--ink);background:var(--bg);transition:background .4s,color .4s;}
@@ -112,6 +122,10 @@ button{-webkit-appearance:none;appearance:none;}
 
 /* ---- background layers: all behind content and never take clicks ---- */
 #sakura{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;}
+
+/* ---- seasonal look (Season module): snow canvas + small badges; never covers content ---- */
+.ss-pill{display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:1px 9px;border-radius:99px;font-size:11.5px;font-weight:700;line-height:1.6;background:var(--accent-soft);color:var(--accent);width:max-content;max-width:100%;}
+html[data-season="ny"] .ss-pill{border-radius:4px;background:var(--seal);color:#fff;padding:1px 9px;font-family:var(--font-jp);letter-spacing:.02em;}
 .bg-deco{position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
     radial-gradient(900px 560px at 8% -6%,var(--accent-soft),transparent 65%),
@@ -633,6 +647,12 @@ body.inquiz main{padding-bottom:104px;}
 .pt-arm.l{transform-origin:60px 142px;transform:rotate(14deg);}.pt-arm.r{transform-origin:140px 142px;transform:rotate(-14deg);}
 .pt-eyes{transition:transform .5s cubic-bezier(.3,1.3,.5,1);}
 .pt-blink{animation:pt-bl 4.2s infinite;transform-origin:100px 96px;}@keyframes pt-bl{0%,94%,100%{transform:scaleY(1);}97%{transform:scaleY(.08);}}
+.pt-sf{fill:#DCEBFF;stroke:#9DBFEA;stroke-width:.7;opacity:0;animation:pt-sfa 5s linear infinite;}@keyframes pt-sfa{0%{opacity:0;transform:translateY(0);}12%{opacity:.95;}85%{opacity:.9;}100%{opacity:0;transform:translateY(196px);}}
+.pt-sfb{fill:#fff;stroke:#7FA6E6;stroke-width:1;opacity:0;animation:pt-sfa 2.2s linear infinite;}
+.pt-pop{transform-box:fill-box;transform-origin:50% 100%;animation:pt-pp .5s cubic-bezier(.3,1.5,.5,1) both;}@keyframes pt-pp{0%{opacity:0;transform:scale(.1);}100%{opacity:1;transform:scale(1);}}
+.pt-puff{fill:#fff;stroke:#9DBFEA;stroke-width:.8;opacity:0;animation:pt-pf 1.2s ease-out infinite;}@keyframes pt-pf{0%{opacity:.9;transform:translate(0,0) scale(.5);}100%{opacity:0;transform:translate(16px,-16px) scale(1.5);}}
+.pt-body.catch .pt-head{transform:rotate(-6deg) translateY(-2px);}.pt-body.catch .pt-arm.l{transform:rotate(105deg);}.pt-body.catch .pt-arm.r{transform:rotate(-105deg);}
+@media (prefers-reduced-motion:reduce){.pt-sf,.pt-sfb,.pt-puff{animation:none;opacity:0;}}
 .pt-glow{animation:pt-gw 2.4s ease-in-out infinite;}@keyframes pt-gw{50%{opacity:.55;}}
 .pt-jet{opacity:0;transform-origin:100px 205px;}
 .pt-body.jump{animation:pt-jp .9s cubic-bezier(.3,.1,.4,1) 1;}@keyframes pt-jp{45%{transform:translateY(-34px);}}
@@ -1543,6 +1563,42 @@ function bindSearch(root, id, onQuery) {
 /* =====================================================================
    SAKURA (HTML5 canvas, behind everything, never takes clicks)
    ===================================================================== */
+/* =====================================================================
+   SEASON — look chosen from the date. Snow = the sakura canvas draws flakes instead of petals (Dec – 20 Feb).
+   Dec 1 – Jan 7: garland of lights; Jan 8 – Feb 20: icicles + frost. Nothing here catches clicks.
+   ===================================================================== */
+const Season = {
+  kind() {
+    const d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+    if (m === 12 && day === 31) return "eve";
+    if (m === 12) return "xmas";
+    if (m === 1 && day <= 7) return "ny";
+    if ((m === 1 && day > 7) || (m === 2 && day <= 20)) return "winter";
+    return "";
+  },
+  snow() { return !!this.kind(); },
+  daysLeft() { const d = new Date(), n = new Date(d.getFullYear() + 1, 0, 1); return Math.ceil((n - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); },
+  L: {
+    uz: { xmas: n => `❄️ Yangi yilgacha ${n} kun`, eve: "🔔 良いお年を! Bugun — yilning oxirgi kuni", ny: "🎍 あけましておめでとう 2027!", winter: "❄️ 冬 — qish" },
+    ru: { xmas: n => `❄️ До Нового года ${n} дн.`, eve: "🔔 良いお年を! Сегодня последний день года", ny: "🎍 あけましておめでとう 2027!", winter: "❄️ 冬 — зима" }
+  },
+  say: {
+    uz: { xmas: "Yangi yil yaqinlashyapti! ❄️", eve: "良いお年を! Yangi yilingiz muborak bo'lsin!", ny: "あけましておめでとう! Yangi yil muborak!", winter: "Brr, sovuq! Kanji bilan isinamiz." },
+    ru: { xmas: "Новый год уже близко! ❄️", eve: "良いお年を! С наступающим!", ny: "あけましておめでとう! С Новым годом!", winter: "Бр-р, холодно! Согреемся кандзи." }
+  },
+  line() { const k = this.kind(); return k ? (this.say[lang] || this.say.uz)[k] : ""; },
+  pill() {
+    const k = this.kind(), b = document.querySelector(".brand"); if (!b) return;
+    let el = b.querySelector(".ss-pill"); if (!k) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement("span"); el.className = "ss-pill"; b.appendChild(el); }
+    const v = (this.L[lang] || this.L.uz)[k]; el.textContent = typeof v === "function" ? v(this.daysLeft()) : v;
+  },
+  init() {
+    const k = this.kind(), h = document.documentElement;
+    if (k) h.setAttribute("data-season", k === "eve" || k === "ny" ? "ny" : "winter"); else h.removeAttribute("data-season");
+    this.pill();
+  }
+};
 (function sakura() {
   const cv = document.getElementById("sakura"); if (!cv) return;
   const ctx = cv.getContext("2d"); if (!ctx) return;
@@ -1556,8 +1612,20 @@ function bindSearch(root, id, onQuery) {
   function size() {
     DPR = 1;
     W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    const n = clamp(Math.round(W * H / 70000), 10, 24);
+    const n = clamp(Math.round(W * H / 70000), 10, 24) + (Season.snow() ? 6 : 0);
     while (ps.length < n) ps.push(make(false)); ps.length = n;
+  }
+  function flake(p, dark) {
+    ctx.save(); ctx.translate(p.x + Math.sin(p.ph) * p.sw, p.y); ctx.rotate(p.a); ctx.globalAlpha = Math.min(1, p.al + .15);
+    const s = p.s * .9; ctx.strokeStyle = dark ? "#EAF6FF" : "#7FA6E6"; ctx.lineWidth = Math.max(1, s / 6); ctx.lineCap = "round";
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      ctx.save(); ctx.rotate(i * Math.PI / 3);
+      ctx.moveTo(0, 0); ctx.lineTo(0, -s);
+      ctx.moveTo(0, -s * .55); ctx.lineTo(s * .3, -s * .8); ctx.moveTo(0, -s * .55); ctx.lineTo(-s * .3, -s * .8);
+      ctx.restore();
+    }
+    ctx.stroke(); ctx.restore();
   }
   function petal(p, dark) {
     ctx.save(); ctx.translate(p.x + Math.sin(p.ph) * p.sw, p.y); ctx.rotate(p.a); ctx.scale(1, .78 + .22 * Math.cos(p.ph * 1.3)); ctx.globalAlpha = p.al;
@@ -1574,12 +1642,12 @@ function bindSearch(root, id, onQuery) {
     raf = requestAnimationFrame(frame);
     if (now - last < 32) return;                       // ~30 fps is plenty for drifting petals
     const dt = Math.min(.06, (now - last) / 1000 || .033); last = now;
-    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    const dark = document.documentElement.getAttribute("data-theme") === "dark", snow = Season.snow();
     ctx.clearRect(0, 0, W, H);
     ps.forEach(p => {
       p.y += p.vy * dt; p.x += p.vx * dt; p.a += p.va * dt; p.ph += dt * 1.1;
       if (p.y > H + 24 || p.x > W + 60 || p.x < -60) Object.assign(p, make(true));
-      petal(p, dark);
+      (snow ? flake : petal)(p, dark);
     });
   }
   size(); addEventListener("resize", debounce(size, 200));
@@ -2969,7 +3037,7 @@ const PET_LINES = {
     combo: n => `${n} ta ketma-ket to'g'ri!`, endGood: "Ajoyib natija!", endBad: "Hechqisi yo'q, yana urinamiz.",
     jump: "Hop! Zo'r kun bo'ldi!", look1: "Nima bor u yerda?", look2: "Mana bu yoqda ham bor!", wow: "Voy! Bu yangi kanji-ku!",
     cross: "Tayyorman! Boshlaymizmi?", think: "Hmm… bu kanji qanday o'qilardi?", clap: "Barakalla! Qarsak sizga!", yawn: "Aaah… sal charchadim.",
-    shake: "Yo'q, yo'q, bu emas!", tremble: "Brr… sovuq-ku!", wink: "Sirimni aytmayman.",
+    shake: "Yo'q, yo'q, bu emas!", tremble: "Brr… sovuq-ku!", wink: "Sirimni aytmayman.", catch: "Qor yog'yapti! Ushlab olay-chi ❄️", snowman: "Qorbobo yasadim! ⛄", snowkuro: "Men qorbobo bo'lib qoldim! ⛄", newyear: "お年玉! Yangi yil muborak!",
     furiLbl: "Furigana (Kanji bo'limi)", furiOn: "Ko'rsatilmoqda", furiOff: "Yashirilgan", petLbl: "Robot Kuro", petOn: "Ko'rsatilmoqda", petOffTxt: "Yashirilgan", petTgl: "Robotni yashirish / ko'rsatish"
   },
   ru: {
@@ -2979,10 +3047,11 @@ const PET_LINES = {
     combo: n => `${n} верных подряд!`, endGood: "Отличный результат!", endBad: "Ничего, попробуем ещё раз.",
     jump: "Оп! Отличный день!", look1: "Что там такое?", look2: "И здесь тоже есть!", wow: "Ого! Это новый кандзи!",
     cross: "Я готов! Начнём?", think: "Хм… как же читался этот кандзи?", clap: "Молодец! Аплодисменты тебе!", yawn: "Аааа… немного устал.",
-    shake: "Нет-нет, это не то!", tremble: "Бр-р… холодно!", wink: "Я никому не скажу.",
+    shake: "Нет-нет, это не то!", tremble: "Бр-р… холодно!", wink: "Я никому не скажу.", catch: "Идёт снег! Поймаю ❄️", snowman: "Я слепил снеговика! ⛄", snowkuro: "Я стал снеговиком! ⛄", newyear: "お年玉! С Новым годом!",
     furiLbl: "Фуригана (раздел Кандзи)", furiOn: "Показана", furiOff: "Скрыта", petLbl: "Робот Куро", petOn: "Показан", petOffTxt: "Скрыт", petTgl: "Скрыть / показать робота"
   }
 };
+
 const ptPick = a => a[Math.floor(Math.random() * a.length)];
 const pl = (k, ...a) => { const v = (PET_LINES[lang] || PET_LINES.uz)[k]; return typeof v === "function" ? v(...a) : v; };
 
@@ -3016,7 +3085,7 @@ const PET_SVG = `<svg viewBox="0 0 200 220" aria-hidden="true" focusable="false"
   <g class="pt-arm l"><rect x="48" y="138" width="20" height="44" rx="10" fill="url(#ptW)"/></g>
   <g class="pt-arm r"><rect x="132" y="138" width="20" height="44" rx="10" fill="url(#ptW)"/></g>
 </g></g>
-<g class="pt-parts"></g></svg>`;
+<g class="pt-parts"></g><g class="pt-snowfall"></g><g class="pt-tmp"></g></svg>`;
 
 const ptEye = (x, y, rx, ry) => `<ellipse cx="${x}" cy="${y}" rx="${rx + 4}" ry="${ry + 4}" fill="#3FA9FF" opacity=".45" filter="url(#ptBlur)"/><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#ptE)"/><ellipse cx="${x - 2}" cy="${y - ry * .4}" rx="${rx * .38}" ry="${ry * .3}" fill="#fff" opacity=".85"/>`;
 const ptArc = (cx, cy, w, up) => { const d = `M${cx - w} ${cy + (up ? 5 : -5)} Q${cx} ${cy + (up ? -9 : 9)} ${cx + w} ${cy + (up ? 5 : -5)}`; return `<path d="${d}" stroke="#7FC4FF" stroke-width="5.5" fill="none" stroke-linecap="round" filter="url(#ptSoft)"/><path d="${d}" stroke="#D8F0FF" stroke-width="2.4" fill="none" stroke-linecap="round"/>`; };
@@ -3043,6 +3112,30 @@ const PT_ACT = {
   shake: { cls: "shake", ms: 1600 }, tremble: { cls: "tremble", ms: 1000 }, wink: { mood: "wink", ms: 1500 }
 };
 
+
+/* ---- seasonal look for Kuro: hat + scarf + falling snow, and extra winter actions (only while Season.kind() is set) ---- */
+const PT_SNOWFALL = [[24, 0], [58, 1.3], [92, 2.4], [126, 0.7], [160, 1.9], [182, 3.1], [40, 2.8]].map(([x, d], i) => `<circle class="pt-sf" cx="${x}" cy="8" r="${i % 3 === 0 ? 2.8 : 2}" style="animation-delay:${d}s;animation-duration:${4.2 + (i % 4) * .7}s"/>`).join("");
+const ptSeasonGear = () => {
+  const k = Season.kind(), fest = k === "xmas" || k === "eve" || k === "ny", c = fest ? "#D7263D" : "#2A63C9", c2 = fest ? "#FF8A99" : "#8DB7FF";
+  const scarf = `<g class="pt-seas"><path d="M56 138 Q100 160 144 138 L148 154 Q100 176 52 154Z" fill="${c}"/><path d="M60 146 Q100 167 140 146" stroke="${c2}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/><g transform="rotate(8 126 156)"><rect x="118" y="152" width="17" height="36" rx="6" fill="${c}"/><rect x="118" y="168" width="17" height="4" fill="${c2}"/><rect x="118" y="178" width="17" height="4" fill="${c2}"/></g></g>`;
+  const hat = fest
+    ? `<g class="pt-seas"><path d="M54 66 C54 36 80 14 110 18 C132 21 148 34 154 54 L152 68 Q104 54 54 66Z" fill="#D7263D"/><path d="M50 68 Q102 52 156 68 Q160 80 152 82 Q102 66 54 82 Q46 80 50 68Z" fill="#F7FAFF"/><circle cx="156" cy="56" r="9" fill="#F7FAFF"/></g>`
+    : `<g class="pt-seas"><path d="M50 76 Q50 30 102 28 Q152 30 152 76Z" fill="#2A63C9"/><path d="M60 52 Q102 40 144 52 M56 62 Q102 50 148 62" stroke="#8DB7FF" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><rect x="46" y="66" width="110" height="18" rx="9" fill="#EAF3FF"/><circle cx="102" cy="24" r="10" fill="#F7FAFF"/><ellipse cx="80" cy="36" rx="12" ry="4.5" fill="#fff" opacity=".95"/></g>`;
+  return { scarf, hat };
+};
+const PT_SEAS = {
+  catch: { mood: "happy", cls: "catch", eyes: "translate(0,-7px)", ms: 3000,
+    tmp: [30, 62, 96, 130, 164].map((x, i) => `<circle class="pt-sfb" cx="${x}" cy="4" r="3.6" style="animation-delay:${i * .35}s"/>`).join("") },
+  snowman: { mood: "happy", cls: "clap", ms: 3400,
+    tmp: `<g class="pt-pop" style="animation-delay:0s"><circle cx="30" cy="192" r="17" fill="#F7FAFF" stroke="#BCD3F2"/></g><g class="pt-pop" style="animation-delay:.5s"><circle cx="30" cy="170" r="12.5" fill="#F7FAFF" stroke="#BCD3F2"/><circle cx="30" cy="168" r="1.6" fill="#2A2F55"/><circle cx="30" cy="174" r="1.6" fill="#2A2F55"/></g><g class="pt-pop" style="animation-delay:1s"><circle cx="30" cy="152" r="9.5" fill="#F7FAFF" stroke="#BCD3F2"/><circle cx="27" cy="150" r="1.4" fill="#2A2F55"/><circle cx="33" cy="150" r="1.4" fill="#2A2F55"/><path d="M30 153 L40 155 L30 157Z" fill="#FF8A2A"/><rect x="22" y="140" width="16" height="6" rx="1" fill="#2A2F55"/></g>` },
+  snowkuro: { mood: "happy", ms: 3800,
+    head: `<g class="pt-t pt-pop" style="animation-delay:0s"><ellipse cx="100" cy="46" rx="34" ry="6" fill="#1B1B28"/><rect x="76" y="10" width="48" height="36" fill="#1B1B28"/><ellipse cx="100" cy="10" rx="24" ry="5" fill="#2A2A3C"/><rect x="76" y="34" width="48" height="7" fill="#D7263D"/></g><g class="pt-t pt-pop" style="animation-delay:.25s"><path d="M97 106 L136 112 L97 118Z" fill="#FF8A2A"/><path d="M97 106 L136 112 L112 108Z" fill="#FFB067" opacity=".7"/></g><g class="pt-t" fill="#BFE5FF"><circle cx="78" cy="124" r="2.2"/><circle cx="88" cy="129" r="2.2"/><circle cx="100" cy="131" r="2.2"/><circle cx="112" cy="129" r="2.2"/><circle cx="122" cy="124" r="2.2"/></g>`,
+    body: `<g class="pt-t pt-pop" style="animation-delay:.5s"><circle cx="100" cy="182" r="3.2" fill="#20243F"/><circle cx="100" cy="193" r="3.2" fill="#20243F"/></g>` },
+  cold: { cls: "tremble", ms: 1900, say: "tremble",
+    tmp: [0, 1, 2].map(i => `<circle class="pt-puff" cx="${146 + i * 4}" cy="112" r="${4 + i}" style="animation-delay:${i * .45}s"/>`).join("") },
+  newyear: { mood: "happy", cls: "jump", ms: 2400,
+    tmp: `<g class="pt-pop"><rect x="146" y="150" width="30" height="42" rx="4" fill="#C8102E"/><rect x="146" y="150" width="30" height="11" rx="4" fill="#E0243C"/><circle cx="161" cy="173" r="7" fill="#F2C14E"/><path d="M161 169 v8 M157 173 h8" stroke="#C8102E" stroke-width="1.6"/></g><path class="pt-spark" d="M184 142 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z" fill="#F2C14E"/><path class="pt-spark" style="animation-delay:.5s" d="M132 150 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#F2C14E"/>` }
+};
 const Pet = {
   el: null, mood: "normal", busy: false, sleeping: false, combo: 0, lastAct: "", bt: null, greeted: false,
   q(s) { return this.el.querySelector(s); },
@@ -3054,6 +3147,7 @@ const Pet = {
     document.body.appendChild(d); this.el = d;
     d.onclick = () => this.tap();
     d.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.tap(); } };
+    if (Season.kind()) { const g = ptSeasonGear(), hd = this.q(".pt-head"); hd.insertAdjacentHTML("beforebegin", g.scarf); hd.insertAdjacentHTML("beforeend", g.hat); this.q(".pt-snowfall").innerHTML = PT_SNOWFALL; }
     this.setMood("normal"); this.level();
     setInterval(() => this.idle(), 9000);
     this.refresh();
@@ -3085,15 +3179,18 @@ const Pet = {
   },
   act(name, say) {                              // one named animation; ignored while another one runs
     if (this.busy || S.petOff) return;
-    const sp = PT_ACT[name]; if (!sp) return;
+    const sp = PT_ACT[name] || (Season.kind() ? PT_SEAS[name] : null); if (!sp) return;
     this.busy = true; this.lastAct = name;
     const b = this.q(".pt-body");
     this.setMood(sp.mood || "normal");
     if (sp.cls) b.classList.add(sp.cls);
+    if (sp.head) this.q(".pt-head").insertAdjacentHTML("beforeend", sp.head);
+    if (sp.body) b.insertAdjacentHTML("beforeend", sp.body);
+    if (sp.tmp) this.q(".pt-tmp").innerHTML = sp.tmp;
     if (sp.eyes) this.q(".pt-eyes").style.transform = sp.eyes;
     const line = say === undefined ? pl(sp.say || name) : say;
     if (line) this.say(line, say !== undefined);
-    setTimeout(() => { if (sp.cls) b.classList.remove(sp.cls); this.busy = false; this.setMood("normal"); }, sp.ms);
+    setTimeout(() => { if (sp.cls) b.classList.remove(sp.cls); this.el.querySelectorAll(".pt-t").forEach(n => n.remove()); this.q(".pt-tmp").innerHTML = ""; this.busy = false; this.setMood("normal"); }, sp.ms);
   },
   flash(mood, ms, line) {                       // quick mood change (answer reactions)
     if (this.busy || S.petOff) return;
@@ -3103,16 +3200,19 @@ const Pet = {
   tap() {
     if (this.sleeping) { this.sleeping = false; this.busy = false; this.setMood("normal"); this.act("wow", pl("wake")); return; }
     if (this.busy) return;
-    const ks = Object.keys(PT_ACT).filter(k => k !== this.lastAct);
+    const sk = Season.kind(), seas = sk ? Object.keys(PT_SEAS).filter(k => k !== this.lastAct && (k !== "newyear" || sk === "eve" || sk === "ny")) : [];
+    const ks = seas.length && Math.random() < .55 ? seas : Object.keys(PT_ACT).filter(k => k !== this.lastAct);
     this.act(ks[Math.floor(Math.random() * ks.length)]);
   },
   idle() {
     if (S.petOff || this.busy || this.sleeping || this.mood !== "normal" || this.inQuiz() || document.hidden) return;
+    if (Season.kind() && Math.random() < .4) { this.act(ptPick(["catch", "cold"])); return; }
     if (Math.random() < .7) { const a = ["shake", "tremble", "wink", "left", "right"]; this.act(a[Math.floor(Math.random() * a.length)]); }
   },
   greet() {
     if (this.greeted || S.petOff) return; this.greeted = true;
-    const gap = window.__petGap || 0, s = liveStreak();
+    const gap = window.__petGap || 0, s = liveStreak(), sl = Season.line(), td = new Date().toDateString();
+    if (S.petSeen && sl && S.ssDay !== td) { S.ssDay = td; save(); this.act("hello", sl); return; }
     if (!S.petSeen) { S.petSeen = 1; save(); this.act("hello", pl("first")); }
     else if (gap >= 3) this.act("jump", pl("back"));
     else if (s >= 2) this.act("hello", pl("streak", s));
@@ -4122,6 +4222,7 @@ function staticTexts() {
   document.documentElement.lang = lang;
   $("#pgKana").textContent = t("pgKana"); $("#pgKotoba").textContent = t("pgKotoba"); $("#pgKanji").textContent = t("pgKanji"); $("#pgGram").textContent = t("pgGram");
   $("#brandSub").textContent = t("brandSub");
+  Season.init();
   $("#pages").setAttribute("aria-label", t("pages"));
   document.title = t("title");
 }
