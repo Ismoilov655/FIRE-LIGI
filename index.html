@@ -928,6 +928,96 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
 }
 @media(min-width:701px){.mobile-nav{display:none!important;}#pg-home{display:none!important;}}
 
+
+
+/* ===== MOBILE-FIRST PASS 2: compact flow, consistent learning screens ===== */
+@media (max-width:700px){
+  html,body{width:100%;min-height:100%;overflow-x:hidden;scroll-behavior:auto;overscroll-behavior-y:contain;}
+  body{padding:0!important;}
+  .app{width:100%;max-width:none;margin:0;padding:10px 14px calc(76px + env(safe-area-inset-bottom));}
+  header.top{display:flex;flex-wrap:nowrap;position:relative;gap:8px;min-height:42px;margin:0 0 14px;padding:2px 0;}
+  .brand{min-width:0;flex:1 1 auto;}
+  .brand b{font-size:19px;white-space:nowrap;}
+  .brand span{display:none;}
+  header.top .tools{display:flex;flex:0 0 auto;flex-wrap:nowrap;gap:5px;}
+  header.top .tools .chip-btn{height:36px;min-width:36px;padding:0 8px;font-size:12px;border-radius:11px;}
+  header.top .tools #langSel{height:36px;min-width:58px;width:58px;max-width:58px;padding:0 3px;font-size:12px;}
+  header.top .tools .seal-btn,header.top .tools #lbBtn{display:none!important;}
+  .goalbar{margin:0 0 12px;width:100%;}
+  nav.pages{display:none!important;}
+  main{min-height:0!important;height:auto!important;display:block;}
+  main>section{width:100%;min-height:0!important;height:auto!important;overflow:visible;}
+  main>section[hidden]{display:none!important;}
+  .app>.seo-foot,.seo-foot{display:none!important;}
+  .mobile-nav{left:0;right:0;bottom:0;min-height:62px;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:6px 7px calc(6px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 -5px 24px rgba(10,8,25,.12);}
+  .mobile-nav button{min-height:48px;border-radius:12px;gap:2px;}
+  .mobile-nav button .mn-ico{font-size:20px;}
+  .mobile-nav button small{font-size:9px;letter-spacing:-.01em;}
+  .mobile-nav button.active{background:var(--accent-soft);color:var(--accent);}
+  .guide-fab{width:34px;height:34px;right:12px;left:auto;bottom:calc(76px + env(safe-area-inset-bottom));font-size:15px;z-index:50;}
+  body.inquiz .guide-fab,body.onexam .guide-fab{display:none!important;}
+  /* Shared page rhythm */
+  .panel,.glass.panel,.kcard{border-radius:17px;padding:13px;margin-bottom:11px;box-shadow:0 2px 10px rgba(0,0,0,.035);}
+  .panel h1,.panel h2,.panel h3{line-height:1.25;}
+  h1{font-size:23px!important;} h2{font-size:20px!important;} h3{font-size:16px!important;}
+  p{line-height:1.5;}
+  .sub{gap:5px;margin:0 0 12px;padding:4px;border-radius:13px;}
+  .sub button{padding:9px 12px;font-size:12px;}
+  .btn,.field,.opt,.pg-btn,.chip-btn{min-height:42px;}
+  .btn{border-radius:12px;padding:10px 13px;font-size:14px;}
+  .field{height:44px;border-radius:12px;}
+  input,select,textarea{max-width:100%;}
+  .kgrid,.kana-grid,.word-grid{gap:7px!important;}
+  .kcell{min-height:58px;border-radius:12px;}
+  .kcell .kc{font-size:23px;}
+  .big-k{font-size:clamp(68px,22vw,94px);}
+  .big-w{font-size:clamp(32px,10vw,44px);}
+  .kc-kanji{font-size:64px;}
+  .flashcard{min-height:min(54dvh,430px);padding:20px 15px;border-radius:20px;}
+  .cardarea{width:100%;}
+  .navrow{gap:8px;}
+  .navrow .btn{flex:1;}
+  .opts{gap:8px!important;}
+  .opt{min-height:52px;padding:12px;border-radius:13px;font-size:18px;}
+  .qtop,.ex-ph{position:sticky;top:0;z-index:4;padding:7px 0;background:var(--bg);}
+  .qcard{padding:16px 12px;border-radius:16px;}
+  .qtr{font-size:22px;}
+  .det-k{font-size:70px;}
+  .det-w{font-size:36px;}
+  .gr-fl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:0;margin-bottom:10px;}
+  .gr-q{min-width:0;width:100%;}
+  .gr-ls{max-width:110px;}
+  .gr-h{gap:8px;padding:12px 10px;}
+  .gr-t{min-width:0;}
+  .gr-d{padding:12px 10px;}
+  .gr-x{padding:10px 0;}
+  .cntrow{gap:6px;}
+  .cnt-in{width:100px;}
+  .ex-vo{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ex-vc{grid-template-columns:repeat(5,minmax(0,1fr))!important;}
+  .ex-vc .btn{min-width:0;padding:9px 2px;font-size:13px;}
+  .ex-vc2{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .ex-pi{padding:11px;border-radius:12px;}
+  .veil{padding:0!important;align-items:flex-end!important;}
+  .modal{width:100%!important;max-width:none!important;max-height:84dvh!important;overflow:auto;border-radius:22px 22px 0 0!important;padding:22px 16px calc(18px + env(safe-area-inset-bottom))!important;}
+  .toast{bottom:calc(76px + env(safe-area-inset-bottom));max-width:calc(100vw - 28px);}
+  .mh-hero{margin:2px 0 20px;padding:18px;border-radius:20px;}
+  .mh-hero h1{font-size:23px!important;}
+  .mh-progress-card{margin-bottom:20px;}
+  .mh-study-grid{gap:9px;}
+  .mh-study-card{min-height:118px;padding:13px;}
+  .mh-study-card small{font-size:10px;line-height:1.35;}
+  /* Prevent retained transition sections from adding phantom document height. */
+  .sn-old{display:none!important;}
+}
+@media(max-width:360px){
+  .app{padding-left:11px;padding-right:11px;}
+  header.top .tools .chip-btn{min-width:33px;height:34px;padding:0 6px;}
+  header.top .tools #langSel{min-width:52px;width:52px;max-width:52px;}
+  .mobile-nav button small{font-size:8px;}
+  .mh-stat{padding:9px;}
+}
+
 </style>
 </head>
 <body>
@@ -4413,20 +4503,31 @@ function snClean() {
 function showPage(p) {
   snClean();
   const prev = curPage; curPage = p;
-  const oldSec = prev && prev !== p ? $("#pg-" + prev) : null, sec = $("#pg-" + p);
-  const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const keep = oldSec && !calm ? oldSec : null;
-  $$("main > section").forEach(s => s.hidden = s.id !== "pg-" + p && s !== keep);
+  const sec = $("#pg-" + p);
+  const isMobile = window.matchMedia && window.matchMedia("(max-width:700px)").matches;
+  const oldSec = prev && prev !== p ? $("#pg-" + prev) : null;
+  // On phones, hide the previous section immediately. Keeping it for an exit
+  // animation used to leave a tall invisible/empty scroll region on some pages.
+  if (isMobile) {
+    $$("main > section").forEach(s => { s.hidden = s !== sec; s.classList.remove("sn-old","sn-in","sn-out"); delete s.dataset.snOld; });
+  } else {
+    const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const keep = oldSec && !calm ? oldSec : null;
+    $$("main > section").forEach(s => s.hidden = s !== sec && s !== keep);
+    if (keep) {
+      const dir = PAGE_ORDER.indexOf(p) > PAGE_ORDER.indexOf(prev) ? 1 : -1;
+      keep.classList.add("sn-old"); keep.dataset.snOld = "1";
+      snItems(keep).forEach((e, i) => { e.style.setProperty("--dir", dir); e.style.setProperty("--sd", i * 30 + "ms"); e.classList.add("sn-out"); });
+      snItems(sec).forEach((e, i) => { e.style.setProperty("--dir", dir); e.style.setProperty("--sd", 120 + i * 60 + "ms"); e.classList.add("sn-in"); });
+      snTimer = setTimeout(snClean, 1100);
+    }
+  }
   $$("#pages .pg-btn").forEach(b => { const on = b.dataset.pg === p; b.classList.toggle("on", on); b.setAttribute("aria-current", on ? "page" : "false"); });
   $$("#mobileNav [data-mpg]").forEach(b => { const key = b.dataset.mpg; const on = key === p || (key === "study" && ["kana","kotoba","kanji"].includes(p)); b.classList.toggle("active", on); });
   if (!inited[p]) { inited[p] = true; PAGES[p].init(sec); }
-  window.scrollTo({ top: 0 });
-  if (!keep) return;
-  const dir = PAGE_ORDER.indexOf(p) > PAGE_ORDER.indexOf(prev) ? 1 : -1;
-  keep.classList.add("sn-old"); keep.dataset.snOld = "1";
-  snItems(keep).forEach((e, i) => { e.style.setProperty("--dir", dir); e.style.setProperty("--sd", i * 30 + "ms"); e.classList.add("sn-out"); });
-  snItems(sec).forEach((e, i) => { e.style.setProperty("--dir", dir); e.style.setProperty("--sd", 120 + i * 60 + "ms"); e.classList.add("sn-in"); });
-  snTimer = setTimeout(snClean, 1100);
+  // Reset scroll after the browser has applied the hidden state and new content.
+  if (isMobile) requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
+  else window.scrollTo({ top: 0, left: 0 });
 }
 function setLang(l) {
   lang = l; S.lang = l; save(); staticTexts(); renderProfile(); Mist.badge(); Act.bar(); $("#guideBtn").title = $("#guideBtn").ariaLabel = t("guideTitle");
@@ -4454,6 +4555,7 @@ document.addEventListener("keydown", e => {
 });
 
 function boot() {
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
   loadState();
   if (S.bnv !== 2) { S.bn = 0; S.bnv = 2; save(); }              // auto-test is OFF by default; players turn it on themselves
   try { const q = new URLSearchParams(location.search).get("lang"); if (q === "ru" || q === "uz") { S.lang = q; save(); } } catch (e) {}   // links from the Russian pages open the app in Russian
