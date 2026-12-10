@@ -1018,6 +1018,193 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
   .mh-stat{padding:9px;}
 }
 
+
+
+/* =====================================================================
+   MOBILE APP — independent visual system (desktop styles are not reused)
+   ===================================================================== */
+@media (max-width:700px){
+  :root{--mobile-bg:#F7F5FA;--mobile-surface:#FFFFFF;--mobile-surface-2:#F0ECF7;--mobile-ink:#211B32;--mobile-muted:#777184;--mobile-accent:#7662D7;--mobile-pink:#D887A8;--mobile-line:#E8E2EF;--mobile-shadow:0 8px 24px rgba(36,25,61,.055);}
+  :root[data-theme="dark"]{--mobile-bg:#0D0B16;--mobile-surface:#171421;--mobile-surface-2:#211C2D;--mobile-ink:#F6F2FC;--mobile-muted:#AAA2B9;--mobile-accent:#A393F0;--mobile-pink:#E5A0BB;--mobile-line:#302A3D;--mobile-shadow:0 8px 24px rgba(0,0,0,.2);}
+  html,body{width:100%;min-width:0;min-height:100%;margin:0;background:var(--mobile-bg);color:var(--mobile-ink);overflow-x:clip;overscroll-behavior-x:none;scroll-padding-top:12px;}
+  body{padding:0!important;font-family:var(--font-ui,system-ui,sans-serif);}
+  .bg-deco{background:var(--mobile-bg)!important;opacity:1!important;}
+  #sakura{opacity:.12;}
+  .app{width:100%;max-width:none;margin:0;padding:0 16px calc(92px + env(safe-area-inset-bottom));box-sizing:border-box;}
+  header.top{height:52px;min-height:52px;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin:0 -2px 12px;padding:0;}
+  .brand{min-width:0;flex:1;margin:0;}
+  .brand b{font-size:19px;line-height:1;color:var(--mobile-ink);letter-spacing:-.045em;}
+  .brand b i{color:var(--mobile-accent);text-shadow:none;}
+  .brand span{display:none;}
+  header.top .exam-fab,header.top .tools .seal-btn,header.top .tools #lbBtn{display:none!important;}
+  header.top .tools{display:flex;flex:0 0 auto;flex-wrap:nowrap;gap:6px;}
+  header.top .tools .chip-btn{display:flex;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 8px;border:1px solid var(--mobile-line);border-radius:12px;background:var(--mobile-surface);color:var(--mobile-ink);box-shadow:none;font-size:13px;}
+  header.top .tools #langSel{position:static;width:58px;min-width:58px;height:36px;padding:0 5px;border:1px solid var(--mobile-line);border-radius:12px;background:var(--mobile-surface);color:var(--mobile-ink);font-size:12px;}
+  .goalbar{margin:0 0 12px;padding:9px 12px;border:1px solid var(--mobile-line);border-radius:13px;background:var(--mobile-surface);color:var(--mobile-ink);}
+  nav.pages{display:none!important;}
+  main{display:block;width:100%;min-width:0;min-height:0!important;height:auto!important;margin:0;padding:0;}
+  main>section{display:block;width:100%;min-width:0;min-height:0!important;height:auto!important;margin:0;padding:0;overflow:visible;box-sizing:border-box;}
+  main>section[hidden]{display:none!important;}
+  .sn-old,.sn-out{display:none!important;animation:none!important;}
+  .app>.seo-foot,.seo-foot{display:none!important;}
+  .mobile-nav{position:fixed;z-index:100;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;min-height:66px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--mobile-line);border-radius:18px 18px 0 0;background:color-mix(in srgb,var(--mobile-surface) 94%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 -8px 28px rgba(24,17,39,.08);}
+  .mobile-nav button{min-width:0;min-height:48px;padding:4px 2px;border:0;border-radius:12px;background:transparent;color:var(--mobile-muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;cursor:pointer;}
+  .mobile-nav button .mn-ico{font-family:var(--font-jp,serif);font-size:21px;line-height:1.1;font-weight:700;}
+  .mobile-nav button small{font-size:9px;font-weight:650;white-space:nowrap;}
+  .mobile-nav button.active{color:var(--mobile-accent);background:color-mix(in srgb,var(--mobile-accent) 11%,transparent);}
+  .guide-fab{right:14px;left:auto;bottom:calc(82px + env(safe-area-inset-bottom));z-index:60;width:36px;height:36px;border:1px solid var(--mobile-line);background:var(--mobile-surface);color:var(--mobile-accent);box-shadow:var(--mobile-shadow);}
+  body.inquiz .guide-fab,body.onexam .guide-fab{display:none!important;}
+  /* Dashboard */
+  .app-home{display:flex;flex-direction:column;gap:18px;padding:0 0 12px;}
+  .home-welcome{position:relative;overflow:hidden;padding:20px 18px 17px;border:1px solid rgba(255,255,255,.07);border-radius:23px;background:linear-gradient(145deg,#211A36 0%,#302447 57%,#49334F 100%);color:#fff;box-shadow:0 12px 30px rgba(34,23,54,.16);}
+  .home-welcome:after{content:'日本語';position:absolute;right:-15px;bottom:-27px;font:700 90px/1 var(--font-jp,serif);letter-spacing:-.08em;color:rgba(255,255,255,.055);pointer-events:none;}
+  .home-welcome-top{display:flex;align-items:center;gap:9px;position:relative;z-index:1;}
+  .home-brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.11);color:#E9B2C9;font:700 17px var(--font-jp,serif);}
+  .home-date-label{font-size:9px;font-weight:800;letter-spacing:.14em;color:#C9BEDF;}
+  .home-jp-label{margin-left:auto;font:600 12px var(--font-jp,serif);color:#E7AFC7;}
+  .home-greeting{margin:22px 0 1px;color:#C9BEDF;font-size:13px;}
+  .home-name{margin:0;color:#fff;font-size:30px!important;line-height:1.13;letter-spacing:-.045em;overflow-wrap:anywhere;}
+  .home-name span{color:#E7AFC7;}
+  .home-subtitle{max-width:270px;margin:7px 0 0;color:#D0C8DD;font-size:12px;line-height:1.5;}
+  .home-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:19px;position:relative;z-index:1;}
+  .home-stat{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 11px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.085);}
+  .home-stat-icon{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:11px;background:rgba(255,255,255,.09);font-size:18px;}
+  .home-stat-icon.fire{color:#F0B08C;}.home-stat-icon.star{color:#E9B2C9;}
+  .home-stat>span:last-child{display:flex;flex-direction:column;gap:1px;min-width:0;}
+  .home-stat b{font-size:17px;line-height:1.1;color:#fff;}
+  .home-stat small{font-size:9px;color:#C9BEDF;white-space:nowrap;}
+  .home-daily-card{padding:15px;border:1px solid var(--mobile-line);border-radius:18px;background:var(--mobile-surface);box-shadow:var(--mobile-shadow);}
+  .home-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  .home-eyebrow{font-size:9px;font-weight:800;letter-spacing:.13em;color:var(--mobile-accent);}
+  .home-progress-chip{padding:4px 8px;border-radius:99px;background:color-mix(in srgb,var(--mobile-accent) 12%,transparent);color:var(--mobile-accent);font-size:10px;font-weight:800;}
+  .home-daily-main{display:flex;align-items:center;gap:11px;}
+  .home-daily-symbol{display:grid;place-items:center;width:45px;height:45px;flex:none;border-radius:14px;background:var(--mobile-surface-2);color:var(--mobile-accent);font:700 23px var(--font-jp,serif);}
+  .home-daily-copy{flex:1;min-width:0;}
+  .home-daily-copy h2{margin:0 0 3px;font-size:14px!important;line-height:1.25;color:var(--mobile-ink);}
+  .home-daily-copy p{margin:0;color:var(--mobile-muted);font-size:10px;line-height:1.4;}
+  .home-round-action{width:34px;height:34px;flex:none;border:0;border-radius:11px;background:var(--mobile-surface-2);color:var(--mobile-accent);font-size:18px;}
+  .home-progress-track{height:6px;margin-top:14px;overflow:hidden;border-radius:99px;background:var(--mobile-surface-2);}
+  .home-progress-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mobile-accent),var(--mobile-pink));}
+  .home-section-heading{display:flex;align-items:end;justify-content:space-between;margin:1px 1px -7px;}
+  .home-section-heading h2{margin:4px 0 2px;font-size:20px!important;line-height:1.2;color:var(--mobile-ink);letter-spacing:-.03em;}
+  .home-section-heading p{margin:0;color:var(--mobile-muted);font-size:11px;}
+  .home-learning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .home-learning-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:132px;padding:14px;border:1px solid var(--mobile-line);border-radius:18px;background:var(--mobile-surface);color:var(--mobile-ink);text-align:left;box-shadow:var(--mobile-shadow);transition:transform .16s ease,border-color .16s ease;}
+  .home-learning-card:active{transform:scale(.975);}
+  .home-card-glyph{display:grid;place-items:center;width:42px;height:42px;margin-bottom:10px;border-radius:13px;background:var(--mobile-surface-2);color:var(--mobile-accent);font:700 25px var(--font-jp,serif);}
+  .home-words .home-card-glyph,.home-kanji .home-card-glyph{color:var(--mobile-pink);}
+  .home-card-title{font-size:14px;font-weight:750;line-height:1.2;}
+  .home-card-desc{margin-top:4px;color:var(--mobile-muted);font-size:10px;line-height:1.35;}
+  .home-card-arrow{position:absolute;right:13px;top:14px;color:var(--mobile-muted);font-size:15px;}
+  .home-exam-card{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border:1px solid color-mix(in srgb,var(--mobile-pink) 35%,var(--mobile-line));border-radius:18px;background:color-mix(in srgb,var(--mobile-pink) 7%,var(--mobile-surface));color:var(--mobile-ink);text-align:left;}
+  .home-exam-icon{display:grid;place-items:center;width:45px;height:45px;flex:none;border-radius:14px;background:color-mix(in srgb,var(--mobile-pink) 16%,transparent);color:var(--mobile-pink);font:700 23px var(--font-jp,serif);}
+  .home-exam-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px;}
+  .home-exam-copy small{font-size:9px;font-weight:800;letter-spacing:.12em;color:var(--mobile-pink);}
+  .home-exam-copy b{font-size:14px;}.home-exam-copy span{font-size:10px;color:var(--mobile-muted);}
+  .home-exam-arrow{font-size:22px;color:var(--mobile-pink);}
+  .home-bottom-note{margin:0 4px;color:var(--mobile-muted);font-size:10px;line-height:1.5;text-align:center;}
+  /* Common learning-page system — cards, controls, content rhythm */
+  .panel,.glass.panel,.kcard,.qcard,.gr-d,.gr-h,.wotd,.wk-m{border:1px solid var(--mobile-line)!important;border-radius:17px!important;background:var(--mobile-surface)!important;color:var(--mobile-ink)!important;box-shadow:var(--mobile-shadow)!important;}
+  .panel,.glass.panel,.kcard{padding:14px!important;margin:0 0 12px!important;}
+  main h1,main h2,main h3{color:var(--mobile-ink);line-height:1.25;letter-spacing:-.025em;}
+  main h1{font-size:23px!important;}main h2{font-size:19px!important;}main h3{font-size:15px!important;}
+  main p{line-height:1.55;}
+  .info,.muted,.subinfo{color:var(--mobile-muted)!important;}
+  .sub{display:flex;gap:5px;margin:0 0 13px;padding:4px;border:1px solid var(--mobile-line);border-radius:14px;background:var(--mobile-surface);overflow-x:auto;scrollbar-width:none;}
+  .sub::-webkit-scrollbar{display:none;}
+  .sub button{flex:1 0 auto;min-height:38px;padding:8px 12px;border:0;border-radius:10px;background:transparent;color:var(--mobile-muted);font-size:12px;}
+  .sub button.on,.sub button.active{background:var(--mobile-surface-2);color:var(--mobile-accent);font-weight:750;}
+  .btn,.field,.opt{min-height:44px;border-radius:13px;}
+  .btn{padding:10px 14px;font-size:14px;font-weight:700;}
+  .btn:not(.ghost){box-shadow:0 4px 12px color-mix(in srgb,var(--mobile-accent) 16%,transparent);}
+  .field,input,select,textarea{max-width:100%;font-size:16px!important;}
+  .field{height:45px;border:1px solid var(--mobile-line);background:var(--mobile-surface);color:var(--mobile-ink);}
+  .kgrid,.kana-grid,.word-grid{gap:8px!important;}
+  .kcell{min-height:58px;border:1px solid var(--mobile-line);border-radius:13px;background:var(--mobile-surface);}
+  .kcell .kc{font-size:23px;}
+  .big-k{font-size:clamp(68px,22vw,96px);}
+  .big-w{font-size:clamp(34px,10vw,46px);}
+  .kc-kanji{font-size:64px;}
+  .flashcard{width:100%;min-height:min(55dvh,440px);padding:22px 16px;border:1px solid var(--mobile-line);border-radius:22px;background:var(--mobile-surface);box-shadow:var(--mobile-shadow);}
+  .cardarea{width:100%;}
+  .navrow{display:flex;gap:9px;}.navrow .btn{flex:1;}
+  .opts{display:grid;gap:9px!important;}
+  .opt{min-height:52px;padding:12px;border:1px solid var(--mobile-line);border-radius:14px;background:var(--mobile-surface);color:var(--mobile-ink);font-size:17px;}
+  .opt.ok{border-color:#55A879;background:rgba(85,168,121,.1);}.opt.no{border-color:#D96F7E;background:rgba(217,111,126,.1);}
+  .qtop,.ex-ph{position:sticky;top:0;z-index:4;padding:8px 0;background:var(--mobile-bg);}
+  .qcard{padding:16px 13px!important;}
+  .qtr{font-size:22px;}
+  .det-k{font-size:70px;}
+  .det-w{font-size:36px;}
+  .gr-fl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:0;margin:0 0 10px;}
+  .gr-q{min-width:0;width:100%;}
+  .gr-ls{max-width:110px;}
+  .gr-h{gap:8px;padding:12px 10px;}
+  .gr-t{min-width:0;}
+  .gr-d{padding:12px 10px;}
+  .gr-x{padding:10px 0;}
+  .cntrow{gap:6px;}.cnt-in{width:100px;}
+  .ex-vo{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ex-vc{grid-template-columns:repeat(5,minmax(0,1fr))!important;}
+  .ex-vc .btn{min-width:0;padding:9px 2px;font-size:13px;}
+  .ex-vc2{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .ex-pi{padding:12px;border:1px solid var(--mobile-line);border-radius:13px;background:var(--mobile-surface);}
+  .veil{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end!important;justify-content:center;padding:0!important;background:rgba(12,9,22,.48);}
+  .modal{width:100%!important;max-width:none!important;max-height:86dvh!important;overflow:auto;border:1px solid var(--mobile-line);border-bottom:0;border-radius:23px 23px 0 0!important;padding:23px 17px calc(20px + env(safe-area-inset-bottom))!important;background:var(--mobile-surface)!important;color:var(--mobile-ink)!important;box-shadow:0 -10px 35px rgba(0,0,0,.16)!important;}
+  .toast{bottom:calc(80px + env(safe-area-inset-bottom));max-width:calc(100vw - 28px);}
+  .guide-fab{bottom:calc(82px + env(safe-area-inset-bottom));}
+  /* Critical: no retained page, min-height or animation may create phantom scroll. */
+  .app,main,main>section{min-height:0!important;height:auto!important;}
+  main>section:not([hidden]){display:block!important;}
+  main>section[hidden]{display:none!important;}
+  .sn-old,.sn-in,.sn-out{animation:none!important;transform:none!important;}
+}
+@media(max-width:380px){
+  .app{padding-left:12px;padding-right:12px;}
+  .home-welcome{padding:17px 15px;}.home-name{font-size:27px!important;}
+  .home-learning-card{min-height:124px;padding:12px;}
+  .mobile-nav{gap:1px;padding-left:6px;padding-right:6px;}
+  .mobile-nav button small{font-size:8px;}
+  header.top .tools .chip-btn{min-width:33px;height:34px;padding:0 6px;}
+  header.top .tools #langSel{width:53px;min-width:53px;height:34px;}
+}
+
+
+/* ===== MOBILE PASS 3: app-like polish ===== */
+[hidden]{display:none!important;}
+@media (max-width:700px){
+  body[data-pg="home"] .goalbar{display:none!important;}
+  .goalbar{margin:0 0 10px!important;padding:7px 11px!important;}
+  header.top .tools .guide-fab.in-hdr{position:static!important;width:36px;height:36px;border-radius:11px;font-size:15px;box-shadow:none;opacity:1;display:flex;align-items:center;justify-content:center;}
+  body.inquiz header.top .tools .guide-fab.in-hdr,body.onexam header.top .tools .guide-fab.in-hdr{display:flex!important;}
+  #kprev{min-height:0!important;padding:9px 12px!important;}
+  #kprev .note{font-size:12px;color:var(--mobile-muted,var(--ink-3));}
+  .gr-fl{display:flex!important;flex-direction:column;gap:8px;}
+  .gr-fl .gr-q,.gr-fl .gr-ls{width:100%!important;max-width:none!important;}
+  .wotd{padding:10px 13px!important;}
+  .wotd-b{font-size:inherit;}
+  .ftoggle{margin:0 0 10px;padding:11px 13px;border-radius:14px;font-size:13px;}
+  .flashcard{min-height:min(46dvh,380px)!important;}
+  .sub{position:sticky;top:0;z-index:20;}
+  .app{padding-top:6px!important;}
+  header.top{height:46px!important;min-height:46px!important;margin-bottom:8px!important;}
+  main>section.sn-in,main>section{animation:none;}
+  .stats-row,.cntrow{flex-wrap:wrap;}
+  .cnt-in{width:132px!important;}
+  header.top .tools #lbBtn{display:flex!important;align-items:center;justify-content:center;}
+  header.top .tools{gap:4px!important;}
+  header.top .tools .chip-btn,header.top .tools .guide-fab.in-hdr{min-width:34px!important;width:auto;height:34px!important;padding:0 7px!important;}
+  header.top .tools #langSel{-webkit-appearance:none;appearance:none;background-image:none!important;width:64px!important;min-width:64px!important;max-width:64px!important;height:34px!important;padding:0 6px!important;font-size:12px!important;font-weight:700;text-align:center;text-align-last:center;text-overflow:clip;}
+  .brand b{font-size:16px!important;}
+  .brand b{font-size:17px!important;}
+  .mobile-nav button small{font-size:10px!important;}
+}
+@media (max-width:380px){
+  header.top .tools{gap:3px!important;}
+  header.top .tools .chip-btn,header.top .tools .guide-fab.in-hdr{min-width:30px!important;height:32px!important;padding:0 5px!important;}
+  header.top .tools #langSel{width:54px!important;min-width:54px!important;max-width:54px!important;height:32px!important;padding:0 3px!important;font-size:11px!important;}
+  .brand b{font-size:14px!important;}
+}
 </style>
 </head>
 <body>
@@ -1117,7 +1304,7 @@ const I18N = {
     noResults: q => `«${q}» bo'yicha hech narsa topilmadi.`, foundN: n => `${n} ta natija`, showingN: n => `dastlabki ${n} tasi`,
     lesson: "Dars", allLessons: n => `Hammasi (${n} ta so'z)`, lessonOpt: (n, c) => `${n}-dars (${c} ta)`, lessonN: n => `${n}-dars`, lessonInfo: n => `Tanlangan so'zlar: ${n}`,
     kanaFirst: "Kana asosiy", kanjiFirstL: "Kanji asosiy",
-    level: "Daraja", lessonOpt: "Kitob darsi", lessonAll: "Hammasi", lessonN2: n => `${n}-dars`, bookWords: "Kitobdagi so'zlar", levelOpt: (l, c) => `N${l} — ${c} ta kanji`, kanjiInfo: (a, n) => `Tanlangan: ${a} / ${n} ta kanji`,
+    level: "Daraja", lessonAll: "Hammasi", lessonN2: n => `${n}-dars`, bookWords: "Kitobdagi so'zlar", levelOpt: (l, c) => `N${l} — ${c} ta kanji`, kanjiInfo: (a, n) => `Tanlangan: ${a} / ${n} ta kanji`,
     cardKind: "Kartalar turi", kindAll: "Kanji + so'zlar", kindKanji: "Faqat kanji", kindWord: "Faqat so'zlar", wordTag: "So'z",
     strokes: n => `${n} ta chiziq`, parentFrom: m => ` kanjisidan (${m})`, kcWords: "Shu kanji bilan so'zlar", askAbout: "Nima haqida so'raymiz?", askMean: "Ma'nosi", askRead: "O'qilishi"
   },
@@ -1165,7 +1352,7 @@ const I18N = {
     noResults: q => `По запросу «${q}» ничего не найдено.`, foundN: n => `Найдено: ${n}`, showingN: n => `первые ${n}`,
     lesson: "Урок", allLessons: n => `Все (${n} слов)`, lessonOpt: (n, c) => `Урок ${n} (${c})`, lessonN: n => `Урок ${n}`, lessonInfo: n => `Выбрано слов: ${n}`,
     kanaFirst: "Сначала кана", kanjiFirstL: "Сначала кандзи",
-    level: "Уровень", lessonOpt: "Урок книги", lessonAll: "Все", lessonN2: n => `Урок ${n}`, bookWords: "Слова из книги", levelOpt: (l, c) => `N${l} — ${c} кандзи`, kanjiInfo: (a, n) => `Выбрано: ${a} из ${n} кандзи`,
+    level: "Уровень", lessonAll: "Все", lessonN2: n => `Урок ${n}`, bookWords: "Слова из книги", levelOpt: (l, c) => `N${l} — ${c} кандзи`, kanjiInfo: (a, n) => `Выбрано: ${a} из ${n} кандзи`,
     cardKind: "Тип карточек", kindAll: "Кандзи + слова", kindKanji: "Только кандзи", kindWord: "Только слова", wordTag: "Слово",
     strokes: n => `Черт: ${n}`, parentFrom: m => ` из кандзи (${m})`, kcWords: "Слова с этим кандзи", askAbout: "О чём спрашивать?", askMean: "Значение", askRead: "Чтение"
   }
@@ -2534,6 +2721,12 @@ const Kanji = {
       <div class="info">${t("kanjiInfo", L.length, n)}</div></div>
       ${subHtml([["cards", t("tabCards")], ["browse", t("tabKanji")], ["test", t("tabTest")]], K.tab)}<div id="jBody"></div>`;
     $("#lvSel", root).value = String(K.level);
+    if (window.matchMedia && matchMedia("(max-width:700px)").matches) {
+      const pn = $(".panel", root), tg = document.createElement("button");
+      tg.type = "button"; tg.className = "ftoggle"; pn.before(tg);
+      const paint = () => { pn.hidden = !this.mfo; tg.innerHTML = `<span>⚙ ${esc(t("levelOpt", K.level, KLV[K.level].length))}${K.from > 1 || K.to ? " · " + K.from + "–" + (K.to || n) : ""}</span><b>${this.mfo ? "▲" : "▼"}</b>`; };
+      tg.onclick = () => { this.mfo = !this.mfo; paint(); }; paint();
+    }
     $("#lvSel", root).onchange = e => { K.level = +e.target.value; K.from = 1; K.to = 0; this.pos = 0; this.open = false; save(); this.main(); };
     $("#rGo", root).onclick = () => { K.from = clamp(+$("#rFrom", root).value || 1, 1, n); const to = clamp(+$("#rTo", root).value || n, K.from, n); K.to = to >= n ? 0 : to; this.pos = 0; save(); this.main(); };
     bindSub(root, v => { K.tab = v; save(); this.main(); });
@@ -4448,24 +4641,38 @@ const MobileHome = {
     const streak = liveStreak();
     const score = S.sen ? "∞" : (S.score || 0);
     const copy = ru ? {
-      hello:"С возвращением", sub:"Продолжим изучать японский?", streak:"Дней подряд", points:"Баллы", continue:"Продолжить обучение", continueSub:"Выберите раздел и продолжайте с того места, где остановились.",
-      study:"Изучение", kana:"Азбука", kanaSub:"Хирагана и катакана", words:"Слова", wordsSub:"Карточки и тесты", grammar:"Грамматика", grammarSub:"Правила и примеры", kanji:"Кандзи", kanjiSub:"Чтение и написание", exam:"Пробный JLPT", examSub:"Проверьте свои знания", quick:"Быстрый доступ", goal:"Дневная цель", goalSub:"Ваш прогресс сохраняется автоматически."
+      greeting:"С возвращением", subtitle:"Твой следующий шаг в японском начинается здесь.", streak:"дней подряд", points:"баллов", daily:"Твоя цель на сегодня", dailySub:"Небольшой шаг каждый день — большой результат.", learn:"Учиться", learnSub:"Выбери направление", kana:"Кана", kanaSub:"Хирагана и катакана", words:"Слова", wordsSub:"Лексика и карточки", grammar:"Грамматика", grammarSub:"Правила и примеры", kanji:"Кандзи", kanjiSub:"Чтение и написание", exam:"Проверить знания", examSub:"Пробный тест JLPT", quick:"Быстрый старт", guide:"Продолжить обучение", note:"Твой прогресс сохраняется автоматически. Возвращайся в любое время."
     } : {
-      hello:"Yana xush kelibsiz", sub:"Yapon tilini o‘rganishni davom ettiramizmi?", streak:"Kun ketma-ket", points:"Ball", continue:"O‘rganishni davom ettirish", continueSub:"Bo‘limni tanlang va mashg‘ulotni boshlang.",
-      study:"O‘rganish", kana:"Harflar", kanaSub:"Hiragana va katakana", words:"So‘zlar", wordsSub:"Kartalar va testlar", grammar:"Grammatika", grammarSub:"Qoidalar va misollar", kanji:"Kanji", kanjiSub:"O‘qilishi va yozilishi", exam:"JLPT sinov testi", examSub:"Bilimingizni tekshiring", quick:"Tezkor kirish", goal:"Kunlik maqsad", goalSub:"Natijalaringiz avtomatik saqlanadi."
+      greeting:"Yana xush kelibsiz", subtitle:"Yapon tilidagi keyingi qadamingiz shu yerdan boshlanadi.", streak:"kun ketma-ket", points:"ball", daily:"Bugungi maqsadingiz", dailySub:"Har kuni kichik qadam — katta natija.", learn:"O‘rganish", learnSub:"Yo‘nalishni tanlang", kana:"Kana", kanaSub:"Hiragana va katakana", words:"Kotoba", wordsSub:"Lug‘at va kartalar", grammar:"Grammatika", grammarSub:"Qoidalar va misollar", kanji:"Kanji", kanjiSub:"O‘qish va yozish", exam:"Bilimingizni sinang", examSub:"JLPT sinov testi", quick:"Tez boshlash", guide:"O‘qishni davom ettirish", note:"Natijalaringiz avtomatik saqlanadi. Istalgan vaqtda qaytishingiz mumkin."
     };
-    sec.innerHTML = `<div class="mh-hero"><div class="mh-topline"><span class="mh-kicker">KANJI FLASHCARDS</span><span class="mh-jp">日本語</span></div><h1>${copy.hello}, <em>${name}</em></h1><p>${copy.sub}</p><div class="mh-stats"><div class="mh-stat"><span>🔥</span><div><b>${streak}</b><small>${copy.streak}</small></div></div><div class="mh-stat"><span>✦</span><div><b>${score}</b><small>${copy.points}</small></div></div></div></div>
-      <div class="mh-section-head"><div><span class="mh-eyebrow">YOUR LEARNING SPACE</span><h2>${copy.continue}</h2></div></div>
-      <div class="mh-progress-card"><div class="mh-progress-icon">進</div><div class="mh-progress-copy"><b>${copy.goal}</b><span>${copy.goalSub}</span></div><button type="button" class="mh-arrow" data-home-action="goal" aria-label="${copy.goal}">↗</button></div>
-      <div class="mh-section-head"><div><span class="mh-eyebrow">LEARN JAPANESE</span><h2>${copy.study}</h2></div></div>
-      <div class="mh-study-grid">
-        <button type="button" class="mh-study-card" data-home-go="kana"><span class="mh-card-symbol">あ</span><b>${copy.kana}</b><small>${copy.kanaSub}</small><i>↗</i></button>
-        <button type="button" class="mh-study-card" data-home-go="kotoba"><span class="mh-card-symbol">語</span><b>${copy.words}</b><small>${copy.wordsSub}</small><i>↗</i></button>
-        <button type="button" class="mh-study-card" data-home-go="gram"><span class="mh-card-symbol">文</span><b>${copy.grammar}</b><small>${copy.grammarSub}</small><i>↗</i></button>
-        <button type="button" class="mh-study-card" data-home-go="kanji"><span class="mh-card-symbol">字</span><b>${copy.kanji}</b><small>${copy.kanjiSub}</small><i>↗</i></button>
-      </div>
-      <button type="button" class="mh-exam-card" data-home-go="exam"><span class="mh-exam-symbol">試</span><span><b>${copy.exam}</b><small>${copy.examSub}</small></span><strong>→</strong></button>
-      <p class="mh-footnote">${copy.continueSub}</p>`;
+    const goalProgress = Number(S.goalProgress || 0);
+    sec.innerHTML = `
+      <div class="app-home">
+        <section class="home-welcome">
+          <div class="home-welcome-top"><span class="home-brand-mark">日</span><span class="home-date-label">${ru ? "ЯПОНСКИЙ · КАЖДЫЙ ДЕНЬ" : "YAPON TILI · HAR KUNI"}</span><span class="home-jp-label">日本語</span></div>
+          <p class="home-greeting">${copy.greeting},</p>
+          <h1 class="home-name">${name}<span>.</span></h1>
+          <p class="home-subtitle">${copy.subtitle}</p>
+          <div class="home-stat-row">
+            <div class="home-stat"><span class="home-stat-icon fire">♨</span><span><b>${streak}</b><small>${copy.streak}</small></span></div>
+            <div class="home-stat"><span class="home-stat-icon star">✦</span><span><b>${score}</b><small>${copy.points}</small></span></div>
+          </div>
+        </section>
+        <section class="home-daily-card">
+          <div class="home-card-top"><span class="home-eyebrow">${ru ? "ТВОЙ ПРОГРЕСС" : "SIZNING NATIJANGIZ"}</span><span class="home-progress-chip">${goalProgress}%</span></div>
+          <div class="home-daily-main"><div class="home-daily-symbol">進</div><div class="home-daily-copy"><h2>${copy.daily}</h2><p>${copy.dailySub}</p></div><button type="button" class="home-round-action" data-home-action="goal" aria-label="${copy.daily}">↗</button></div>
+          <div class="home-progress-track"><span style="width:${Math.max(0,Math.min(100,goalProgress))}%"></span></div>
+        </section>
+        <div class="home-section-heading"><div><span class="home-eyebrow">${copy.quick}</span><h2>${copy.learn}</h2><p>${copy.learnSub}</p></div></div>
+        <section class="home-learning-grid">
+          <button type="button" class="home-learning-card home-kana" data-home-go="kana"><span class="home-card-glyph">あ</span><span class="home-card-title">${copy.kana}</span><span class="home-card-desc">${copy.kanaSub}</span><span class="home-card-arrow">↗</span></button>
+          <button type="button" class="home-learning-card home-words" data-home-go="kotoba"><span class="home-card-glyph">語</span><span class="home-card-title">${copy.words}</span><span class="home-card-desc">${copy.wordsSub}</span><span class="home-card-arrow">↗</span></button>
+          <button type="button" class="home-learning-card home-grammar" data-home-go="gram"><span class="home-card-glyph">文</span><span class="home-card-title">${copy.grammar}</span><span class="home-card-desc">${copy.grammarSub}</span><span class="home-card-arrow">↗</span></button>
+          <button type="button" class="home-learning-card home-kanji" data-home-go="kanji"><span class="home-card-glyph">字</span><span class="home-card-title">${copy.kanji}</span><span class="home-card-desc">${copy.kanjiSub}</span><span class="home-card-arrow">↗</span></button>
+        </section>
+        <button type="button" class="home-exam-card" data-home-go="exam"><span class="home-exam-icon">試</span><span class="home-exam-copy"><small>JLPT</small><b>${copy.exam}</b><span>${copy.examSub}</span></span><span class="home-exam-arrow">→</span></button>
+        <p class="home-bottom-note">${copy.note}</p>
+      </div>`;
     sec.querySelectorAll('[data-home-go]').forEach(b => b.addEventListener('click', () => showPage(b.dataset.homeGo)));
     const goal = sec.querySelector('[data-home-action="goal"]'); if (goal) goal.onclick = () => Act.stats();
   }
@@ -4503,6 +4710,7 @@ function snClean() {
 function showPage(p) {
   snClean();
   const prev = curPage; curPage = p;
+  document.body.dataset.pg = p;
   const sec = $("#pg-" + p);
   const isMobile = window.matchMedia && window.matchMedia("(max-width:700px)").matches;
   const oldSec = prev && prev !== p ? $("#pg-" + prev) : null;
@@ -4592,6 +4800,7 @@ function boot() {
       $$('[data-study]',m).forEach(q => q.onclick = () => { const pg=q.dataset.study; closeModal(true); showPage(pg); });
     }
   });
+  { const g = $("#guideBtn"), tl = $("header.top .tools"); if (g && tl && window.matchMedia && matchMedia("(max-width:700px)").matches) { tl.appendChild(g); g.classList.add("in-hdr"); } }
   const isMobileStart = window.matchMedia && window.matchMedia("(max-width: 700px)").matches;
   showPage(isMobileStart ? "home" : "kana");
   if (!S.profile) askName(true); else { Cloud.sync(); Cloud.pullData(); Home.maybe(); }
