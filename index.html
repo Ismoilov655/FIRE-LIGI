@@ -848,6 +848,86 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
 .ex-ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}.ex-ph span{font-weight:800;color:var(--accent);font-size:14px;}.ex-pi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px;margin:6px 0;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;cursor:pointer;}.ex-pi>span:nth-child(2){flex:1;}.ex-pi.ok{opacity:.6;}.ex-pc2{font-weight:800;color:var(--accent);width:18px;text-align:center;}.ex-dr{margin:2px 0 8px;}
 .cardarea{position:relative;}.star-b{position:absolute;top:14px;left:14px;z-index:4;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--glass);font-size:19px;line-height:1;cursor:pointer;color:var(--ink-2);}.star-b.on{color:#f5b301;border-color:#f5b301;}
 .wotd{padding:12px 14px;}.wotd-t{font-size:13px;color:var(--ink-2);margin-bottom:4px;}.wotd-b{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;position:relative;padding-right:46px;}.wotd-w{font-size:26px;font-weight:700;}.wotd-r{font-size:15px;color:var(--ink-2);}.wotd-m{font-size:15px;font-weight:600;flex-basis:100%;}.wotd .spk{top:0!important;right:0!important;width:34px;height:34px;}
+
+/* ===== MOBILE APP REDESIGN: refined indigo + sakura ===== */
+@media (max-width:700px){
+  :root{--accent:#7562D8;--accent-2:#D981A7;--accent-soft:rgba(117,98,216,.12);--stroke:rgba(117,98,216,.16);--r-lg:20px;}
+  :root[data-theme="dark"]{--bg:#0B0917;--bg-2:#100D20;--ink:#F5F2FC;--ink-2:#B7B0C9;--ink-3:#817991;--glass:#171329;--glass-2:#211B35;--face:#211B35;--stroke:#302744;--line:#302744;--accent:#9A89F0;--accent-2:#E99AB8;--accent-soft:rgba(154,137,240,.15);--accent-ink:#100D20;--shadow:0 4px 16px rgba(0,0,0,.18);--shadow-lg:0 8px 28px rgba(0,0,0,.28);}
+  html,body{min-height:100%;overscroll-behavior-x:none;}
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
+  .app{max-width:620px;padding:12px 16px calc(94px + env(safe-area-inset-bottom));}
+  header.top{align-items:center;gap:8px;margin-bottom:12px;min-height:44px;}
+  .brand{margin-right:auto;}
+  .brand b{font-size:21px;letter-spacing:-.02em;}
+  .brand span{font-size:11px;}
+  header.top .exam-fab{display:none!important;}
+  header.top .tools{width:auto;flex:0 0 auto;gap:6px;}
+  header.top .tools .seal-btn,header.top .tools #lbBtn{display:none!important;}
+  header.top .tools .chip-btn{height:38px;min-width:38px;padding:0 10px;border-radius:12px;box-shadow:none;}
+  header.top .tools #langSel{position:static;width:auto;max-width:74px;height:38px;border-radius:12px;padding:0 5px;font-size:13px;box-shadow:none;}
+  .goalbar{margin:0 0 12px;padding:9px 11px;border:1px solid var(--stroke);border-radius:12px;background:var(--glass);}
+  nav.pages{display:none!important;}
+  main{min-height:55vh;}
+  main>section{min-width:0;}
+  .mobile-nav{position:fixed;z-index:80;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--glass) 94%,transparent);border-top:1px solid var(--stroke);box-shadow:0 -8px 28px rgba(10,8,25,.10);}
+  .mobile-nav button{min-width:0;min-height:52px;border:0;border-radius:13px;background:transparent;color:var(--ink-3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .mobile-nav button .mn-ico{font-family:var(--font-jp);font-size:21px;line-height:1.05;font-weight:700;}
+  .mobile-nav button small{font-size:10px;font-weight:600;white-space:nowrap;}
+  .mobile-nav button.active{color:var(--accent);background:var(--accent-soft);}
+  .mobile-home{display:block;}
+  .mh-hero{position:relative;overflow:hidden;padding:20px;border-radius:22px;background:linear-gradient(135deg,#211A3B 0%,#30254D 58%,#4A3154 100%);color:#F8F5FF;margin:4px 0 24px;}
+  .mh-hero:after{content:'日本語';position:absolute;right:-8px;bottom:-34px;font:700 108px/1 var(--font-jp);color:rgba(255,255,255,.055);pointer-events:none;}
+  .mh-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .mh-kicker,.mh-eyebrow{font-size:9px;letter-spacing:.16em;font-weight:800;color:#C7BDEB;}
+  .mh-jp{font:600 14px var(--font-jp);color:#E9AFC8;}
+  .mh-hero h1{font-size:25px;line-height:1.2;margin:22px 0 5px;letter-spacing:-.035em;color:#fff;}
+  .mh-hero h1 em{font-style:normal;color:#E9AFC8;}
+  .mh-hero>p{margin:0;color:#C9C1D9;font-size:13px;}
+  .mh-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px;position:relative;z-index:1;}
+  .mh-stat{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.09);}
+  .mh-stat>span{font-size:20px;}
+  .mh-stat div{display:flex;flex-direction:column;gap:1px;}
+  .mh-stat b{font-size:19px;color:#fff;line-height:1.1;}
+  .mh-stat small{font-size:10px;color:#C9C1D9;}
+  .mh-section-head{display:flex;align-items:end;justify-content:space-between;margin:0 2px 11px;}
+  .mh-section-head h2{font-size:18px;line-height:1.25;margin:4px 0 0;color:var(--ink);letter-spacing:-.025em;}
+  .mh-eyebrow{color:var(--accent);font-size:8px;}
+  .mh-progress-card{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--stroke);border-radius:16px;background:var(--glass);margin-bottom:24px;}
+  .mh-progress-icon{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:13px;background:var(--accent-soft);color:var(--accent);font:700 22px var(--font-jp);}
+  .mh-progress-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px;}
+  .mh-progress-copy b{font-size:13px;color:var(--ink);}
+  .mh-progress-copy span{font-size:11px;line-height:1.35;color:var(--ink-2);}
+  .mh-arrow{width:34px;height:34px;flex:none;border:0;border-radius:11px;background:var(--accent-soft);color:var(--accent);font-size:19px;}
+  .mh-study-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px;}
+  .mh-study-card{position:relative;min-width:0;min-height:130px;text-align:left;padding:14px;border:1px solid var(--stroke);border-radius:17px;background:var(--glass);color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:4px;box-shadow:var(--shadow);}
+  .mh-study-card:active,.mh-exam-card:active{transform:scale(.985);}
+  .mh-card-symbol{font:700 28px/1.2 var(--font-jp);color:var(--accent);margin-bottom:5px;}
+  .mh-study-card b{font-size:14px;}
+  .mh-study-card small{font-size:10px;color:var(--ink-2);}
+  .mh-study-card i{position:absolute;right:13px;top:13px;font-style:normal;color:var(--ink-3);font-size:15px;}
+  .mh-exam-card{width:100%;display:flex;align-items:center;gap:12px;padding:14px;border:1px solid color-mix(in srgb,var(--accent-2) 35%,var(--stroke));border-radius:17px;background:color-mix(in srgb,var(--accent-2) 8%,var(--glass));color:var(--ink);text-align:left;}
+  .mh-exam-symbol{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:color-mix(in srgb,var(--accent-2) 15%,transparent);font:700 23px var(--font-jp);color:var(--accent-2);}
+  .mh-exam-card>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:3px;}
+  .mh-exam-card b{font-size:14px;}.mh-exam-card small{font-size:11px;color:var(--ink-2);}.mh-exam-card strong{font-size:20px;color:var(--accent-2);}
+  .mh-footnote{margin:14px 3px 8px;font-size:11px;line-height:1.45;color:var(--ink-3);}
+  .mh-study-menu{display:grid;gap:8px;margin-top:16px;}
+  .mh-study-menu button{padding:15px;text-align:left;border:1px solid var(--stroke);border-radius:13px;background:var(--glass);color:var(--ink);font:600 15px var(--font-ui);}
+  .veil{align-items:flex-end;padding:0;}
+  .modal{width:100%;max-width:none;max-height:min(82dvh,720px);border-radius:24px 24px 0 0;padding:24px 18px calc(20px + env(safe-area-inset-bottom));}
+  .flashcard{min-height:min(62dvh,470px);}
+  button,.btn,.pg-btn,.chip-btn{touch-action:manipulation;}
+  input,select,textarea{font-size:16px!important;}
+  .seo-foot{padding-bottom:10px;}
+}
+@media(max-width:380px){
+  .app{padding-left:12px;padding-right:12px;}
+  .mh-hero{padding:17px;}
+  .mh-hero h1{font-size:22px;}
+  .mh-study-card{min-height:122px;padding:12px;}
+  .mobile-nav button small{font-size:9px;}
+}
+@media(min-width:701px){.mobile-nav{display:none!important;}#pg-home{display:none!important;}}
+
 </style>
 </head>
 <body>
@@ -884,7 +964,15 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
     <section id="pg-gram" hidden></section>
     <section id="pg-kanji" hidden></section>
     <section id="pg-exam" hidden></section>
+    <section id="pg-home" class="mobile-home" hidden></section>
   </main>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Asosiy navigatsiya">
+    <button type="button" data-mpg="home" class="active"><span class="mn-ico">⌂</span><small data-uz="Bosh sahifa" data-ru="Главная">Bosh sahifa</small></button>
+    <button type="button" data-mpg="study"><span class="mn-ico">あ</span><small data-uz="O‘rganish" data-ru="Учёба">O‘rganish</small></button>
+    <button type="button" data-mpg="gram"><span class="mn-ico">文</span><small data-uz="Grammatika" data-ru="Грамматика">Grammatika</small></button>
+    <button type="button" data-mpg="exam"><span class="mn-ico">試</span><small data-uz="Imtihon" data-ru="Экзамен">Imtihon</small></button>
+    <button type="button" data-mpg="profile"><span class="mn-ico">◎</span><small data-uz="Profil" data-ru="Профиль">Profil</small></button>
+  </nav>
   <footer class="seo-foot"><nav aria-label="Yapon tili sahifalari">
     <a href="/kanji/n5/">N5 kanji</a><a href="/kanji/n4/">N4 kanji</a><a href="/kanji/n3/">N3 kanji</a><a href="/kanji/n2/">N2 kanji</a><a href="/kana/hiragana/">Hiragana</a><a href="/kana/katakana/">Katakana</a><a href="/soz/1/">So'zlar</a><a href="/yapon-tili/">Yapon tili</a><a href="/ru/" hreflang="ru">Русский</a>
   </nav><div class="seo-cc">Kanji strokes: <a href="https://kanjivg.tagaini.net/" rel="noopener">KanjiVG</a> (CC BY-SA 3.0)</div></footer>
@@ -4246,7 +4334,7 @@ const HM = {
 };
 const Home = {
   items: [["kana", "あ"], ["kotoba", "語"], ["gram", "文"], ["kanji", "字"], ["exam", "試"]],
-  maybe() { if (S.profile && S.tour && !S.home) setTimeout(() => { if (!modalOpen) this.open(); }, 400); },
+  maybe() { if (S.profile && S.tour && !S.home && !(window.matchMedia && window.matchMedia("(max-width: 700px)").matches)) setTimeout(() => { if (!modalOpen) this.open(); }, 400); },
   open() {
     S.home = 1; save();
     const h = HM[lang === "ru" ? "ru" : "uz"];
@@ -4261,9 +4349,40 @@ const Home = {
 /* =====================================================================
    APP SHELL
    ===================================================================== */
-const PAGES = { kana: Kana, kotoba: Kotoba, gram: Gram, kanji: Kanji, exam: Exam };
+const MobileHome = {
+  init(sec) { this.render(sec); },
+  render(sec = $("#pg-home")) {
+    if (!sec) return;
+    const ru = lang === "ru";
+    const name = S.profile && S.profile.name ? esc(S.profile.name) : (ru ? "Друг" : "Do‘st");
+    const streak = liveStreak();
+    const score = S.sen ? "∞" : (S.score || 0);
+    const copy = ru ? {
+      hello:"С возвращением", sub:"Продолжим изучать японский?", streak:"Дней подряд", points:"Баллы", continue:"Продолжить обучение", continueSub:"Выберите раздел и продолжайте с того места, где остановились.",
+      study:"Изучение", kana:"Азбука", kanaSub:"Хирагана и катакана", words:"Слова", wordsSub:"Карточки и тесты", grammar:"Грамматика", grammarSub:"Правила и примеры", kanji:"Кандзи", kanjiSub:"Чтение и написание", exam:"Пробный JLPT", examSub:"Проверьте свои знания", quick:"Быстрый доступ", goal:"Дневная цель", goalSub:"Ваш прогресс сохраняется автоматически."
+    } : {
+      hello:"Yana xush kelibsiz", sub:"Yapon tilini o‘rganishni davom ettiramizmi?", streak:"Kun ketma-ket", points:"Ball", continue:"O‘rganishni davom ettirish", continueSub:"Bo‘limni tanlang va mashg‘ulotni boshlang.",
+      study:"O‘rganish", kana:"Harflar", kanaSub:"Hiragana va katakana", words:"So‘zlar", wordsSub:"Kartalar va testlar", grammar:"Grammatika", grammarSub:"Qoidalar va misollar", kanji:"Kanji", kanjiSub:"O‘qilishi va yozilishi", exam:"JLPT sinov testi", examSub:"Bilimingizni tekshiring", quick:"Tezkor kirish", goal:"Kunlik maqsad", goalSub:"Natijalaringiz avtomatik saqlanadi."
+    };
+    sec.innerHTML = `<div class="mh-hero"><div class="mh-topline"><span class="mh-kicker">KANJI FLASHCARDS</span><span class="mh-jp">日本語</span></div><h1>${copy.hello}, <em>${name}</em></h1><p>${copy.sub}</p><div class="mh-stats"><div class="mh-stat"><span>🔥</span><div><b>${streak}</b><small>${copy.streak}</small></div></div><div class="mh-stat"><span>✦</span><div><b>${score}</b><small>${copy.points}</small></div></div></div></div>
+      <div class="mh-section-head"><div><span class="mh-eyebrow">YOUR LEARNING SPACE</span><h2>${copy.continue}</h2></div></div>
+      <div class="mh-progress-card"><div class="mh-progress-icon">進</div><div class="mh-progress-copy"><b>${copy.goal}</b><span>${copy.goalSub}</span></div><button type="button" class="mh-arrow" data-home-action="goal" aria-label="${copy.goal}">↗</button></div>
+      <div class="mh-section-head"><div><span class="mh-eyebrow">LEARN JAPANESE</span><h2>${copy.study}</h2></div></div>
+      <div class="mh-study-grid">
+        <button type="button" class="mh-study-card" data-home-go="kana"><span class="mh-card-symbol">あ</span><b>${copy.kana}</b><small>${copy.kanaSub}</small><i>↗</i></button>
+        <button type="button" class="mh-study-card" data-home-go="kotoba"><span class="mh-card-symbol">語</span><b>${copy.words}</b><small>${copy.wordsSub}</small><i>↗</i></button>
+        <button type="button" class="mh-study-card" data-home-go="gram"><span class="mh-card-symbol">文</span><b>${copy.grammar}</b><small>${copy.grammarSub}</small><i>↗</i></button>
+        <button type="button" class="mh-study-card" data-home-go="kanji"><span class="mh-card-symbol">字</span><b>${copy.kanji}</b><small>${copy.kanjiSub}</small><i>↗</i></button>
+      </div>
+      <button type="button" class="mh-exam-card" data-home-go="exam"><span class="mh-exam-symbol">試</span><span><b>${copy.exam}</b><small>${copy.examSub}</small></span><strong>→</strong></button>
+      <p class="mh-footnote">${copy.continueSub}</p>`;
+    sec.querySelectorAll('[data-home-go]').forEach(b => b.addEventListener('click', () => showPage(b.dataset.homeGo)));
+    const goal = sec.querySelector('[data-home-action="goal"]'); if (goal) goal.onclick = () => Act.stats();
+  }
+};
+const PAGES = { home: MobileHome, kana: Kana, kotoba: Kotoba, gram: Gram, kanji: Kanji, exam: Exam };
 const inited = {};
-let curPage = "kana";
+let curPage = null;
 
 function applyTheme(th, persist) {
   document.documentElement.setAttribute("data-theme", th);
@@ -4279,7 +4398,7 @@ function staticTexts() {
   $("#pages").setAttribute("aria-label", t("pages"));
   document.title = t("title");
 }
-const PAGE_ORDER = ["kana", "kotoba", "gram", "kanji", "exam"];
+const PAGE_ORDER = ["home", "kana", "kotoba", "gram", "kanji", "exam"];
 let snTimer = 0;
 function snItems(sec) {                                          // the visible blocks of a page, in reading order
   const out = [];
@@ -4299,6 +4418,7 @@ function showPage(p) {
   const keep = oldSec && !calm ? oldSec : null;
   $$("main > section").forEach(s => s.hidden = s.id !== "pg-" + p && s !== keep);
   $$("#pages .pg-btn").forEach(b => { const on = b.dataset.pg === p; b.classList.toggle("on", on); b.setAttribute("aria-current", on ? "page" : "false"); });
+  $$("#mobileNav [data-mpg]").forEach(b => { const key = b.dataset.mpg; const on = key === p || (key === "study" && ["kana","kotoba","kanji"].includes(p)); b.classList.toggle("active", on); });
   if (!inited[p]) { inited[p] = true; PAGES[p].init(sec); }
   window.scrollTo({ top: 0 });
   if (!keep) return;
@@ -4311,6 +4431,8 @@ function showPage(p) {
 function setLang(l) {
   lang = l; S.lang = l; save(); staticTexts(); renderProfile(); Mist.badge(); Act.bar(); $("#guideBtn").title = $("#guideBtn").ariaLabel = t("guideTitle");
   Object.keys(inited).forEach(p => PAGES[p].render());
+  if (inited.home) MobileHome.render();
+  $$("#mobileNav small").forEach(el => { const key = lang === "ru" ? "ru" : "uz"; el.textContent = el.dataset[key]; });
 }
 
 document.addEventListener("keydown", e => {
@@ -4340,13 +4462,13 @@ function boot() {
   const th = S.theme === "dark" || S.theme === "light" ? S.theme : (document.documentElement.getAttribute("data-theme") || "light");
   document.documentElement.setAttribute("data-theme", th);
   $("#langSel").value = lang;
-  staticTexts(); dailyVisit(); renderProfile(); applyTheme(th, false);
+  staticTexts(); $$("#mobileNav small").forEach(el => { el.textContent = el.dataset[lang === "ru" ? "ru" : "uz"]; }); dailyVisit(); renderProfile(); applyTheme(th, false);
   $("#lbBtn").onclick = () => Board.open();
   $("#examBtn").onclick = () => showPage("exam");
   $("#mistBtn").onclick = () => Mist.open(); Mist.badge();
   $("#goalBar").onclick = () => Act.stats(); Act.bar();
   $("#guideBtn").onclick = () => Guide.open();
-  $(".brand b").onclick = () => Home.open();
+  $(".brand b").onclick = () => { if (window.matchMedia && window.matchMedia("(max-width: 700px)").matches) showPage("home"); else Home.open(); };
   Pet.init();
   // the "?" button hides only while a quiz is actually on screen (it used to stay hidden after leaving a quiz)
   const syncFab = () => { document.body.classList.toggle("inquiz", !!document.querySelector("main > section:not([hidden]) .qtop")); document.body.classList.toggle("onexam", !$("#pg-exam").hidden); };
@@ -4357,7 +4479,19 @@ function boot() {
   $("#sealBtn").onclick = () => { if (S.profile) profileModal(); else askName(true); };
   $("#streakBtn").onclick = () => toast(t("streakTip", liveStreak()));
   $$("#pages .pg-btn").forEach(b => b.onclick = () => showPage(b.dataset.pg));
-  showPage("kana");                                  // the app always opens on Kana -> chart
+  $$("#mobileNav [data-mpg]").forEach(b => b.onclick = () => {
+    const key = b.dataset.mpg;
+    if (key === "home") showPage("home");
+    else if (key === "gram" || key === "exam") showPage(key);
+    else if (key === "profile") { if (S.profile) profileModal(); else askName(true); }
+    else if (key === "study") {
+      const m = openModal(`<button class="x" type="button" data-close aria-label="close">✕</button><h2>${lang === "ru" ? "Изучение" : "O‘rganish"}</h2><div class="mh-study-menu"><button data-study="kana">あ　${lang === "ru" ? "Азбука" : "Kana"}</button><button data-study="kotoba">語　${lang === "ru" ? "Слова" : "Kotoba"}</button><button data-study="kanji">字　${lang === "ru" ? "Кандзи" : "Kanji"}</button></div>`, {focus:false});
+      const x = $("[data-close]",m); if (x) x.onclick = () => closeModal();
+      $$('[data-study]',m).forEach(q => q.onclick = () => { const pg=q.dataset.study; closeModal(true); showPage(pg); });
+    }
+  });
+  const isMobileStart = window.matchMedia && window.matchMedia("(max-width: 700px)").matches;
+  showPage(isMobileStart ? "home" : "kana");
   if (!S.profile) askName(true); else { Cloud.sync(); Cloud.pullData(); Home.maybe(); }
   window.addEventListener("online", () => { toast(t("onlineMsg")); Cloud.pushNow(); Cloud.sync(); });
   window.addEventListener("offline", () => toast(t("offlineMsg")));
