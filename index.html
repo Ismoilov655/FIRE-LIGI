@@ -1205,6 +1205,116 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
   header.top .tools #langSel{width:54px!important;min-width:54px!important;max-width:54px!important;height:32px!important;padding:0 3px!important;font-size:11px!important;}
   .brand b{font-size:14px!important;}
 }
+
+/* ===== MOBILE HEADER: 2 rows (brand + profile / 5 labeled tiles) ===== */
+@media (max-width:700px){
+  header.top{display:flex!important;flex-wrap:wrap!important;height:auto!important;min-height:0!important;align-items:center;gap:10px 8px!important;margin:0 0 12px!important;padding:4px 0 0!important;}
+  header.top .brand{order:1;flex:1 1 auto;min-width:0;}
+  header.top .brand b{font-size:21px!important;}
+  header.top>.seal-btn{display:flex!important;order:2;flex:0 0 auto;width:42px;height:42px;padding:0!important;margin:0!important;border:0;background:transparent;align-items:center;justify-content:center;box-shadow:none;}
+  header.top>.seal-btn>*:not(.seal){display:none!important;}
+  header.top>.seal-btn .seal{display:grid!important;width:42px;height:42px;}
+  header.top .tools{order:3;flex:1 0 100%!important;width:100%;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px!important;}
+  header.top .tools .chip-btn,header.top .tools .guide-fab.in-hdr,header.top .tools #langSel{position:static!important;width:100%!important;min-width:0!important;max-width:none!important;height:54px!important;padding:6px 2px!important;border-radius:14px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:19px;line-height:1;box-shadow:none;}
+  header.top .tools .streak{font-size:19px;}
+  header.top .tools .streak b{font-size:13px;}
+  header.top .tools .chip-btn[data-lbl]::after,header.top .tools .guide-fab[data-lbl]::after{content:attr(data-lbl);font:600 11px/1 var(--font-ui,system-ui);color:var(--ink-2);}
+  header.top .tools #langSel{display:block!important;-webkit-appearance:none;appearance:none;background-image:none!important;font-size:13px!important;font-weight:700;text-align:center;text-align-last:center;padding:20px 2px 0!important;box-sizing:border-box;}
+  header.top .tools .guide-fab.in-hdr{font-size:19px;}
+}
+
+/* ===== MOBILE v4: reference redesign (title bar, flat cards, line icons) ===== */
+@media (max-width:700px){
+  :root:not([data-theme="dark"]){--mobile-bg:#F5F1FA;--mobile-surface:#FFFFFF;--mobile-surface-2:#F0EAF8;--mobile-ink:#1A1A2E;--mobile-muted:#68688F;--mobile-line:#E6DFF2;--mobile-accent:#D63F7E;--mobile-pink:#D63F7E;--accent:#D63F7E;--accent-soft:rgba(214,63,126,.12);--bg:#F5F1FA;}
+  :root[data-theme="dark"]{--mobile-bg:#0A0818;--mobile-surface:#171329;--mobile-surface-2:#211B38;--mobile-line:#2A2442;--mobile-accent:#9A89F0;--mobile-pink:#E99AB8;--bg:#0A0818;}
+  header.top{height:auto!important;min-height:48px!important;margin:0 0 6px!important;padding:6px 0!important;display:flex!important;}
+  header.top .tools,header.top>.seal-btn,header.top .exam-fab,.goalbar{display:none!important;}
+  header.top .brand{display:none!important;}
+  body[data-pg="home"] header.top .brand{display:block!important;}
+  body[data-pg="home"] #pgTitle{display:none;}
+  #pgTitle{font:800 24px/1.2 var(--font-ui,system-ui);letter-spacing:-.03em;color:var(--mobile-ink);}
+  .mobile-nav{gap:0!important;}
+  .mobile-nav button{color:var(--mobile-muted)!important;}
+  .mobile-nav button.active{color:var(--mobile-accent)!important;background:color-mix(in srgb,var(--mobile-accent) 12%,transparent)!important;}
+  .mobile-nav .mn-ico{display:flex;align-items:center;justify-content:center;height:24px;}
+  .sub button[aria-selected="true"],.sub button.on{background:var(--mobile-accent)!important;color:#fff!important;box-shadow:none!important;}
+  .chip.on{background:var(--mobile-accent)!important;border-color:var(--mobile-accent)!important;color:#fff!important;}
+  .btn:not(.ghost):not(.sec){background:var(--mobile-accent);border-color:var(--mobile-accent);color:#fff;}
+  /* Home */
+  .hm{display:flex;flex-direction:column;gap:12px;padding-bottom:8px;}
+  .hm-hi h1{margin:2px 0 2px;font-size:22px!important;letter-spacing:-.03em;color:var(--mobile-ink);}
+  .hm-hi p{margin:0;font-size:13px;color:var(--mobile-muted);}
+  .hm-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .hm-tile,.hm-card,.hm-sec{border:1px solid var(--mobile-line);background:var(--mobile-surface);color:var(--mobile-ink);font:inherit;text-align:left;cursor:pointer;}
+  .hm-tile{display:flex;align-items:center;gap:11px;padding:13px;border-radius:16px;}
+  .hm-e{font-size:26px;}
+  .hm-tile b{display:block;font-size:18px;line-height:1.1;}
+  .hm-tile small,.hm-goal small,.hm-sec small{font-size:11px;color:var(--mobile-muted);}
+  .hm-card{display:block;width:100%;padding:14px;border-radius:16px;}
+  .hm-row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--mobile-muted);margin-bottom:8px;}
+  .hm-row b{font-size:26px;color:var(--mobile-ink);letter-spacing:-.03em;}
+  .hm-bar{height:8px;border-radius:99px;background:var(--mobile-surface-2);overflow:hidden;margin-bottom:6px;}
+  .hm-bar i{display:block;height:100%;border-radius:99px;background:var(--mobile-accent);}
+  .hm-cont,.hm-mock{display:flex;align-items:center;gap:12px;}
+  .hm-g{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:13px;background:color-mix(in srgb,var(--mobile-accent) 13%,transparent);color:var(--mobile-accent);font:700 22px var(--font-jp,serif);}
+  .hm-mock .hm-g{background:color-mix(in srgb,var(--mobile-pink) 16%,transparent);color:var(--mobile-pink);}
+  .hm-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+  .hm-t small{font-size:11px;color:var(--mobile-accent);font-weight:700;}
+  .hm-t b{font-size:15px;}.hm-t em{font-style:normal;font-size:12px;color:var(--mobile-muted);}
+  .hm-card>i,.pf-row i{font-style:normal;font-size:22px;color:var(--mobile-muted);}
+  .hm-h{margin:6px 2px 0;font-size:15px!important;color:var(--mobile-ink);}
+  .hm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .hm-sec{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px;border-radius:16px;}
+  .hm-sec .hm-g{margin-bottom:8px;}
+  .hm-sec b{font-size:15px;}
+  /* Profile */
+  .pf-wrap{display:flex;flex-direction:column;gap:14px;}
+  .pf-head{display:flex;align-items:center;gap:14px;padding:4px 2px;}
+  .pf-av{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--mobile-accent);color:#fff;font:700 22px var(--font-jp,serif);}
+  .pf-head h2{margin:0;font-size:20px!important;color:var(--mobile-ink);}
+  .pf-head p{margin:2px 0 0;font-size:12px;color:var(--mobile-muted);}
+  .pf-stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--mobile-line);background:var(--mobile-surface);border-radius:16px;}
+  .pf-stats div{padding:13px 6px;text-align:center;}
+  .pf-stats div+div{border-left:1px solid var(--mobile-line);}
+  .pf-stats b{display:block;font-size:20px;color:var(--mobile-ink);}
+  .pf-stats small{font-size:11px;color:var(--mobile-muted);}
+  .pf-list{border:1px solid var(--mobile-line);background:var(--mobile-surface);border-radius:16px;overflow:hidden;}
+  .pf-row{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:0;background:transparent;color:var(--mobile-ink);font:600 14px var(--font-ui,system-ui);text-align:left;cursor:pointer;}
+  .pf-row+.pf-row{border-top:1px solid var(--mobile-line);}
+  .pf-ic{width:30px;text-align:center;font-size:18px;}
+  .pf-tx{flex:1;}
+  .pf-row em{font-style:normal;font-size:13px;color:var(--mobile-muted);font-weight:500;}
+}
+@media(min-width:701px){#pgTitle{display:none;}}
+
+/* ===== MOBILE v4.1: one calm palette for cards, tags, buttons ===== */
+@media (max-width:700px){
+  :root:not([data-theme="dark"]){--face:#FFFFFF;--stroke:#E6DFF2;--line:#E6DFF2;--seal:#D63F7E;--good:#16875F;--bad:#C93A4A;--bad-soft:rgba(201,58,74,.10);}
+  :root[data-theme="dark"]{--face:#171329;--stroke:#2A2442;--line:#2A2442;--seal:#9A89F0;--good:#4BE3A0;--bad:#FF8A95;--bad-soft:rgba(255,138,149,.12);}
+  .face{background:var(--mobile-surface)!important;border:1px solid var(--mobile-line)!important;box-shadow:none!important;}
+  .face::before,.face::after{display:none!important;}
+  .tag{border:0!important;background:var(--mobile-surface-2)!important;color:var(--mobile-muted)!important;}
+  .tag.lv,.tag.pk{background:color-mix(in srgb,var(--mobile-accent) 15%,transparent)!important;color:var(--mobile-accent)!important;}
+  .bar{background:var(--mobile-surface-2)!important;}
+  .bar i{background:var(--mobile-accent)!important;box-shadow:none!important;}
+  .spk,.star-b{background:var(--mobile-surface-2)!important;color:var(--mobile-muted)!important;border:1px solid var(--mobile-line)!important;box-shadow:none!important;}
+  .exs{background:var(--mobile-surface-2)!important;border-color:var(--mobile-line)!important;}
+  .navrow.know .btn{box-shadow:none!important;}
+  .navrow.know .btn.no{background:var(--bad-soft)!important;color:var(--bad)!important;border:1.5px solid color-mix(in srgb,var(--bad) 45%,transparent)!important;}
+  :root .navrow.know .btn.yes{background:var(--good)!important;color:#fff!important;border:1.5px solid var(--good)!important;}
+  :root[data-theme="dark"] .navrow.know .btn.yes{color:#04261a!important;}
+  :root .navrow.know .btn:disabled,:root .navrow.know .btn.yes:disabled,:root .navrow.know .btn.no:disabled{background:transparent!important;color:var(--mobile-muted)!important;border:1.5px dashed var(--mobile-line)!important;opacity:.7;}
+  .kcard,.stat,.statbox{background:var(--mobile-surface)!important;border:1px solid var(--mobile-line)!important;box-shadow:none!important;}
+  .btn.ghost{background:transparent!important;color:var(--mobile-ink)!important;border:1px solid var(--mobile-line)!important;}
+  .res .pill,.pill{background:var(--mobile-surface-2)!important;color:var(--mobile-muted)!important;border:0!important;}
+  .fb-good,.ok{color:var(--good);}
+  .ftoggle,.fpanel{background:var(--mobile-surface)!important;border:1px solid var(--mobile-line)!important;color:var(--mobile-ink)!important;box-shadow:none!important;}
+  .exs .hl,.exs b,.exs mark{color:var(--mobile-accent)!important;background:transparent!important;}
+}
+@media (max-width:700px){
+  body[data-pg="home"] header.top{display:none!important;}
+  body[data-pg="home"] .app{padding-top:18px!important;}
+}
 </style>
 </head>
 <body>
@@ -1214,6 +1324,7 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
 <div class="app">
   <header class="top">
     <div class="brand"><b>Kanji <i>Flashcards</i></b><span id="brandSub"></span></div>
+    <span class="pg-title" id="pgTitle"></span>
     <button class="exam-fab" id="examBtn" type="button">試</button>
     <div class="tools">
       <button class="seal-btn" id="sealBtn" type="button"></button>
@@ -1242,6 +1353,7 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
     <section id="pg-kanji" hidden></section>
     <section id="pg-exam" hidden></section>
     <section id="pg-home" class="mobile-home" hidden></section>
+    <section id="pg-profile" class="mobile-home" hidden></section>
   </main>
   <nav class="mobile-nav" id="mobileNav" aria-label="Asosiy navigatsiya">
     <button type="button" data-mpg="home" class="active"><span class="mn-ico">⌂</span><small data-uz="Bosh sahifa" data-ru="Главная">Bosh sahifa</small></button>
@@ -2890,19 +3002,14 @@ function profileModal() {
     <button class="btn block" type="button" id="avPick" style="margin-top:10px"></button>
     <div class="lbl" style="margin-top:12px">${esc(t("goalLbl"))}</div>
     <div class="cntrow">${chipsHtml("goal", [["10", "10"], ["20", "20"], ["50", "50"], ["0", t("goalOff")]], String(S.goal))}${cntBox(S.goal, [["10", "10"], ["20", "20"], ["50", "50"], ["0", ""]])}</div><div class="note" style="margin-top:6px">${esc(t("goalHint"))}</div>
-    <div class="lbl" style="margin-top:12px">${esc(t("batchLbl"))}</div>
-    <div class="cntrow">${chipsHtml("bn", [["10", "10"], ["20", "20"], ["30", "30"], ["0", t("goalOff")]], String(S.bn))}${cntBox(S.bn, [["10", "10"], ["20", "20"], ["30", "30"], ["0", ""]])}</div><div class="note" style="margin-top:6px">${esc(t("batchHint"))}</div>
-    <button class="btn ghost block" type="button" id="pfStat" style="margin-top:10px">📊 ${esc(t("statBtn"))}</button>
     <div class="lbl" style="margin-top:12px">${esc(t("themeLbl"))}</div>
     ${chipsHtml("theme", [["light", "☀️ " + t("themeLight")], ["dark", "🌙 " + t("themeDark")]], dark ? "dark" : "light")}
-    ${furiBlock()}
-    ${petBlock()}
     ${installBlock()}
     ${acctBlock()}
     <div class="col"><button class="btn ghost" type="button" data-rename>${esc(t("rename"))}</button></div>`);
   $("[data-close]", m).onclick = () => closeModal();
   $("[data-rename]", m).onclick = () => askName(false);
-  bindAcct(m); bindInstall(m); bindPet(m); bindFuri(m);
+  bindAcct(m); bindInstall(m);
   let cur = Math.max(0, AVATARS.findIndex(x => x.k === S.avatar));
   const big = $("#avBig", m), stage = $("#avStage", m), pick = $("#avPick", m);
   const show = dir => {
@@ -2927,9 +3034,6 @@ function profileModal() {
   show(0);
   bindChips(m, "goal", v => { Act.setGoal(+v); $$(".chip", $('.chips[data-n="goal"]', m)).forEach(c => c.classList.toggle("on", c.dataset.v === v)); const ci = $(".cnt-in", m); if (ci) ci.value = ""; });
   bindCnt(m, "goal", n => Act.setGoal(n));
-  bindChips(m, "bn", v => { S.bn = +v; save(); $$(".chip", $('.chips[data-n="bn"]', m)).forEach(c => c.classList.toggle("on", c.dataset.v === v)); const cs = $$(".cnt-in", m); if (cs[1]) cs[1].value = ""; });
-  bindCnt(m, "bn", n => { S.bn = Math.max(4, n); save(); });
-  $("#pfStat", m).onclick = () => Act.stats();
   bindChips(m, "theme", v => { applyTheme(v, true); $$(".chip", $('.chips[data-n="theme"]', m)).forEach(c => c.classList.toggle("on", c.dataset.v === v)); });
 }
 
@@ -4677,7 +4781,49 @@ const MobileHome = {
     const goal = sec.querySelector('[data-home-action="goal"]'); if (goal) goal.onclick = () => Act.stats();
   }
 };
-const PAGES = { home: MobileHome, kana: Kana, kotoba: Kotoba, gram: Gram, kanji: Kanji, exam: Exam };
+const PG_DESC = () => lang === "ru" ? { kana: "Хирагана и катакана", kotoba: "Слова: карточки и тесты", gram: "Правила и примеры", kanji: "Кандзи и слова", exam: "Пробный экзамен" } : { kana: "Hiragana va katakana", kotoba: "So‘zlar: kartalar va test", gram: "Qoidalar va misollar", kanji: "Kanji va so‘zlari", exam: "Mock imtihon" };
+MobileHome.render = function (sec = $("#pg-home")) {
+  if (!sec) return;
+  const ru = lang === "ru", T = PG_TTL(), D = PG_DESC();
+  const name = S.profile && S.profile.name ? esc(S.profile.name) : (ru ? "друг" : "do‘st");
+  const g = (S.goal | 0) || 20, n = Act.today(), pct = Math.min(100, Math.round(n / g * 100));
+  const last = ["kana", "kotoba", "gram", "kanji", "exam"].includes(S.lastPg) ? S.lastPg : "kana";
+  const L = ru ? { hi: "Привет", sub: "Что учим сегодня?", st: "Серия", lb: "Рейтинг", lbv: "Открыть", goal: "Цель на сегодня", cont: "Продолжить", sec: "Разделы", mock: "Пробный экзамен JLPT", mockd: "Начать экзамен" } : { hi: "Salom", sub: "Bugun nimalarni o‘rganamiz?", st: "Seriya", lb: "Reyting", lbv: "Ochish", goal: "Bugungi maqsad", cont: "Davom etish", sec: "Bo‘limlar", mock: "JLPT Mock Test", mockd: "Imtihonni boshlash" };
+  const tile = (k, d, ic) => `<button type="button" class="hm-sec" data-home-go="${k}"><span class="hm-g">${ic}</span><b>${T[k]}</b><small>${D[k]}</small></button>`;
+  sec.innerHTML = `<div class="hm"><div class="hm-hi"><h1>${L.hi}, ${name} 👋</h1><p>${L.sub}</p></div>
+    <div class="hm-tiles"><button type="button" class="hm-tile" data-act="streak"><span class="hm-e">🔥</span><span><b>${liveStreak()}</b><small>${L.st}</small></span></button><button type="button" class="hm-tile" data-act="lb"><span class="hm-e">🏆</span><span><b>${L.lb}</b><small>${L.lbv}</small></span></button></div>
+    <button type="button" class="hm-card hm-goal" data-act="stats"><div class="hm-row"><span>${L.goal}</span><b>${pct}%</b></div><div class="hm-bar"><i style="width:${pct}%"></i></div><small>${n} / ${g}</small></button>
+    <button type="button" class="hm-card hm-cont" data-home-go="${last}"><span class="hm-g">${{ kana: "あ", kotoba: "語", gram: "文", kanji: "字", exam: "試" }[last]}</span><span class="hm-t"><small>${L.cont}</small><b>${T[last]}</b><em>${D[last]}</em></span><i>›</i></button>
+    <h3 class="hm-h">${L.sec}</h3><div class="hm-grid">${tile("kana", 0, "あ")}${tile("kotoba", 0, "語")}${tile("gram", 0, "文")}${tile("kanji", 0, "字")}</div>
+    <button type="button" class="hm-card hm-mock" data-home-go="exam"><span class="hm-g">試</span><span class="hm-t"><b>${L.mock}</b><em>${L.mockd}</em></span><i>›</i></button></div>`;
+  $$("[data-home-go]", sec).forEach(b => b.onclick = () => showPage(b.dataset.homeGo));
+  const A = { streak: () => $("#streakBtn").click(), lb: () => $("#lbBtn").click(), stats: () => Act.stats() };
+  $$("[data-act]", sec).forEach(b => b.onclick = () => A[b.dataset.act]());
+};
+const PG_TTL = () => lang === "ru" ? { home: "Kanji Flashcards", kana: "Азбука", kotoba: "Слова", gram: "Грамматика", kanji: "Кандзи", exam: "Экзамен", profile: "Профиль" } : { home: "Kanji Flashcards", kana: "Kana", kotoba: "Kotoba", gram: "Grammatika", kanji: "Kanji", exam: "Imtihon", profile: "Profil" };
+const SVG = { home: '<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>', study: '<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>', gram: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>', exam: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>', profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>' };
+const svgI = k => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG[k]}</svg>`;
+const MobileProfile = {
+  init(sec) { this.render(sec); },
+  render(sec = $("#pg-profile")) {
+    if (!sec) return;
+    const ru = lang === "ru", dark = document.documentElement.getAttribute("data-theme") === "dark";
+    const name = S.profile && S.profile.name ? esc(S.profile.name) : (ru ? "Гость" : "Mehmon");
+    const g = (S.goal | 0) || 20, n = Act.today(), sealT = ($("#sealBtn .seal") || {}).textContent || "浪人";
+    const L = ru ? { st: "Серия", pt: "Баллы", td: "Сегодня", a: "Профиль и ранг", b: "Статистика", c: "Ошибки", d: "Рейтинг", e: "Язык", f: "Тема", h: "Помощь", dk: "Тёмная", lt: "Светлая" } : { st: "Seriya", pt: "Ball", td: "Bugun", a: "Profil va unvon", b: "Statistika", c: "Xatolarim", d: "Reyting", e: "Til", f: "Tema", h: "Yordam", dk: "Qorong‘i", lt: "Yorug‘" };
+    const row = (k, ic, tx, v) => `<button type="button" class="pf-row" data-pf="${k}"><span class="pf-ic">${ic}</span><span class="pf-tx">${tx}</span>${v ? `<em>${v}</em>` : ""}<i>›</i></button>`;
+    sec.innerHTML = `<div class="pf-wrap"><div class="pf-head"><span class="pf-av">${esc(sealT.trim().slice(0, 2))}</span><div><h2>${name}</h2><p>${S.sen ? "∞" : ""}${S.profile ? "" : (ru ? "Войдите, чтобы сохранять прогресс" : "Kiring — natijalar saqlanadi")}</p></div></div>
+      <div class="pf-stats"><div><b>${liveStreak()}</b><small>${L.st}</small></div><div><b>${S.sen ? "∞" : (S.score || 0)}</b><small>${L.pt}</small></div><div><b>${n}/${g}</b><small>${L.td}</small></div></div>
+      <div class="pf-list">${row("prof", "👤", L.a)}${row("stats", "📊", L.b)}${row("mist", "📓", L.c)}${row("lb", "🏆", L.d)}${row("lang", "🌐", L.e, lang.toUpperCase())}${row("theme", dark ? "🌙" : "☀️", L.f, dark ? L.dk : L.lt)}${row("help", "❓", L.h)}</div></div>`;
+    const go = {
+      prof: () => { if (S.profile) profileModal(); else askName(true); }, stats: () => Act.stats(), mist: () => Mist.open(), lb: () => $("#lbBtn").click(), help: () => $("#guideBtn").click(),
+      lang: () => { const ls = $("#langSel"); ls.value = lang === "ru" ? "uz" : "ru"; ls.dispatchEvent(new Event("change")); },
+      theme: () => { applyTheme(dark ? "light" : "dark", true); this.render(); }
+    };
+    $$("[data-pf]", sec).forEach(b => b.onclick = () => go[b.dataset.pf]());
+  }
+};
+const PAGES = { home: MobileHome, profile: MobileProfile, kana: Kana, kotoba: Kotoba, gram: Gram, kanji: Kanji, exam: Exam };
 const inited = {};
 let curPage = null;
 
@@ -4695,7 +4841,7 @@ function staticTexts() {
   $("#pages").setAttribute("aria-label", t("pages"));
   document.title = t("title");
 }
-const PAGE_ORDER = ["home", "kana", "kotoba", "gram", "kanji", "exam"];
+const PAGE_ORDER = ["home", "profile", "kana", "kotoba", "gram", "kanji", "exam"];
 let snTimer = 0;
 function snItems(sec) {                                          // the visible blocks of a page, in reading order
   const out = [];
@@ -4711,6 +4857,8 @@ function showPage(p) {
   snClean();
   const prev = curPage; curPage = p;
   document.body.dataset.pg = p;
+  if (["kana", "kotoba", "gram", "kanji", "exam"].includes(p)) { S.lastPg = p; save(); }
+  const tt = $("#pgTitle"); if (tt) tt.textContent = PG_TTL()[p] || "";
   const sec = $("#pg-" + p);
   const isMobile = window.matchMedia && window.matchMedia("(max-width:700px)").matches;
   const oldSec = prev && prev !== p ? $("#pg-" + prev) : null;
@@ -4732,7 +4880,7 @@ function showPage(p) {
   }
   $$("#pages .pg-btn").forEach(b => { const on = b.dataset.pg === p; b.classList.toggle("on", on); b.setAttribute("aria-current", on ? "page" : "false"); });
   $$("#mobileNav [data-mpg]").forEach(b => { const key = b.dataset.mpg; const on = key === p || (key === "study" && ["kana","kotoba","kanji"].includes(p)); b.classList.toggle("active", on); });
-  if (!inited[p]) { inited[p] = true; PAGES[p].init(sec); }
+  if (!inited[p]) { inited[p] = true; PAGES[p].init(sec); } else if (p === "home" || p === "profile") PAGES[p].render();
   // Reset scroll after the browser has applied the hidden state and new content.
   if (isMobile) requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
   else window.scrollTo({ top: 0, left: 0 });
@@ -4741,6 +4889,7 @@ function setLang(l) {
   lang = l; S.lang = l; save(); staticTexts(); renderProfile(); Mist.badge(); Act.bar(); $("#guideBtn").title = $("#guideBtn").ariaLabel = t("guideTitle");
   Object.keys(inited).forEach(p => PAGES[p].render());
   if (inited.home) MobileHome.render();
+  { const tt = $("#pgTitle"); if (tt) tt.textContent = PG_TTL()[curPage] || ""; }
   $$("#mobileNav small").forEach(el => { const key = lang === "ru" ? "ru" : "uz"; el.textContent = el.dataset[key]; });
 }
 
@@ -4793,13 +4942,17 @@ function boot() {
     const key = b.dataset.mpg;
     if (key === "home") showPage("home");
     else if (key === "gram" || key === "exam") showPage(key);
-    else if (key === "profile") { if (S.profile) profileModal(); else askName(true); }
+    else if (key === "profile") showPage("profile");
     else if (key === "study") {
       const m = openModal(`<button class="x" type="button" data-close aria-label="close">✕</button><h2>${lang === "ru" ? "Изучение" : "O‘rganish"}</h2><div class="mh-study-menu"><button data-study="kana">あ　${lang === "ru" ? "Азбука" : "Kana"}</button><button data-study="kotoba">語　${lang === "ru" ? "Слова" : "Kotoba"}</button><button data-study="kanji">字　${lang === "ru" ? "Кандзи" : "Kanji"}</button></div>`, {focus:false});
       const x = $("[data-close]",m); if (x) x.onclick = () => closeModal();
       $$('[data-study]',m).forEach(q => q.onclick = () => { const pg=q.dataset.study; closeModal(true); showPage(pg); });
     }
   });
+  const hdrLbl = () => { const L = lang === "ru" ? ["Ошибки","Рейтинг","Помощь"] : ["Kitob","Reyting","Yordam"]; [["mistBtn",0],["lbBtn",1],["guideBtn",2]].forEach(([i,k]) => { const e = $("#" + i); if (e) e.dataset.lbl = L[k]; }); const ls = $("#langSel"); if (ls) ls.dataset.lbl = ""; };
+  { const sb = $("#sealBtn"), hd = $("header.top"); if (sb && hd && window.matchMedia && matchMedia("(max-width:700px)").matches) hd.appendChild(sb); }
+  $$("#mobileNav [data-mpg]").forEach(b => { const i = $(".mn-ico", b); if (i) i.innerHTML = svgI(b.dataset.mpg); });
+  hdrLbl(); $("#langSel").addEventListener("change", () => setTimeout(hdrLbl, 0));
   { const g = $("#guideBtn"), tl = $("header.top .tools"); if (g && tl && window.matchMedia && matchMedia("(max-width:700px)").matches) { tl.appendChild(g); g.classList.add("in-hdr"); } }
   const isMobileStart = window.matchMedia && window.matchMedia("(max-width: 700px)").matches;
   showPage(isMobileStart ? "home" : "kana");
