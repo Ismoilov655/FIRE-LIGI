@@ -926,7 +926,7 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
   .mh-study-card{min-height:122px;padding:12px;}
   .mobile-nav button small{font-size:9px;}
 }
-@media(min-width:701px){.mobile-nav{display:none!important;}#pg-home{display:none!important;}}
+@media(min-width:701px){.mobile-nav{display:none!important;}}
 
 
 
@@ -1223,8 +1223,8 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
   header.top .tools .guide-fab.in-hdr{font-size:19px;}
 }
 
-/* ===== MOBILE v4: reference redesign (title bar, flat cards, line icons) ===== */
-@media (max-width:700px){
+/* ===== v4: reference redesign (title bar, flat cards, line icons) ===== */
+@media all{
   :root:not([data-theme="dark"]){--mobile-bg:#F5F1FA;--mobile-surface:#FFFFFF;--mobile-surface-2:#F0EAF8;--mobile-ink:#1A1A2E;--mobile-muted:#68688F;--mobile-line:#E6DFF2;--mobile-accent:#D63F7E;--mobile-pink:#D63F7E;--accent:#D63F7E;--accent-soft:rgba(214,63,126,.12);--bg:#F5F1FA;}
   :root[data-theme="dark"]{--mobile-bg:#0A0818;--mobile-surface:#171329;--mobile-surface-2:#211B38;--mobile-line:#2A2442;--mobile-accent:#9A89F0;--mobile-pink:#E99AB8;--bg:#0A0818;}
   header.top{height:auto!important;min-height:48px!important;margin:0 0 6px!important;padding:6px 0!important;display:flex!important;}
@@ -1285,10 +1285,9 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
   .pf-tx{flex:1;}
   .pf-row em{font-style:normal;font-size:13px;color:var(--mobile-muted);font-weight:500;}
 }
-@media(min-width:701px){#pgTitle{display:none;}}
 
-/* ===== MOBILE v4.1: one calm palette for cards, tags, buttons ===== */
-@media (max-width:700px){
+/* ===== v4.1: one calm palette for cards, tags, buttons ===== */
+@media all{
   :root:not([data-theme="dark"]){--face:#FFFFFF;--stroke:#E6DFF2;--line:#E6DFF2;--seal:#D63F7E;--good:#16875F;--bad:#C93A4A;--bad-soft:rgba(201,58,74,.10);}
   :root[data-theme="dark"]{--face:#171329;--stroke:#2A2442;--line:#2A2442;--seal:#9A89F0;--good:#4BE3A0;--bad:#FF8A95;--bad-soft:rgba(255,138,149,.12);}
   .face{background:var(--mobile-surface)!important;border:1px solid var(--mobile-line)!important;box-shadow:none!important;}
@@ -1314,6 +1313,61 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
 @media (max-width:700px){
   body[data-pg="home"] header.top{display:none!important;}
   body[data-pg="home"] .app{padding-top:18px!important;}
+}
+
+/* ===== DESKTOP: sidebar layout ===== */
+.hm-week{grid-area:week;}
+.hm-bars{display:flex;align-items:flex-end;gap:10px;height:110px;margin-top:6px;}
+.hm-bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;}
+.hm-bars i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:var(--mobile-surface-2);}
+.hm-bars i.on{background:var(--mobile-accent);}
+.hm-bars small{font-size:11px;color:var(--mobile-muted);}
+#side{display:none;}
+@media (min-width:701px){
+  :root[data-theme="dark"]{--mobile-ink:#F6F2FC;--mobile-muted:#A89FC4;}
+  body{padding-left:248px;background:var(--mobile-bg)!important;color:var(--mobile-ink);}
+  .app{max-width:1140px!important;padding:22px 36px 60px!important;}
+  #side{display:flex;position:fixed;z-index:60;left:0;top:0;bottom:0;width:248px;flex-direction:column;gap:6px;padding:20px 14px;background:var(--mobile-surface);border-right:1px solid var(--mobile-line);}
+  #side nav{display:flex;flex-direction:column;gap:4px;}
+  .s-brand{display:flex;align-items:center;gap:11px;padding:2px 8px 18px;border:0;background:transparent;color:var(--mobile-ink);cursor:pointer;text-align:left;font:800 17px var(--font-ui,system-ui);}
+  .s-brand i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--mobile-accent);color:#fff;font:700 19px var(--font-jp,serif);font-style:normal;}
+  .s-brand b span{color:var(--mobile-accent);}
+  .s-it{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:12px;background:transparent;color:var(--mobile-muted);font:600 14px var(--font-ui,system-ui);cursor:pointer;text-align:left;transition:background .15s,color .15s;}
+  .s-it:hover{background:var(--mobile-surface-2);color:var(--mobile-ink);}
+  .s-it.on{background:color-mix(in srgb,var(--mobile-accent) 13%,transparent);color:var(--mobile-accent);}
+  .s-bot{margin-top:auto;display:flex;flex-direction:column;gap:8px;}
+  .s-me{display:flex;align-items:center;gap:11px;width:100%;padding:11px;border:1px solid var(--mobile-line);border-radius:14px;background:transparent;color:var(--mobile-ink);cursor:pointer;text-align:left;font:inherit;}
+  .s-me.on{border-color:var(--mobile-accent);}
+  .s-me em{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--mobile-accent);color:#fff;font:700 14px var(--font-jp,serif);font-style:normal;}
+  .s-me b{display:block;font-size:14px;}.s-me small{color:var(--mobile-muted);font-size:11px;}
+  header.top{display:flex!important;align-items:center;justify-content:space-between;height:auto!important;margin:0 0 18px!important;padding:0!important;}
+  body header.top .brand,body[data-pg] header.top .brand,header.top .exam-fab,header.top>.seal-btn,header.top .seal-btn,#pages,.goalbar{display:none!important;}
+  header.top .tools{display:flex!important;gap:8px;margin-left:auto;}
+  #pgTitle{display:block;font:800 28px/1.1 var(--font-ui,system-ui);letter-spacing:-.03em;color:var(--mobile-ink);}
+  body[data-pg="home"] #pgTitle{display:none;}
+  body[data-pg="home"] header.top{position:absolute;right:36px;top:22px;margin:0!important;z-index:5;}
+  main>section:not(#pg-home):not(#pg-profile){max-width:880px;margin:0 auto;}
+  .hm{display:grid;grid-template-columns:1.1fr 1.1fr .9fr;grid-template-areas:"hi hi hi" "goal cont tiles" "h h h" "grid grid grid" "week week mock";gap:16px;}
+  .hm-hi{grid-area:hi;}.hm-hi h1{font-size:30px!important;}.hm-hi p{font-size:15px;}
+  .hm-tiles{grid-area:tiles;grid-template-columns:1fr;}
+  .hm-goal{grid-area:goal;}.hm-cont{grid-area:cont;}.hm-h{grid-area:h;margin-top:8px;}
+  .hm-grid{grid-area:grid;grid-template-columns:repeat(4,1fr);}
+  .hm-mock{grid-area:mock;}
+  .hm-card,.hm-tile,.hm-sec{transition:border-color .15s,transform .15s;}
+  .hm-card:hover,.hm-tile:hover,.hm-sec:hover{border-color:var(--mobile-accent);}
+  .pf-wrap{max-width:680px;margin:0;}
+  .hm-goal{display:flex;flex-direction:column;justify-content:center;}
+  .hm-row b{font-size:34px;}
+}
+
+/* ===== ONE PALETTE EVERYWHERE (overrides seasonal/legacy tokens) ===== */
+@media all{
+  :root[data-theme="dark"],:root[data-season][data-theme="dark"]{--bg:#0A0818;--bg-2:#0A0818;--ink:#F6F2FC;--ink-2:#C2B9D9;--ink-3:#8F86AC;--glass:#171329;--glass-2:#1E1836;--face:#171329;--stroke:#2A2442;--line:#2A2442;--accent:#9A89F0;--accent-2:#E99AB8;--accent-soft:rgba(154,137,240,.15);--accent-ink:#12102A;--shadow:none;--shadow-lg:none;--glow:none;}
+  :root:not([data-theme="dark"]),:root[data-season]:not([data-theme="dark"]){--bg:#F5F1FA;--bg-2:#F5F1FA;--ink:#1A1A2E;--ink-2:#4A4A70;--ink-3:#68688F;--glass:#FFFFFF;--glass-2:#FBF8FE;--face:#FFFFFF;--stroke:#E6DFF2;--line:#E6DFF2;--accent:#D63F7E;--accent-2:#7B62E6;--accent-soft:rgba(214,63,126,.11);--accent-ink:#FFFFFF;--shadow:none;--shadow-lg:none;--glow:none;}
+  input,select,textarea{background:var(--glass)!important;border-color:var(--line)!important;color:var(--ink)!important;}
+  .search,.sbox,.search>*{border-radius:14px!important;}
+  .search input,.sbox input,.search>input{background:transparent!important;border:0!important;box-shadow:none!important;}
+  .panel,.glass,.fpanel,.ftoggle,.wotd,.search,.sbox,.kcard{background:var(--glass)!important;border:1px solid var(--line)!important;box-shadow:none!important;}
 }
 </style>
 </head>
@@ -4789,19 +4843,33 @@ MobileHome.render = function (sec = $("#pg-home")) {
   const g = (S.goal | 0) || 20, n = Act.today(), pct = Math.min(100, Math.round(n / g * 100));
   const last = ["kana", "kotoba", "gram", "kanji", "exam"].includes(S.lastPg) ? S.lastPg : "kana";
   const L = ru ? { hi: "Привет", sub: "Что учим сегодня?", st: "Серия", lb: "Рейтинг", lbv: "Открыть", goal: "Цель на сегодня", cont: "Продолжить", sec: "Разделы", mock: "Пробный экзамен JLPT", mockd: "Начать экзамен" } : { hi: "Salom", sub: "Bugun nimalarni o‘rganamiz?", st: "Seriya", lb: "Reyting", lbv: "Ochish", goal: "Bugungi maqsad", cont: "Davom etish", sec: "Bo‘limlar", mock: "JLPT Mock Test", mockd: "Imtihonni boshlash" };
+  const wk = []; for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); wk.push([(S.act && S.act[dayStr(d)]) || 0, (ru ? ["Вс","Пн","Вт","Ср","Чт","Пт","Сб"] : ["Ya","Du","Se","Ch","Pa","Ju","Sh"])[d.getDay()]]); }
+  const wmax = Math.max(g, ...wk.map(x => x[0])), wtot = wk.reduce((a, x) => a + x[0], 0);
+  const week = `<div class="hm-card hm-week"><div class="hm-row"><span>${ru ? "Активность за неделю" : "Haftalik faollik"}</span><b>${wtot}</b></div><div class="hm-bars">${wk.map((x, i) => `<div><i class="${i === 6 ? "on" : ""}" style="height:${Math.max(6, Math.round(x[0] / wmax * 100))}%"></i><small>${x[1]}</small></div>`).join("")}</div></div>`;
   const tile = (k, d, ic) => `<button type="button" class="hm-sec" data-home-go="${k}"><span class="hm-g">${ic}</span><b>${T[k]}</b><small>${D[k]}</small></button>`;
   sec.innerHTML = `<div class="hm"><div class="hm-hi"><h1>${L.hi}, ${name} 👋</h1><p>${L.sub}</p></div>
     <div class="hm-tiles"><button type="button" class="hm-tile" data-act="streak"><span class="hm-e">🔥</span><span><b>${liveStreak()}</b><small>${L.st}</small></span></button><button type="button" class="hm-tile" data-act="lb"><span class="hm-e">🏆</span><span><b>${L.lb}</b><small>${L.lbv}</small></span></button></div>
     <button type="button" class="hm-card hm-goal" data-act="stats"><div class="hm-row"><span>${L.goal}</span><b>${pct}%</b></div><div class="hm-bar"><i style="width:${pct}%"></i></div><small>${n} / ${g}</small></button>
     <button type="button" class="hm-card hm-cont" data-home-go="${last}"><span class="hm-g">${{ kana: "あ", kotoba: "語", gram: "文", kanji: "字", exam: "試" }[last]}</span><span class="hm-t"><small>${L.cont}</small><b>${T[last]}</b><em>${D[last]}</em></span><i>›</i></button>
     <h3 class="hm-h">${L.sec}</h3><div class="hm-grid">${tile("kana", 0, "あ")}${tile("kotoba", 0, "語")}${tile("gram", 0, "文")}${tile("kanji", 0, "字")}</div>
-    <button type="button" class="hm-card hm-mock" data-home-go="exam"><span class="hm-g">試</span><span class="hm-t"><b>${L.mock}</b><em>${L.mockd}</em></span><i>›</i></button></div>`;
+    <button type="button" class="hm-card hm-mock" data-home-go="exam"><span class="hm-g">試</span><span class="hm-t"><b>${L.mock}</b><em>${L.mockd}</em></span><i>›</i></button>${week}</div>`;
   $$("[data-home-go]", sec).forEach(b => b.onclick = () => showPage(b.dataset.homeGo));
   const A = { streak: () => $("#streakBtn").click(), lb: () => $("#lbBtn").click(), stats: () => Act.stats() };
   $$("[data-act]", sec).forEach(b => b.onclick = () => A[b.dataset.act]());
 };
+const buildSide = () => {
+  let sd = $("#side"); if (!sd) { sd = document.createElement("aside"); sd.id = "side"; document.body.appendChild(sd); }
+  const ru = lang === "ru", T = PG_TTL(), dark = document.documentElement.getAttribute("data-theme") === "dark";
+  const it = [["home", ru ? "Главная" : "Bosh sahifa"], ["kana", T.kana], ["kotoba", T.kotoba], ["gram", T.gram], ["kanji", T.kanji], ["exam", T.exam]];
+  const name = S.profile && S.profile.name ? esc(S.profile.name) : (ru ? "Гость" : "Mehmon"), sealT = (($("#sealBtn .seal") || {}).textContent || "浪人").trim().slice(0, 2);
+  sd.innerHTML = `<button type="button" class="s-brand" data-s="home"><i>日</i><b>Kanji <span>Flashcards</span></b></button>
+    <nav>${it.map(([k, l]) => `<button type="button" class="s-it${curPage === k ? " on" : ""}" data-s="${k}">${svgI(k)}<span>${l}</span></button>`).join("")}</nav>
+    <div class="s-bot"><button type="button" class="s-it" data-s="theme">${dark ? "🌙" : "☀️"}<span>${ru ? "Тема: " : "Mavzu: "}${dark ? (ru ? "тёмная" : "qorong‘i") : (ru ? "светлая" : "yorug‘")}</span></button>
+    <button type="button" class="s-me${curPage === "profile" ? " on" : ""}" data-s="profile"><em>${esc(sealT)}</em><span><b>${name}</b><small>${esc(rankName(rankIdx(S.score, S.sen)))}</small></span></button></div>`;
+  $$("[data-s]", sd).forEach(b => b.onclick = () => { const k = b.dataset.s; if (k === "theme") { applyTheme(dark ? "light" : "dark", true); buildSide(); if (curPage === "profile") MobileProfile.render(); } else showPage(k); });
+};
 const PG_TTL = () => lang === "ru" ? { home: "Kanji Flashcards", kana: "Азбука", kotoba: "Слова", gram: "Грамматика", kanji: "Кандзи", exam: "Экзамен", profile: "Профиль" } : { home: "Kanji Flashcards", kana: "Kana", kotoba: "Kotoba", gram: "Grammatika", kanji: "Kanji", exam: "Imtihon", profile: "Profil" };
-const SVG = { home: '<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>', study: '<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>', gram: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>', exam: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>', profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>' };
+const SVG = { kana: '<path d="M5 6h14M9 3v3M7 6c0 5 3 8 8 9M15 6c0 4-3 8-8 10"/>', kotoba: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>', kanji: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/>', home: '<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>', study: '<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>', gram: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>', exam: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>', profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>' };
 const svgI = k => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG[k]}</svg>`;
 const MobileProfile = {
   init(sec) { this.render(sec); },
@@ -4857,6 +4925,7 @@ function showPage(p) {
   snClean();
   const prev = curPage; curPage = p;
   document.body.dataset.pg = p;
+  buildSide();
   if (["kana", "kotoba", "gram", "kanji", "exam"].includes(p)) { S.lastPg = p; save(); }
   const tt = $("#pgTitle"); if (tt) tt.textContent = PG_TTL()[p] || "";
   const sec = $("#pg-" + p);
@@ -4889,6 +4958,7 @@ function setLang(l) {
   lang = l; S.lang = l; save(); staticTexts(); renderProfile(); Mist.badge(); Act.bar(); $("#guideBtn").title = $("#guideBtn").ariaLabel = t("guideTitle");
   Object.keys(inited).forEach(p => PAGES[p].render());
   if (inited.home) MobileHome.render();
+  buildSide();
   { const tt = $("#pgTitle"); if (tt) tt.textContent = PG_TTL()[curPage] || ""; }
   $$("#mobileNav small").forEach(el => { const key = lang === "ru" ? "ru" : "uz"; el.textContent = el.dataset[key]; });
 }
@@ -4927,7 +4997,7 @@ function boot() {
   $("#mistBtn").onclick = () => Mist.open(); Mist.badge();
   $("#goalBar").onclick = () => Act.stats(); Act.bar();
   $("#guideBtn").onclick = () => Guide.open();
-  $(".brand b").onclick = () => { if (window.matchMedia && window.matchMedia("(max-width: 700px)").matches) showPage("home"); else Home.open(); };
+  $(".brand b").onclick = () => { showPage("home"); };
   Pet.init();
   // the "?" button hides only while a quiz is actually on screen (it used to stay hidden after leaving a quiz)
   const syncFab = () => { document.body.classList.toggle("inquiz", !!document.querySelector("main > section:not([hidden]) .qtop")); document.body.classList.toggle("onexam", !$("#pg-exam").hidden); };
@@ -4955,7 +5025,7 @@ function boot() {
   hdrLbl(); $("#langSel").addEventListener("change", () => setTimeout(hdrLbl, 0));
   { const g = $("#guideBtn"), tl = $("header.top .tools"); if (g && tl && window.matchMedia && matchMedia("(max-width:700px)").matches) { tl.appendChild(g); g.classList.add("in-hdr"); } }
   const isMobileStart = window.matchMedia && window.matchMedia("(max-width: 700px)").matches;
-  showPage(isMobileStart ? "home" : "kana");
+  showPage("home");
   if (!S.profile) askName(true); else { Cloud.sync(); Cloud.pullData(); Home.maybe(); }
   window.addEventListener("online", () => { toast(t("onlineMsg")); Cloud.pushNow(); Cloud.sync(); });
   window.addEventListener("offline", () => toast(t("offlineMsg")));
