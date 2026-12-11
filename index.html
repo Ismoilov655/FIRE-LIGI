@@ -1433,6 +1433,32 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
   #pg-kana .kcell small,#pg-kana .kcell>:nth-child(2){font-size:13px!important;color:var(--ink-3);}
   #pg-kana .kgroup h3{font-size:18px;margin:6px 0 8px;}
 }
+
+/* ===== EXAM page: Minimal Dark Education UI ===== */
+.ex-head{display:flex;align-items:center;gap:16px;margin-bottom:16px;}
+.ex-ic{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:14px;background:var(--accent);color:#fff;font:700 26px var(--font-jp,serif);}
+.ex-head h2{margin:0;font-size:24px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.ex-head h2 em{font:700 12px var(--font-ui,system-ui);font-style:normal;padding:4px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);}
+.ex-head p{margin:4px 0 0;color:var(--ink-3);font-size:14px;}
+.ex-stats{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:16px;margin-bottom:16px;}
+.ex-st{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:20px;border-radius:18px;background:var(--glass);border:1px solid var(--line);}
+.ex-st b{font-size:28px;letter-spacing:-.03em;}.ex-st span{font-size:13px;color:var(--ink-3);}
+.ex-ring{flex-direction:row;align-items:center;gap:16px;}.ex-ring div{display:flex;flex-direction:column;gap:4px;}
+.ex-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;align-items:start;}
+.ex-2>.panel,.ex-blk{margin:0!important;}
+.ex-blk{margin-bottom:16px!important;}
+.ex-bh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+.ex-bh h3{margin:0;font-size:17px;}.ex-bh span{font-size:13px;color:var(--ink-3);}
+.ex-pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.ex-pg h4{margin:0 0 8px;font-size:14px;color:var(--ink-2);}
+.ex-mocks{display:grid;grid-template-columns:1fr;gap:10px;}
+.ex-mocks .ex-mock{margin:0!important;background:var(--glass-2)!important;}
+.ex-histb{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;}
+.ex-plan .ex-pi,.ex-prac .ex-pi{width:100%;}
+@media (max-width:1100px){.ex-pgrid{grid-template-columns:1fr 1fr;}.ex-stats{grid-template-columns:1fr 1fr;}.ex-ring{grid-column:1/-1;}}
+@media (max-width:860px){.ex-2,.ex-mocks{grid-template-columns:1fr;}}
+@media (max-width:560px){.ex-pgrid{grid-template-columns:1fr;}.ex-stats{grid-template-columns:repeat(3,1fr);gap:10px;}.ex-st{padding:12px;}.ex-st b{font-size:20px;}.ex-st span{font-size:11.5px;}.ex-st{padding:16px;}.ex-st b{font-size:24px;}}
+.ex-next{margin-left:auto;text-align:right;display:flex;flex-direction:column;gap:2px;}.ex-next b{font-size:22px;color:var(--accent);}.ex-next span{font-size:12.5px;color:var(--ink-3);}@media(max-width:560px){.ex-head{flex-wrap:wrap}.ex-next{margin-left:0;text-align:left;width:100%}}
 </style>
 </head>
 <body>
@@ -4484,7 +4510,7 @@ const Exam = {
     const bm = {}; H.forEach(h => { const e = (bm[h.m] = bm[h.m] || {}); const c = e[h.p]; e[h.p] = { h, cnt: (c ? c.cnt : 0) + 1 }; });
     const ord = ["moji", "gr", "g", "r", "c"], mockBlock = Object.keys(bm).map(Number).sort((x, y) => x - y).map(m => `<div class="wk-m"><b>${esc(ex("mock"))} ${m + 1}</b>${ord.filter(p => bm[m][p]).map(p => { const e = bm[m][p]; return bar(e.h.pct, this.secName(p), e.h.o + "/" + e.h.n + (e.cnt > 1 ? " · " + (ru ? "последняя из " : "so'nggi, ") + e.cnt + (ru ? "" : " urinishdan") : ""), (e.h.a || e.h.va) ? IX.get(e.h) : null); }).join("")}</div>`).join("");
     const body = secs.length ? `<p class="info" style="margin:12px 0 6px">${esc(ru ? "По каждому мок-тесту (последняя попытка). Нажмите — разбор ошибок" : "Har bir mock bo'yicha (so'nggi urinish). Bossangiz, xatolar tahlili ochiladi")}</p>${mockBlock}${mons.length ? `<p class="info" style="margin:14px 0 6px">${esc(ru ? "Самые слабые задания" : "Eng zaif mondailar")}</p>${mons.map(k => { const d = desc(k); const [pp, mi] = k.split("|"), dp = this.drillPart(pp, +mi); return bar(pc(mon[k]), d[0], d[1] + " (" + mon[k][0] + "/" + mon[k][1] + ")", lastW[k]) + (dp ? `<button class="btn sm ex-dr" data-dp="drill|${dp}|${mi}" type="button">🎯 ${esc(ru ? "Тренировать" : "Mashq qilish")}</button>` : ""); }).join("")}` : ""}` : `<div class="info" style="margin-top:10px">${esc(ru ? "Решите несколько мок-тестов — здесь появятся слабые места." : "Bir nechta mock yeching, zaif joylar shu yerda chiqadi.")}</div>`;
-    return `<details class="panel glass ex-hist ex-weak"><summary class="ex-mh"><b>🎯 ${esc(ru ? "Слабые места" : "Zaif joylar")}</b></summary>${body}</details>`;
+    return `<div class="panel glass ex-blk ex-weak"><div class="ex-bh"><h3>🎯 ${esc(ru ? "Слабые места" : "Zaif joylar")}</h3></div>${body}</div>`;
   },
   histHtml() {
     const all = this.hist(), H = all.map((h, i) => ({ h, i })).filter(x => x.h.m >= 0).reverse().slice(0, 40);
@@ -4492,18 +4518,24 @@ const Exam = {
       const sub = h.p === "full" && h.parts ? all.map((x, j) => ({ x, j })).filter(({ x }) => x.sq === h.sq && x.p !== "full" && x.a) : [];
       return `<div class="mist-row${h.a || h.va ? " go" : ""}"${h.a || h.va ? ` data-hv="${i}" role="button" tabindex="0"` : ""}><span class="mt"><b>${h.pct}%</b><small>${esc(ex("mock"))} ${h.m + 1} · ${esc(this.secName(h.p))} · ${esc(h.d)} · ${h.o}/${h.n}</small>${sub.length ? `<span class="hv-sub">${sub.map(({ x, j }) => `<button class="hv-chip" data-hv="${j}" type="button">${esc(this.secName(x.p))} ${x.pct}%</button>`).join("")}</span>` : ""}</span>${h.a || h.va ? `<span class="hv-go">›</span>` : ""}</div>`;
     };
-    return `<details class="panel glass ex-hist"><summary class="ex-mh"><b>📊 ${esc(exm("hist"))}</b><span class="ex-best">${H.length}</span></summary>${H.length ? H.map(row).join("") : `<div class="info">${esc(ex("nohist"))}</div>`}</details>`;
+    return `<details class="ex-hist ex-histb"><summary class="ex-mh"><b>📊 ${esc(exm("hist"))}</b><span class="ex-best">${H.length}</span></summary>${H.length ? H.map(row).join("") : `<div class="info">${esc(ex("nohist"))}</div>`}</details>`;
+  },
+  headHtml() {
+    const ru = lang === "ru";
+    return `<div class="panel glass ex-head"><span class="ex-ic">試</span><div><h2>${esc(ex("title"))} <em>JLPT N5</em></h2><p>${esc(ex("sub"))}</p></div></div>`;
+  },
+  statsHtml() {
+    const ru = lang === "ru", H = this.hist().filter(h => h.m >= 0 && h.p !== "full");
+    const avg = H.length ? Math.round(H.reduce((a, h) => a + h.pct, 0) / H.length) : 0, best = H.length ? Math.max(...H.map(h => h.pct)) : 0, done = new Set(H.map(h => h.m)).size, C = 2 * Math.PI * 34;
+    const T = ru ? ["Средний результат", "Попыток", "Мок-тестов начато", "Лучший результат"] : ["O'rtacha natija", "Urinishlar", "Boshlangan mocklar", "Eng yaxshi natija"];
+    const tile = (v, l) => `<div class="ex-st"><b>${v}</b><span>${l}</span></div>`;
+    return `<div class="ex-stats"><div class="ex-st ex-ring"><svg viewBox="0 0 80 80" width="84" height="84" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="none" stroke="var(--glass-2)" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C * avg / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 40 40)"/></svg><div><b>${avg}%</b><span>${T[0]}</span></div></div>${tile(H.length, T[1])}${tile(done + " / " + this.NMOCK, T[2])}${tile(best + "%", T[3])}</div>`;
   },
   viewHome() {
-    this.root.innerHTML = `<div class="panel glass"><h2 style="margin:0 0 6px">🎓 ${esc(ex("title"))}</h2><p class="info" style="margin:0">${esc(ex("sub"))}</p></div>
-      ${this.planHtml()}
-      ${this.practiceHtml()}
-      ${this.weakHtml()}
-      ${this.histHtml()}
-      ${[...Array(this.NMOCK).keys()].map(m => { const b = this.bestOf(m, "full"); return `<details class="panel glass ex-mock"${m === (this.nextMock() ? this.nextMock().m : 0) ? " open" : ""}><summary class="ex-mh"><b>${esc(ex("mock"))} ${m + 1}</b>${b >= 0 ? `<span class="ex-best">${esc(exm("full"))}: ${b}%</span>` : ""}</summary>
+    this.root.innerHTML = `${this.headHtml()}${this.statsHtml()}<div class="ex-2">${this.planHtml()}${this.weakHtml()}</div>${this.practiceHtml()}<div class="panel glass ex-blk"><div class="ex-bh"><h3>📝 ${esc(lang === "ru" ? "Мок-тесты" : "Mock testlar")}</h3></div><div class="ex-mocks">${[...Array(this.NMOCK).keys()].map(m => { const b = this.bestOf(m, "full"); return `<details class="panel glass ex-mock"${m === (this.nextMock() ? this.nextMock().m : 0) ? " open" : ""}><summary class="ex-mh"><b>${esc(ex("mock"))} ${m + 1}</b>${b >= 0 ? `<span class="ex-best">${esc(exm("full"))}: ${b}%</span>` : ""}</summary>
         <button class="btn block ghost" data-m="${m}" data-p="moji" type="button">${esc(ex("moji"))} · ${this.PARTS.moji.min} ${esc(ex("min"))} · 33 ${esc(ex("q"))}${this.pcs(m, "moji")}</button>
         <button class="btn block ghost" data-m="${m}" data-p="gr" type="button">${esc(ex("grN"))}${this.pcs(m, "gr")}</button><div class="ex-two"><button class="btn ghost" data-m="${m}" data-p="g" type="button">${esc(ex("gN"))}${this.pcs(m, "g")}</button><button class="btn ghost" data-m="${m}" data-p="r" type="button">${esc(ex("rN"))}${this.pcs(m, "r")}</button></div>
-        <button class="btn block ghost" ${m < this.NC ? `data-m="${m}" data-p="c"` : this.VID[m] ? `data-vid="${m}"` : "disabled"} type="button">${esc(m < this.NC ? ex("chN") : this.VID[m] ? "🎧 聴解 · video" : "聴解 · " + ex("ph"))}${m < this.NC ? this.pcs(m, "c") : ""}</button><button class="btn block" data-seq="${m}" type="button">${esc(ex("full"))}</button></details>`; }).join("")}
+        <button class="btn block ghost" ${m < this.NC ? `data-m="${m}" data-p="c"` : this.VID[m] ? `data-vid="${m}"` : "disabled"} type="button">${esc(m < this.NC ? ex("chN") : this.VID[m] ? "🎧 聴解 · video" : "聴解 · " + ex("ph"))}${m < this.NC ? this.pcs(m, "c") : ""}</button><button class="btn block" data-seq="${m}" type="button">${esc(ex("full"))}</button></details>`; }).join("")}</div>${this.histHtml()}</div>
       <p class="info" style="text-align:center">${esc(ex("chNote"))}</p><p class="info" style="text-align:center">${esc(ex("note"))}</p>`;
     $$("[data-vid]", this.root).forEach(b => b.onclick = () => this.viewVideo(+b.dataset.vid));
     $$("[data-m]", this.root).forEach(b => b.onclick = () => { this.seq = null; this.start(+b.dataset.m, b.dataset.p); });
@@ -4628,7 +4660,7 @@ const Exam = {
   },
   planHtml() {
     const ru = lang === "ru", today = new Date().toLocaleDateString("en-GB"), t0 = new Date(); t0.setHours(0, 0, 0, 0);
-    const days = Math.round((new Date(2026, 11, 6) - t0) / 86400000), H = this.hist(), todayH = H.filter(h => h.d === today && h.m >= 0 && h.p !== "full");
+    const H = this.hist(), todayH = H.filter(h => h.d === today && h.m >= 0 && h.p !== "full");
     const nm = this.nextMock(), items = [];
     if (nm) items.push({ ok: todayH.length > 0, t: `${ex("mock")} ${nm.m + 1} · ${nm.p === "c" ? "聴解" : this.secName(nm.p)}`, a: nm.p === "c" && nm.m >= this.NC ? `vid|${nm.m}` : `start|${nm.m}|${nm.p}` });
     const wk = this.weakest();
@@ -4636,14 +4668,13 @@ const Exam = {
     const vm = [...Array(this.NMOCK).keys()].find(m => m >= this.NC && this.VID[m] && !H.some(h => h.m === m && h.p === "c"));
     if (vm !== undefined && !(nm && nm.p === "c" && nm.m === vm)) items.push({ ok: todayH.some(h => h.p === "c"), t: `🎧 ${ex("mock")} ${vm + 1} · 聴解`, a: `vid|${vm}` });
     const done = items.filter(x => x.ok).length;
-    const head = days > 0 ? (ru ? `До экзамена: ${days} дн.` : `Imtihongacha: ${days} kun`) : days === 0 ? (ru ? "Экзамен сегодня!" : "Imtihon bugun!") : (ru ? "Экзамен прошёл" : "Imtihon o'tdi");
-    return `<div class="panel glass ex-plan"><div class="ex-ph"><b>📅 ${esc(ru ? "План на сегодня" : "Bugungi reja")}</b><span>${esc(head)}</span></div>${items.map(x => `<button class="ex-pi${x.ok ? " ok" : ""}" data-dp="${x.a}" type="button"><span class="ex-pc2">${x.ok ? "✓" : "○"}</span><span>${esc(x.t)}</span><span class="hv-go">›</span></button>`).join("")}<small class="info">${done}/${items.length} ${esc(ru ? "выполнено" : "bajarildi")}</small></div>`;
+    return `<div class="panel glass ex-plan"><div class="ex-ph"><b>📅 ${esc(ru ? "План на сегодня" : "Bugungi reja")}</b></div>${items.map(x => `<button class="ex-pi${x.ok ? " ok" : ""}" data-dp="${x.a}" type="button"><span class="ex-pc2">${x.ok ? "✓" : "○"}</span><span>${esc(x.t)}</span><span class="hv-go">›</span></button>`).join("")}<small class="info">${done}/${items.length} ${esc(ru ? "выполнено" : "bajarildi")}</small></div>`;
   },
   practiceHtml() {
     const ru = lang === "ru", rowOf = (p, L, idx, dp) => idx.map(mi => `<button class="ex-pi" data-dp="drill|${dp}|${mi}" type="button"><span class="ex-pc2">🎯</span><span><b>${mi + 1}-mondai</b><br><small>${esc((L[mi] || "").split(" · ").slice(1).join(" · "))}</small></span><span class="hv-go">›</span></button>`).join("");
-    const grp = (title, body) => `<p class="info" style="margin:12px 0 4px"><b>${esc(title)}</b></p>${body}`;
-    return `<details class="panel glass ex-hist ex-prac"><summary class="ex-mh"><b>🏋️ ${esc(ru ? "Тренировка по заданиям" : "Mondai bo'yicha mashq")}</b></summary><p class="info" style="margin:8px 0 0">${esc(ru ? "10 вопросов из разных мок-тестов, без записи в результаты." : "Turli mocklardan 10 ta savol, natijalarga yozilmaydi.")}</p>
-      ${grp(this.secName("moji"), rowOf("moji", ex("m"), [0, 1, 2, 3], "moji"))}${grp(this.secName("g"), rowOf("g", ex("mg"), [0, 1], "g"))}${grp(this.secName("r"), rowOf("r", ex("mg"), [3, 4, 5], "r"))}${grp(this.secName("c") + " (" + (ru ? "голос телефона" : "telefon ovozi") + ")", rowOf("c", ex("mc"), [0, 1, 2, 3], "c"))}</details>`;
+    const grp = (title, body) => `<div class="ex-pg"><h4>${esc(title)}</h4>${body}</div>`;
+    return `<div class="panel glass ex-blk ex-prac"><div class="ex-bh"><h3>🏋️ ${esc(ru ? "Тренировка по заданиям" : "Mondai bo'yicha mashq")}</h3><span>${esc(ru ? "10 вопросов из разных мок-тестов, без записи в результаты." : "Turli mocklardan 10 ta savol, natijalarga yozilmaydi.")}</span></div><div class="ex-pgrid">
+      ${grp(this.secName("moji"), rowOf("moji", ex("m"), [0, 1, 2, 3], "moji"))}${grp(this.secName("g"), rowOf("g", ex("mg"), [0, 1], "g"))}${grp(this.secName("r"), rowOf("r", ex("mg"), [3, 4, 5], "r"))}${grp(this.secName("c") + " (" + (ru ? "голос телефона" : "telefon ovozi") + ")", rowOf("c", ex("mc"), [0, 1, 2, 3], "c"))}</div></div>`;
   },
   weakest() {
     const AH = this.hist(), mon = {};
