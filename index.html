@@ -71,7 +71,7 @@
   --glow:0 0 0 rgba(0,0,0,0);
   --shadow:0 1px 0 rgba(255,255,255,.7) inset,0 12px 34px rgba(60,40,120,.12);
   --shadow-lg:0 1px 0 rgba(255,255,255,.8) inset,0 24px 60px rgba(60,40,120,.20);
-  --font-ui:'Exo 2','Shippori Mincho','Noto Serif JP','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Segoe UI',system-ui,sans-serif;
+  --font-ui:'Exo 2','UILatin','Shippori Mincho','Noto Serif JP','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Segoe UI',system-ui,sans-serif;
   --font-jp:'Shippori Mincho','Noto Serif JP','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP',serif;
   --r-lg:22px;--r-md:14px;--r-sm:9px;
 }
@@ -1459,6 +1459,23 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
 @media (max-width:860px){.ex-2,.ex-mocks{grid-template-columns:1fr;}}
 @media (max-width:560px){.ex-pgrid{grid-template-columns:1fr;}.ex-stats{grid-template-columns:repeat(3,1fr);gap:10px;}.ex-st{padding:12px;}.ex-st b{font-size:20px;}.ex-st span{font-size:11.5px;}.ex-st{padding:16px;}.ex-st b{font-size:24px;}}
 .ex-next{margin-left:auto;text-align:right;display:flex;flex-direction:column;gap:2px;}.ex-next b{font-size:22px;color:var(--accent);}.ex-next span{font-size:12.5px;color:var(--ink-3);}@media(max-width:560px){.ex-head{flex-wrap:wrap}.ex-next{margin-left:0;text-align:left;width:100%}}
+@font-face{font-family:'UILatin';src:local('Segoe UI'),local('Roboto'),local('Helvetica Neue'),local('Helvetica'),local('Arial'),local('DejaVu Sans');unicode-range:U+0000-024F,U+2000-206F,U+20A0-20CF;}
+
+/* ===== MOBILE compact pass ===== */
+@media (max-width:700px){
+  .stats{gap:8px!important;margin:8px 0!important;}
+  .stat{padding:8px 12px!important;min-height:0!important;display:flex;align-items:baseline;gap:8px;justify-content:space-between;}
+  .stat b{font-size:18px!important;}.stat span,.stat small{font-size:12px!important;}
+  .wotd{padding:12px 14px!important;}
+  .panel.glass{padding:14px!important;}
+  .panel.glass.gr-it{padding:0!important;margin-bottom:8px!important;}
+  .panel.glass.gr-fl{padding:12px!important;}
+  .gr-it .gr-h{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:12px 14px!important;}
+  .gr-list{display:flex;flex-direction:column;gap:0;}
+  .gr-it.on .gr-h{padding-bottom:6px!important;}
+  .qcard,.card3d,.flip{min-height:0;}
+  .ex-head h2{font-size:20px;}
+}
 </style>
 </head>
 <body>
