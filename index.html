@@ -1375,7 +1375,7 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
   :root:not([data-theme="dark"]),:root[data-season]:not([data-theme="dark"]){--shadow:0 1px 2px rgba(21,26,51,.06),0 6px 18px rgba(21,26,51,.04);--shadow-lg:var(--shadow);}
   .panel,.glass,.fpanel,.ftoggle,.wotd,.search,.sbox,.kcard,.hm-card,.hm-tile,.hm-sec,.pf-list,.pf-stats,.face{box-shadow:var(--shadow)!important;}
   :root[data-theme="dark"] .panel,:root[data-theme="dark"] .glass,:root[data-theme="dark"] .face,:root[data-theme="dark"] .hm-card,:root[data-theme="dark"] .hm-tile,:root[data-theme="dark"] .hm-sec{box-shadow:none!important;}
-  #sakura,#layer,.pt-snowfall{display:none!important;}
+  #sakura,.pt-snowfall{display:none!important;}
   body{font-size:15px;}
   small,.note,.tag,.pill,.hm-tile small,.hm-sec small,.hm-t em,.pf-stats small{font-size:12.5px!important;}
   .hm-hi h1{font-size:24px!important;}
@@ -1389,6 +1389,11 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
   body{font-size:15.5px;}
   #pgTitle{font-size:30px!important;}
 }
+
+.dd-pop{position:fixed;z-index:400;overflow-y:auto;padding:6px;border-radius:14px;background:var(--glass);border:1px solid var(--line);box-shadow:0 12px 32px rgba(10,12,30,.28);overscroll-behavior:contain;}
+.dd-pop button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:600 14px var(--font-ui,system-ui);text-align:left;cursor:pointer;}
+.dd-pop button:hover{background:var(--glass-2);}
+.dd-pop button.on{background:var(--accent-soft);color:var(--accent);}
 </style>
 </head>
 <body>
@@ -4862,13 +4867,13 @@ MobileHome.render = function (sec = $("#pg-home")) {
   const name = S.profile && S.profile.name ? esc(S.profile.name) : (ru ? "друг" : "do‘st");
   const g = (S.goal | 0) || 20, n = Act.today(), pct = Math.min(100, Math.round(n / g * 100));
   const last = ["kana", "kotoba", "gram", "kanji", "exam"].includes(S.lastPg) ? S.lastPg : "kana";
-  const L = ru ? { hi: "Привет", sub: "Что учим сегодня?", st: "Серия", lb: "Рейтинг", lbv: "Открыть", goal: "Цель на сегодня", cont: "Продолжить", sec: "Разделы", mock: "Пробный экзамен JLPT", mockd: "Начать экзамен" } : { hi: "Salom", sub: "Bugun nimalarni o‘rganamiz?", st: "Seriya", lb: "Reyting", lbv: "Ochish", goal: "Bugungi maqsad", cont: "Davom etish", sec: "Bo‘limlar", mock: "JLPT Mock Test", mockd: "Imtihonni boshlash" };
+  const L = ru ? { hi: "Привет", sub: "Что учим сегодня?", st: "Серия", lb: "Рейтинг", pts: "баллов", goal: "Цель на сегодня", cont: "Продолжить", sec: "Разделы", mock: "Пробный экзамен JLPT", mockd: "Начать экзамен" } : { hi: "Salom", sub: "Bugun nimalarni o‘rganamiz?", st: "Seriya", lb: "Reyting", pts: "ball", goal: "Bugungi maqsad", cont: "Davom etish", sec: "Bo‘limlar", mock: "JLPT Mock Test", mockd: "Imtihonni boshlash" };
   const wk = []; for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); wk.push([(S.act && S.act[dayStr(d)]) || 0, (ru ? ["Вс","Пн","Вт","Ср","Чт","Пт","Сб"] : ["Ya","Du","Se","Ch","Pa","Ju","Sh"])[d.getDay()]]); }
   const wmax = Math.max(g, ...wk.map(x => x[0])), wtot = wk.reduce((a, x) => a + x[0], 0);
   const week = `<div class="hm-card hm-week"><div class="hm-row"><span>${ru ? "Активность за неделю" : "Haftalik faollik"}</span><b>${wtot}</b></div><div class="hm-bars">${wk.map((x, i) => `<div><i class="${i === 6 ? "on" : ""}" style="height:${Math.max(6, Math.round(x[0] / wmax * 100))}%"></i><small>${x[1]}</small></div>`).join("")}</div></div>`;
   const tile = (k, d, ic) => `<button type="button" class="hm-sec" data-home-go="${k}"><span class="hm-g">${ic}</span><b>${T[k]}</b><small>${D[k]}</small></button>`;
   sec.innerHTML = `<div class="hm"><div class="hm-hi"><h1>${L.hi}, ${name} 👋</h1><p>${L.sub}</p></div>
-    <div class="hm-tiles"><button type="button" class="hm-tile" data-act="streak"><span class="hm-e">🔥</span><span><b>${liveStreak()}</b><small>${L.st}</small></span></button><button type="button" class="hm-tile" data-act="lb"><span class="hm-e">🏆</span><span><b>${L.lb}</b><small>${L.lbv}</small></span></button></div>
+    <div class="hm-tiles"><button type="button" class="hm-tile" data-act="streak"><span class="hm-e">🔥</span><span><b>${liveStreak()}</b><small>${L.st}</small></span></button><button type="button" class="hm-tile" data-act="lb"><span class="hm-e">🏆</span><span><b>${S.sen ? "∞" : (S.score || 0)} ${L.pts}</b><small>${L.lb}</small></span></button></div>
     <button type="button" class="hm-card hm-goal" data-act="stats"><div class="hm-row"><span>${L.goal}</span><b>${pct}%</b></div><div class="hm-bar"><i style="width:${pct}%"></i></div><small>${n} / ${g}</small></button>
     <button type="button" class="hm-card hm-cont" data-home-go="${last}"><span class="hm-g">${{ kana: "あ", kotoba: "語", gram: "文", kanji: "字", exam: "試" }[last]}</span><span class="hm-t"><small>${L.cont}</small><b>${T[last]}</b><em>${D[last]}</em></span><i>›</i></button>
     <h3 class="hm-h">${L.sec}</h3><div class="hm-grid">${tile("kana", 0, "あ")}${tile("kotoba", 0, "語")}${tile("gram", 0, "文")}${tile("kanji", 0, "字")}</div>
@@ -4888,6 +4893,26 @@ const buildSide = () => {
     <button type="button" class="s-me${curPage === "profile" ? " on" : ""}" data-s="profile"><em>${esc(sealT)}</em><span><b>${name}</b><small>${esc(rankName(rankIdx(S.score, S.sen)))}</small></span></button></div>`;
   $$("[data-s]", sd).forEach(b => b.onclick = () => { const k = b.dataset.s; if (k === "theme") { applyTheme(dark ? "light" : "dark", true); buildSide(); if (curPage === "profile") MobileProfile.render(); } else showPage(k); });
 };
+/* compact dropdown for long <select>s (lessons): ~7 rows, scrolls, palette colors */
+(() => {
+  let pop = null, cur = null;
+  const close = () => { if (pop) pop.remove(); pop = null; cur = null; };
+  const open = sel => {
+    close(); cur = sel;
+    const r = sel.getBoundingClientRect(), vh = window.innerHeight, row = 40;
+    const below = vh - r.bottom - 12, above = r.top - 12, h = Math.min(row * 7.5, Math.max(below, above, 160));
+    pop = document.createElement("div"); pop.className = "dd-pop"; pop.setAttribute("role", "listbox");
+    pop.innerHTML = [...sel.options].map((o, i) => `<button type="button" role="option" data-i="${i}" class="${o.selected ? "on" : ""}">${esc(o.textContent)}${o.selected ? "<b>✓</b>" : ""}</button>`).join("");
+    pop.style.cssText = `left:${Math.max(8, Math.min(r.left, window.innerWidth - Math.max(r.width, 240) - 8))}px;width:${Math.max(r.width, 240)}px;max-height:${h}px;` + (below >= Math.min(h, 200) || below >= above ? `top:${r.bottom + 6}px` : `bottom:${vh - r.top + 6}px`);
+    document.body.appendChild(pop);
+    const on = $(".on", pop); if (on) pop.scrollTop = on.offsetTop - pop.clientHeight / 2 + 20;
+    pop.onclick = e => { const b = e.target.closest("button[data-i]"); if (!b) return; sel.selectedIndex = +b.dataset.i; sel.dispatchEvent(new Event("change", { bubbles: true })); close(); sel.focus(); };
+  };
+  const long = e => { const s = e.target.closest && e.target.closest("select"); return s && s.options.length > 8 && !s.disabled ? s : null; };
+  document.addEventListener("mousedown", e => { const s = long(e); if (s) { e.preventDefault(); cur === s ? close() : open(s); } else if (pop && !pop.contains(e.target)) close(); }, true);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); else if ((e.key === "Enter" || e.key === " " || e.key === "ArrowDown") && long(e)) { e.preventDefault(); open(long(e)); } }, true);
+  window.addEventListener("resize", close); window.addEventListener("blur", close);
+})();
 const PG_TTL = () => lang === "ru" ? { home: "Kanji Flashcards", kana: "Азбука", kotoba: "Слова", gram: "Грамматика", kanji: "Кандзи", exam: "Экзамен", profile: "Профиль" } : { home: "Kanji Flashcards", kana: "Kana", kotoba: "Kotoba", gram: "Grammatika", kanji: "Kanji", exam: "Imtihon", profile: "Profil" };
 const SVG = { kana: '<path d="M5 6h14M9 3v3M7 6c0 5 3 8 8 9M15 6c0 4-3 8-8 10"/>', kotoba: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>', kanji: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/>', home: '<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>', study: '<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>', gram: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>', exam: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>', profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>' };
 const svgI = k => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG[k]}</svg>`;
