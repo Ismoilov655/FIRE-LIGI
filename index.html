@@ -1225,8 +1225,8 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
 
 /* ===== v4: reference redesign (title bar, flat cards, line icons) ===== */
 @media all{
-  :root:not([data-theme="dark"]){--mobile-bg:#F5F1FA;--mobile-surface:#FFFFFF;--mobile-surface-2:#F0EAF8;--mobile-ink:#1A1A2E;--mobile-muted:#68688F;--mobile-line:#E6DFF2;--mobile-accent:#D63F7E;--mobile-pink:#D63F7E;--accent:#D63F7E;--accent-soft:rgba(214,63,126,.12);--bg:#F5F1FA;}
-  :root[data-theme="dark"]{--mobile-bg:#0A0818;--mobile-surface:#171329;--mobile-surface-2:#211B38;--mobile-line:#2A2442;--mobile-accent:#9A89F0;--mobile-pink:#E99AB8;--bg:#0A0818;}
+  :root:not([data-theme="dark"]){--mobile-bg:#F6F7FB;--mobile-surface:#FFFFFF;--mobile-surface-2:#EEF0F8;--mobile-ink:#151A33;--mobile-muted:#61678A;--mobile-line:#E4E7F0;--mobile-accent:#6D5AE6;--mobile-pink:#D63F7E;--accent:#6D5AE6;--accent-soft:rgba(109,90,230,.12);--bg:#F6F7FB;}
+  :root[data-theme="dark"]{--mobile-bg:#0F1320;--mobile-surface:#171C2E;--mobile-surface-2:#1F2540;--mobile-line:#2A3150;--mobile-accent:#8B7CF6;--mobile-pink:#E99AB8;--bg:#0F1320;}
   header.top{height:auto!important;min-height:48px!important;margin:0 0 6px!important;padding:6px 0!important;display:flex!important;}
   header.top .tools,header.top>.seal-btn,header.top .exam-fab,.goalbar{display:none!important;}
   header.top .brand{display:none!important;}
@@ -1288,8 +1288,8 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
 
 /* ===== v4.1: one calm palette for cards, tags, buttons ===== */
 @media all{
-  :root:not([data-theme="dark"]){--face:#FFFFFF;--stroke:#E6DFF2;--line:#E6DFF2;--seal:#D63F7E;--good:#16875F;--bad:#C93A4A;--bad-soft:rgba(201,58,74,.10);}
-  :root[data-theme="dark"]{--face:#171329;--stroke:#2A2442;--line:#2A2442;--seal:#9A89F0;--good:#4BE3A0;--bad:#FF8A95;--bad-soft:rgba(255,138,149,.12);}
+  :root:not([data-theme="dark"]){--face:#FFFFFF;--stroke:#E4E7F0;--line:#E4E7F0;--seal:#6D5AE6;--good:#16875F;--bad:#C93A4A;--bad-soft:rgba(201,58,74,.10);}
+  :root[data-theme="dark"]{--face:#171C2E;--stroke:#2A3150;--line:#2A3150;--seal:#8B7CF6;--good:#4BE3A0;--bad:#FF8A95;--bad-soft:rgba(255,138,149,.12);}
   .face{background:var(--mobile-surface)!important;border:1px solid var(--mobile-line)!important;box-shadow:none!important;}
   .face::before,.face::after{display:none!important;}
   .tag{border:0!important;background:var(--mobile-surface-2)!important;color:var(--mobile-muted)!important;}
@@ -1324,7 +1324,7 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
 .hm-bars small{font-size:11px;color:var(--mobile-muted);}
 #side{display:none;}
 @media (min-width:701px){
-  :root[data-theme="dark"]{--mobile-ink:#F6F2FC;--mobile-muted:#A89FC4;}
+  :root[data-theme="dark"]{--mobile-ink:#F1F3FA;--mobile-muted:#9AA2C2;}
   body{padding-left:248px;background:var(--mobile-bg)!important;color:var(--mobile-ink);}
   .app{max-width:1140px!important;padding:22px 36px 60px!important;}
   #side{display:flex;position:fixed;z-index:60;left:0;top:0;bottom:0;width:248px;flex-direction:column;gap:6px;padding:20px 14px;background:var(--mobile-surface);border-right:1px solid var(--mobile-line);}
@@ -1362,12 +1362,32 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
 
 /* ===== ONE PALETTE EVERYWHERE (overrides seasonal/legacy tokens) ===== */
 @media all{
-  :root[data-theme="dark"],:root[data-season][data-theme="dark"]{--bg:#0A0818;--bg-2:#0A0818;--ink:#F6F2FC;--ink-2:#C2B9D9;--ink-3:#8F86AC;--glass:#171329;--glass-2:#1E1836;--face:#171329;--stroke:#2A2442;--line:#2A2442;--accent:#9A89F0;--accent-2:#E99AB8;--accent-soft:rgba(154,137,240,.15);--accent-ink:#12102A;--shadow:none;--shadow-lg:none;--glow:none;}
-  :root:not([data-theme="dark"]),:root[data-season]:not([data-theme="dark"]){--bg:#F5F1FA;--bg-2:#F5F1FA;--ink:#1A1A2E;--ink-2:#4A4A70;--ink-3:#68688F;--glass:#FFFFFF;--glass-2:#FBF8FE;--face:#FFFFFF;--stroke:#E6DFF2;--line:#E6DFF2;--accent:#D63F7E;--accent-2:#7B62E6;--accent-soft:rgba(214,63,126,.11);--accent-ink:#FFFFFF;--shadow:none;--shadow-lg:none;--glow:none;}
+  :root[data-theme="dark"],:root[data-season][data-theme="dark"]{--bg:#0F1320;--bg-2:#0F1320;--ink:#F1F3FA;--ink-2:#B8BFD8;--ink-3:#8189AB;--glass:#171C2E;--glass-2:#1D2339;--face:#171C2E;--stroke:#2A3150;--line:#2A3150;--accent:#8B7CF6;--accent-2:#E99AB8;--accent-soft:rgba(139,124,246,.16);--accent-ink:#0F1320;--shadow:none;--shadow-lg:none;--glow:none;}
+  :root:not([data-theme="dark"]),:root[data-season]:not([data-theme="dark"]){--bg:#F6F7FB;--bg-2:#F6F7FB;--ink:#151A33;--ink-2:#454B70;--ink-3:#61678A;--glass:#FFFFFF;--glass-2:#FAFBFE;--face:#FFFFFF;--stroke:#E4E7F0;--line:#E4E7F0;--accent:#6D5AE6;--accent-2:#D6407F;--accent-soft:rgba(109,90,230,.12);--accent-ink:#FFFFFF;--shadow:none;--shadow-lg:none;--glow:none;}
   input,select,textarea{background:var(--glass)!important;border-color:var(--line)!important;color:var(--ink)!important;}
   .search,.sbox,.search>*{border-radius:14px!important;}
   .search input,.sbox input,.search>input{background:transparent!important;border:0!important;box-shadow:none!important;}
   .panel,.glass,.fpanel,.ftoggle,.wotd,.search,.sbox,.kcard{background:var(--glass)!important;border:1px solid var(--line)!important;box-shadow:none!important;}
+}
+
+/* ===== FINAL: neutral surfaces, soft shadow, bigger type, no snow ===== */
+@media all{
+  :root:not([data-theme="dark"]),:root[data-season]:not([data-theme="dark"]){--shadow:0 1px 2px rgba(21,26,51,.06),0 6px 18px rgba(21,26,51,.04);--shadow-lg:var(--shadow);}
+  .panel,.glass,.fpanel,.ftoggle,.wotd,.search,.sbox,.kcard,.hm-card,.hm-tile,.hm-sec,.pf-list,.pf-stats,.face{box-shadow:var(--shadow)!important;}
+  :root[data-theme="dark"] .panel,:root[data-theme="dark"] .glass,:root[data-theme="dark"] .face,:root[data-theme="dark"] .hm-card,:root[data-theme="dark"] .hm-tile,:root[data-theme="dark"] .hm-sec{box-shadow:none!important;}
+  #sakura,#layer,.pt-snowfall{display:none!important;}
+  body{font-size:15px;}
+  small,.note,.tag,.pill,.hm-tile small,.hm-sec small,.hm-t em,.pf-stats small{font-size:12.5px!important;}
+  .hm-hi h1{font-size:24px!important;}
+  .hm-t b,.hm-sec b,.pf-row{font-size:15.5px!important;}
+  .hm-h{font-size:17px!important;}
+  .mobile-nav small{font-size:11px!important;}
+}
+@media (min-width:701px){
+  main>section:not(#pg-home):not(#pg-profile){max-width:1040px;margin:0!important;}
+  .flashcard{max-width:760px;margin-left:auto;margin-right:auto;}
+  body{font-size:15.5px;}
+  #pgTitle{font-size:30px!important;}
 }
 </style>
 </head>
