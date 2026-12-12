@@ -1496,6 +1496,16 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
 .flashfocus .big-w{font-size:clamp(56px,13vh,130px)!important;}.flashfocus .big-w.s{font-size:clamp(44px,10vh,96px)!important;}.flashfocus .big-w.xs{font-size:clamp(34px,7vh,64px)!important;}
 @media (max-width:700px){.flashfocus{padding:12px 12px 16px;}.flashfocus .stats{padding-right:96px;}.flashfocus .big-k{font-size:clamp(110px,30vh,220px)!important;}.flashfocus .big-w{font-size:clamp(40px,12vw,64px)!important;}}
 .ff-anc{transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;perspective:none!important;contain:none!important;animation:none!important;will-change:auto!important;overflow:visible!important;clip-path:none!important;z-index:auto!important;opacity:1!important;}
+/* quiz: long words must not run under the speaker button; Next button must clear the bottom nav */
+.qcard{padding-left:56px;padding-right:56px;}
+.qcard .big-w,.qcard .qrd,.qcard .qtr{max-width:100%;overflow-wrap:anywhere;word-break:break-word;line-height:1.2;}
+@media (max-width:700px){
+  .qcard .big-w.m{font-size:clamp(28px,8.5vw,40px)!important;}.qcard .big-w.s{font-size:clamp(24px,7.2vw,34px)!important;}.qcard .big-w.xs{font-size:clamp(20px,6vw,28px)!important;}
+  .qcard .spk{top:10px;right:10px;}
+  [data-a=next]{scroll-margin-bottom:112px;}
+  .fb{scroll-margin-bottom:112px;}
+  body[data-pg] .page{padding-bottom:24px;}
+}
 </style>
 </head>
 <body>
