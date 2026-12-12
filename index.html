@@ -1495,6 +1495,7 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
 .flashfocus .big-k{font-size:clamp(120px,34vh,300px)!important;}
 .flashfocus .big-w{font-size:clamp(56px,13vh,130px)!important;}.flashfocus .big-w.s{font-size:clamp(44px,10vh,96px)!important;}.flashfocus .big-w.xs{font-size:clamp(34px,7vh,64px)!important;}
 @media (max-width:700px){.flashfocus{padding:12px 12px 16px;}.flashfocus .stats{padding-right:96px;}.flashfocus .big-k{font-size:clamp(110px,30vh,220px)!important;}.flashfocus .big-w{font-size:clamp(40px,12vw,64px)!important;}}
+.ff-anc{transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;perspective:none!important;contain:none!important;animation:none!important;will-change:auto!important;overflow:visible!important;clip-path:none!important;z-index:auto!important;opacity:1!important;}
 </style>
 </head>
 <body>
@@ -1818,7 +1819,8 @@ function closeModal(silent) {
   const m = modalOpen; modalOpen = null; m.v.remove();
   if (!silent && m.onClose) m.onClose();
 }
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !modalOpen) document.querySelectorAll(".flashfocus").forEach(h => { h.classList.remove("flashfocus"); if (h._fv) h._fv.focus = false; }); if (e.key === "Escape" && modalOpen && !modalOpen.lock) closeModal(); });
+const ffSet = (h, on) => { h.classList.toggle("flashfocus", !!on); for (let a = h.parentElement; a && a !== document.body; a = a.parentElement) a.classList.toggle("ff-anc", !!on); };
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !modalOpen) document.querySelectorAll(".flashfocus").forEach(h => { ffSet(h, false); if (h._fv) h._fv.focus = false; }); if (e.key === "Escape" && modalOpen && !modalOpen.lock) closeModal(); });
 function confetti() {
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cv = document.createElement("canvas"); cv.className = "confetti";
@@ -2111,7 +2113,7 @@ class FlashView {
       <div class="batchbar" id="batchBar"></div>
       <div class="ctl"><div class="row"><button class="btn ghost sm ${this.shuf ? "on" : ""}" data-a="shuf" type="button">🔀 ${esc(t("shuffle"))}</button>${this.shuf ? `<button class="btn ghost sm" data-a="unshuf" type="button">↧ ${lang === "ru" ? "По порядку" : "Tartib"}</button>` : ""}<button class="btn ghost sm" data-a="reset" type="button">↺ ${esc(t("reset"))}</button><button class="btn sm" data-a="focus" type="button">⛶ ${lang === "ru" ? "Фокус" : "Fokus"}</button></div></div><button class="btn ghost sm ff-x" data-a="unfocus" type="button">✕ ${lang === "ru" ? "Выйти" : "Chiqish"}</button>
       <div class="hint">${esc(t("kbHint"))}</div>`;
-    this.host.classList.toggle("flashfocus", !!this.focus); this.wire(); this.updNav(); this.updBatch(); KB.flash = this;
+    ffSet(this.host, this.focus); this.wire(); this.updNav(); this.updBatch(); KB.flash = this;
     const sb = $("[data-star]", this.host);
     if (sb) sb.onclick = e => { e.stopPropagation(); Star.toggle(o.deck, c.id); const on = Star.has(o.deck, c.id); sb.classList.toggle("on", on); sb.textContent = on ? "★" : "☆"; $$("button", this.host.parentNode || document).forEach(x => { if (x.textContent.startsWith("⭐")) x.textContent = x.textContent.replace(/\(\d+\)/, "(" + Star.n(o.deck) + ")"); }); };
   }
@@ -2149,7 +2151,7 @@ class FlashView {
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { this.swiped = true; this.go(dx < 0 ? 1 : -1); }
     }, { passive: true });
     $$("[data-a=shuf],[data-a=unshuf],[data-a=reset],[data-a=focus],[data-a=unfocus]", h).forEach(b => b.onclick = () => {
-      if (b.dataset.a === "focus" || b.dataset.a === "unfocus") { this.focus = b.dataset.a === "focus"; this.host.classList.toggle("flashfocus", this.focus); }
+      if (b.dataset.a === "focus" || b.dataset.a === "unfocus") { this.focus = b.dataset.a === "focus"; ffSet(this.host, this.focus); }
       else if (b.dataset.a === "unshuf") { this.shuf = false; if (this.o.setShuf) this.o.setShuf(false); this.reload(); }
       else if (b.dataset.a === "shuf") { this.shuf = true; if (this.o.setShuf) this.o.setShuf(this.shuf); this.reload(); }
       else askConfirm(t("confirmReset"), () => { const d = this.o.deckObj(); this.o.cards().forEach(c => delete d[c.id]); save(); this.reload(); });
