@@ -1506,6 +1506,13 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
   .fb{scroll-margin-bottom:112px;}
   body[data-pg] .page{padding-bottom:24px;}
 }
+/* quiz fullscreen */
+.flashfocus.qz{align-items:center;padding:16px 24px 32px;}
+.flashfocus.qz>*{width:100%;max-width:780px;flex:none;}
+.flashfocus.qz .qtop{font-size:16px;margin-bottom:10px;}
+.flashfocus.qz .qcard{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.flashfocus.qz .opt{padding-top:16px;padding-bottom:16px;font-size:17px;}
+@media (max-width:700px){.flashfocus.qz{padding:12px 12px 28px;}.flashfocus.qz .qcard{min-height:170px;}}
 </style>
 </head>
 <body>
@@ -2217,15 +2224,15 @@ class Quiz {
   next() {
     if (!this.answered) return;
     this.i++;
-    if (this.i >= this.items.length) { this.phase = "result"; Pet.react("end", Math.round(this.ok / this.items.length * 100)); if (this.o.onFinish) { this.o.onFinish(this); return; } if (this.ok / this.items.length >= .8) confetti(); }
+    if (this.i >= this.items.length) { this.phase = "result"; ffSet(this.host, false); this.host.classList.remove("qz"); Pet.react("end", Math.round(this.ok / this.items.length * 100)); if (this.o.onFinish) { this.o.onFinish(this); return; } if (this.ok / this.items.length >= .8) confetti(); }
     else this.prep();
     this.render();
     this.host.scrollIntoView && this.host.scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  quit() { document.body.classList.remove("inquiz"); this.phase = "idle"; if (this.o.onRun) this.o.onRun(false); this.o.onSetup(); }
+  quit() { document.body.classList.remove("inquiz"); ffSet(this.host, false); this.host.classList.remove("qz"); this.phase = "idle"; if (this.o.onRun) this.o.onRun(false); this.o.onSetup(); }
   render() {
     KB.quiz = this;
-    document.body.classList.toggle("inquiz", this.phase === "run");
+    document.body.classList.toggle("inquiz", this.phase === "run"); this.host.classList.toggle("qz", this.phase === "run"); ffSet(this.host, this.phase === "run");
     if (this.phase === "result") {
       const n = this.items.length, pct = Math.round(this.ok / n * 100);
       this.host.innerHTML = `<div class="done glass"><div class="em">${pct >= 90 ? "🏆" : pct >= 70 ? "🎉" : pct >= 40 ? "👍" : "💪"}</div><h2>${esc(t("resultTitle"))}</h2><div class="score-big">${pct}%</div>
