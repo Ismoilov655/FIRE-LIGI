@@ -1524,6 +1524,21 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
 .flashfocus .strokes{font-size:clamp(15px,2.4vh,20px);margin-top:14px;}
 .flashfocus .parent{font-size:clamp(15px,2.4vh,20px);}
 @media (max-width:700px){.back-k{font-size:56px;}.flashfocus .back-k{font-size:clamp(76px,16vh,130px);}.flashfocus .mean{font-size:clamp(28px,4.5vh,40px);}}
+/* card back hierarchy: reading is the star, kanji/translation secondary */
+.bk-r{font-size:54px;font-weight:700;line-height:1.15;color:var(--ink);margin-bottom:10px;}
+.readings.big{font-size:30px;gap:6px 26px;margin-bottom:14px;}
+.readings.big .on-r,.readings.big .kun-r{font-family:var(--font-jp);}
+.back-k{font-size:44px;margin:4px 0 6px;color:var(--ink-2);}
+.back-w{font-size:28px;margin-bottom:6px;color:var(--ink-2);}
+.mean.sm{font-size:20px;font-weight:600;color:var(--ink-2);}
+.parent{font-size:12.5px;color:var(--ink-3);}
+.flashfocus .bk-r{font-size:clamp(64px,15vh,150px);margin-bottom:18px;}
+.flashfocus .readings.big{font-size:clamp(36px,8vh,80px);margin-bottom:22px;}
+.flashfocus .back-k{font-size:clamp(52px,10vh,100px);}
+.flashfocus .back-w{font-size:clamp(34px,6.5vh,66px);}
+.flashfocus .mean.sm{font-size:clamp(22px,3.6vh,38px);}
+.flashfocus .parent{font-size:clamp(13px,2vh,17px);}
+@media (max-width:700px){.bk-r{font-size:42px;}.readings.big{font-size:24px;}.flashfocus .bk-r{font-size:clamp(46px,11vh,90px);}.flashfocus .readings.big{font-size:clamp(26px,5.5vh,44px);}.flashfocus .back-k{font-size:clamp(44px,8vh,70px);}.flashfocus .back-w{font-size:clamp(28px,5vh,46px);}}
 </style>
 </head>
 <body>
@@ -3089,8 +3104,8 @@ const Kanji = {
         ? `<div class="tags"><span class="tag lv">N${c.k.lv}</span><span class="tag">${esc(catLabel(c.k.cat))}</span></div><div class="big-k">${esc(c.k.k)}</div><div class="tap">${esc(t("tapOpen"))}</div>`
         : `<div class="tags"><span class="tag pk">${esc(c.k.k)}</span><span class="tag">${esc(t("wordTag"))}</span></div><div class="big-w ${c.c.w.length > 7 ? "xs" : c.c.w.length > 4 ? "s" : "m"}">${esc(c.c.w)}</div>${furi(c.c.w, c.c.r)}<div class="tap">${esc(t("tapOpen"))}</div>`,
       back: c => c.type === "kanji"
-        ? `<div class="back-k jp">${esc(c.k.k)}</div><div class="readings"><span class="on-r">On: ${esc(c.k.on)}</span>${kunOf(c.k) ? `<span class="kun-r">Kun: ${esc(kunOf(c.k))}</span>` : ""}</div><div class="mean">${esc(tr(c.k))}</div>${c.k.st ? `<div class="strokes">✎ ${esc(t("strokes", c.k.st))}</div>` : ""}`
-        : `<div class="back-w jp">${esc(c.c.w)}</div><div class="under">${esc(c.c.r)}</div><div class="mean">${esc(tr(c.c))}</div><div class="parent"><b>${esc(c.k.k)}</b>${esc(t("parentFrom", tr(c.k)))}</div>`
+        ? `<div class="readings big"><span class="on-r">On: ${esc(c.k.on)}</span>${kunOf(c.k) ? `<span class="kun-r">Kun: ${esc(kunOf(c.k))}</span>` : ""}</div><div class="back-k jp">${esc(c.k.k)}</div><div class="mean sm">${esc(tr(c.k))}</div>${c.k.st ? `<div class="strokes">✎ ${esc(t("strokes", c.k.st))}</div>` : ""}`
+        : `<div class="bk-r jp">${esc(c.c.r)}</div><div class="back-w jp">${esc(c.c.w)}</div><div class="mean sm">${esc(tr(c.c))}</div><div class="parent"><b>${esc(c.k.k)}</b>${esc(t("parentFrom", tr(c.k)))}</div>`
     });
   },
 
