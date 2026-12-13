@@ -1513,6 +1513,17 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
 .flashfocus.qz .qcard{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
 .flashfocus.qz .opt{padding-top:16px;padding-bottom:16px;font-size:17px;}
 @media (max-width:700px){.flashfocus.qz{padding:12px 12px 28px;}.flashfocus.qz .qcard{min-height:170px;}}
+/* card back: show the kanji/word itself, scale up in focus mode */
+.back-k{font-size:68px;line-height:1.1;margin-bottom:8px;}
+.back-w{font-size:44px;line-height:1.15;margin-bottom:4px;}
+.flashfocus .back-k{font-size:clamp(90px,20vh,190px);margin-bottom:14px;}
+.flashfocus .back-w{font-size:clamp(56px,11vh,110px);}
+.flashfocus .readings{font-size:clamp(20px,3.2vh,30px);gap:6px 28px;margin-bottom:16px;}
+.flashfocus .mean{font-size:clamp(34px,6vh,60px);}
+.flashfocus .under{font-size:clamp(24px,4vh,38px);}
+.flashfocus .strokes{font-size:clamp(15px,2.4vh,20px);margin-top:14px;}
+.flashfocus .parent{font-size:clamp(15px,2.4vh,20px);}
+@media (max-width:700px){.back-k{font-size:56px;}.flashfocus .back-k{font-size:clamp(76px,16vh,130px);}.flashfocus .mean{font-size:clamp(28px,4.5vh,40px);}}
 </style>
 </head>
 <body>
@@ -2232,7 +2243,7 @@ class Quiz {
   quit() { document.body.classList.remove("inquiz"); ffSet(this.host, false); this.host.classList.remove("qz"); this.phase = "idle"; if (this.o.onRun) this.o.onRun(false); this.o.onSetup(); }
   render() {
     KB.quiz = this;
-    document.body.classList.toggle("inquiz", this.phase === "run"); this.host.classList.toggle("qz", this.phase === "run"); ffSet(this.host, this.phase === "run");
+    document.body.classList.toggle("inquiz", this.phase === "run"); const fs = this.phase === "run" && this.o.fs !== false; this.host.classList.toggle("qz", fs); ffSet(this.host, fs);
     if (this.phase === "result") {
       const n = this.items.length, pct = Math.round(this.ok / n * 100);
       this.host.innerHTML = `<div class="done glass"><div class="em">${pct >= 90 ? "🏆" : pct >= 70 ? "🎉" : pct >= 40 ? "👍" : "💪"}</div><h2>${esc(t("resultTitle"))}</h2><div class="score-big">${pct}%</div>
@@ -3078,8 +3089,8 @@ const Kanji = {
         ? `<div class="tags"><span class="tag lv">N${c.k.lv}</span><span class="tag">${esc(catLabel(c.k.cat))}</span></div><div class="big-k">${esc(c.k.k)}</div><div class="tap">${esc(t("tapOpen"))}</div>`
         : `<div class="tags"><span class="tag pk">${esc(c.k.k)}</span><span class="tag">${esc(t("wordTag"))}</span></div><div class="big-w ${c.c.w.length > 7 ? "xs" : c.c.w.length > 4 ? "s" : "m"}">${esc(c.c.w)}</div>${furi(c.c.w, c.c.r)}<div class="tap">${esc(t("tapOpen"))}</div>`,
       back: c => c.type === "kanji"
-        ? `<div class="readings"><span class="on-r">On: ${esc(c.k.on)}</span>${kunOf(c.k) ? `<span class="kun-r">Kun: ${esc(kunOf(c.k))}</span>` : ""}</div><div class="mean">${esc(tr(c.k))}</div>${c.k.st ? `<div class="strokes">✎ ${esc(t("strokes", c.k.st))}</div>` : ""}`
-        : `<div class="under">${esc(c.c.r)}</div><div class="mean">${esc(tr(c.c))}</div><div class="parent"><b>${esc(c.k.k)}</b>${esc(t("parentFrom", tr(c.k)))}</div>`
+        ? `<div class="back-k jp">${esc(c.k.k)}</div><div class="readings"><span class="on-r">On: ${esc(c.k.on)}</span>${kunOf(c.k) ? `<span class="kun-r">Kun: ${esc(kunOf(c.k))}</span>` : ""}</div><div class="mean">${esc(tr(c.k))}</div>${c.k.st ? `<div class="strokes">✎ ${esc(t("strokes", c.k.st))}</div>` : ""}`
+        : `<div class="back-w jp">${esc(c.c.w)}</div><div class="under">${esc(c.c.r)}</div><div class="mean">${esc(tr(c.c))}</div><div class="parent"><b>${esc(c.k.k)}</b>${esc(t("parentFrom", tr(c.k)))}</div>`
     });
   },
 
@@ -3353,7 +3364,7 @@ const Mist = {
   review(L) {
     const body = $("#mistBody"); body.innerHTML = `<div id="mqz"></div>`;
     const qz = new Quiz($("#mqz", body), {
-      onSetup: () => this.draw(), onRun: () => {}, makeQ: w => this.makeQ(w),
+      fs: false, onSetup: () => this.draw(), onRun: () => {}, makeQ: w => this.makeQ(w),
       onAnswer: (w, ok) => { if (ok) this.remove(w.s, w.id); }
     });
     qz.start(L);
@@ -3461,7 +3472,7 @@ const Batch = {
     };
     const quiz = (retest, onEnd) => {
       body.innerHTML = `<div id="bq"></div>`;
-      const qz = new Quiz($("#bq", body), {
+      const qz = new Quiz($("#bq", body), { fs: false,
         src: retest ? null : deck, noPts: retest, onSetup: () => closeModal(), onRun: () => {},
         makeQ: w => Mist.makeQ(w),
         onAnswer: (w, ok) => { if (retest && ok) Mist.remove(w.s, w.id); },
@@ -4128,7 +4139,7 @@ const Mock = {
     const b = $("#mkBody"); if (!b) return;
     this.t0 = Date.now(); this.done = false;
     b.innerHTML = `<div class="qtop"><span>⏱ ${esc(ml("left"))}: <b id="mkT"></b></span></div><div id="mkQ"></div>`;
-    const qz = this.qz = new Quiz($("#mkQ", b), { src: "kanji", noPts: true, onRun: () => {}, onSetup: () => this.setup(), makeQ: c => this.makeQ(c), onFinish: q => this.finish(q, false) });
+    const qz = this.qz = new Quiz($("#mkQ", b), { fs: false, src: "kanji", noPts: true, onRun: () => {}, onSetup: () => this.setup(), makeQ: c => this.makeQ(c), onFinish: q => this.finish(q, false) });
     qz.start(this.cards());
     const tick = () => {
       const left = Math.max(0, this.SEC - Math.round((Date.now() - this.t0) / 1000)), e = $("#mkT");
