@@ -1539,6 +1539,20 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
 .flashfocus .mean.sm{font-size:clamp(22px,3.6vh,38px);}
 .flashfocus .parent{font-size:clamp(13px,2vh,17px);}
 @media (max-width:700px){.bk-r{font-size:42px;}.readings.big{font-size:24px;}.flashfocus .bk-r{font-size:clamp(46px,11vh,90px);}.flashfocus .readings.big{font-size:clamp(26px,5.5vh,44px);}.flashfocus .back-k{font-size:clamp(44px,8vh,70px);}.flashfocus .back-w{font-size:clamp(28px,5vh,46px);}}
+/* home due card + streak calendar */
+.hm-due{display:flex;flex-direction:column;gap:10px;}
+.hm-due .hm-row b{color:var(--accent);font-size:22px;}
+.hm-due.ok .hm-row small{color:var(--ink-3);}
+.hm-duebtns{display:flex;gap:8px;flex-wrap:wrap;}
+.stk-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0;}
+.stk-sum>div{display:flex;flex-direction:column;align-items:center;padding:12px 6px;border-radius:14px;background:var(--glass-2);border:1px solid var(--line);}
+.stk-sum b{font-size:26px;}.stk-sum small{font-size:12px;color:var(--ink-3);}
+.stk-nav{display:flex;align-items:center;justify-content:space-between;margin:8px 0;font-weight:700;}
+.stk-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;}
+.stk-cal em{font-style:normal;font-size:12px;color:var(--ink-3);padding:4px 0;}
+.stk-cal b{font-weight:600;padding:9px 0;border-radius:10px;background:var(--glass-2);color:var(--ink-3);font-size:14px;}
+.stk-cal b.on{background:var(--accent);color:#fff;}
+.stk-cal b.td{outline:2px solid var(--accent);outline-offset:1px;}
 </style>
 </head>
 <body>
@@ -1749,7 +1763,7 @@ function hl(text, q) {
    ===================================================================== */
 const DEF = () => ({
   v: 5, sen: false, acct: false, pw: "", petOff: false, petSeen: 0, furi: false, profile: null, avatar: null, score: 0, streak: 0, lastDay: "", theme: null, lang: "uz",
-  lastPg: "", srs: {}, mist: [], mock: [], exam: [], star: {}, goal: 20, act: {}, actIds: {}, stat: {}, bn: 0, bnv: 2, bseen: {}, tour: 0, home: 0,
+  lastPg: "", cpos: {}, cpn: {}, srs: {}, mist: [], mock: [], exam: [], star: {}, goal: 20, act: {}, actIds: {}, stat: {}, bn: 0, bnv: 2, bseen: {}, tour: 0, home: 0,
   kana: { script: "hira", groups: ["basic"], chart: "hira", sys: "lat", dir: "mix", count: 20, shuffle: false },
   read: { level: 1, mode: "cards", dir: "mix", count: 10, stats: {}, shuffle: false },
   gram: { lv: 5, done: [] },
@@ -2128,7 +2142,8 @@ const Star = {
   chips(d, on, name) { const ru = lang === "ru"; return chipsHtml(name, [["0", ru ? "Все" : "Hammasi"], ["1", "⭐ " + (ru ? "Отмеченные" : "Belgilangan") + " (" + Star.n(d) + ")"]], on ? "1" : "0"); }
 };
 class FlashView {
-  constructor(host, o) { this.host = host; host._fv = this; this.o = o; this.shuf = !!(o.shuf && o.shuf()); this.reload(); }
+  constructor(host, o) { this.host = host; host._fv = this; this.o = o; this.shuf = !!(o.shuf && o.shuf()); this.reload(); this.restorePos(); }
+  restorePos() { if (this.shuf || !this.list.length) return; const id = (S.cpos || {})[this.o.deck], i = id ? this.list.findIndex(c => c.id === id) : -1; if (i > 0) { this.pos = i; this.render(); } }
   reload() {
     let l = this.o.cards(); if (this.shuf) l = shuffleGroups(l);
     this.list = l; this.q = {}; this.pos = 0; this.flipped = false; this.busy = false; this.render();
@@ -2147,6 +2162,7 @@ class FlashView {
     this.shownAt = Date.now(); this.backSeen = this.flipped;
     const seen = cs.filter(c => SRS.learned(o.deck, c.id)).length, pct = ((this.pos + 1) / total * 100).toFixed(1);
     const c = this.list[this.pos], say = o.say ? o.say(c) : "";
+    if (o.deck) { S.cpos = S.cpos || {}; S.cpn = S.cpn || {}; if (S.cpos[o.deck] !== c.id || !S.cpn[o.deck] || S.cpn[o.deck][1] !== total) { S.cpos[o.deck] = c.id; S.cpn[o.deck] = [this.pos + 1, total]; save(); } else if (S.cpn[o.deck][0] !== this.pos + 1) S.cpn[o.deck][0] = this.pos + 1; }
     this.q = this.q || {}; if (!this.q[c.id] && !SRS.deck(o.deck)[c.id]) this.q[c.id] = "fresh";
     this.host.innerHTML = `<div class="stats"><div class="stat glass"><b>${this.pos + 1} / ${total}</b><span>${esc(t("cardPos"))}</span></div><div class="stat glass"><b>${seen}/${cs.length}</b><span>${esc(t("seen"))}</span></div></div><div class="bar"><i style="width:${pct}%"></i></div>
       <div class="cardarea">${(o.deck === "kotoba" || o.deck === "kanji") ? `<button class="star-b${Star.has(o.deck, c.id) ? " on" : ""}" data-star type="button" aria-label="star">${Star.has(o.deck, c.id) ? "★" : "☆"}</button>` : ""}<div class="flashcard ${this.flipped ? "flipped" : ""}" id="fc" tabindex="0" role="button" aria-label="${esc(t("tapOpen"))}">
@@ -3089,13 +3105,15 @@ const Kanji = {
       if (kind !== "word") out.push({ id: "k_" + k.idx, type: "kanji", g: k.idx, k });
       if (kind !== "kanji") k.comp.forEach((c, i) => { if (c.w === k.k || (c.w.startsWith(k.k) && /^[ぁ-ゟ]*$/.test(c.w.slice(k.k.length)))) return; out.push({ id: "w_" + k.idx + "_" + i, type: "word", g: k.idx, k, c }); });
     });
+    if (S.kanji.due) { const dk = SRS.deck("kanji"), td = SRS.today(); return out.filter(c => dk[c.id] && (dk[c.id].d || 0) <= td); }
     return S.kanji.star ? out.filter(c => Star.has("kanji", c.id)) : out;
   },
+  dueN() { const sv = [S.kanji.due, S.kanji.star]; S.kanji.due = false; S.kanji.star = false; const dk = SRS.deck("kanji"), td = SRS.today(); const n = this.cardsOf("all").filter(c => dk[c.id] && (dk[c.id].d || 0) <= td).length; [S.kanji.due, S.kanji.star] = sv; return n; },
 
   cards() {
     const K = S.kanji, b = this.body();
-    b.innerHTML = this.kindChips() + `<div class="panel glass" style="padding:10px 14px">${Star.chips("kanji", K.star, "jstar")}</div><div id="fv"></div>`;
-    bindChips(b, "jstar", v => { K.star = v === "1"; save(); this.cards(); });
+    b.innerHTML = this.kindChips() + `<div class="panel glass" style="padding:10px 14px">${chipsHtml("jstar", [["0", lang === "ru" ? "Все" : "Hammasi"], ["1", "⭐ " + (lang === "ru" ? "Отмеченные" : "Belgilangan") + " (" + Star.n("kanji") + ")"], ["2", "🔁 " + (lang === "ru" ? "Повторить" : "Takrorlash") + " (" + this.dueN() + ")"]], K.due ? "2" : K.star ? "1" : "0")}</div><div id="fv"></div>`;
+    bindChips(b, "jstar", v => { K.star = v === "1"; K.due = v === "2"; save(); this.cards(); });
     this.fv = new FlashView($("#fv", b), {
       deck: "kanji", cards: () => this.cardsOf(K.kind), deckObj: () => SRS.deck("kanji"),
       shuf: () => K.shuffle, setShuf: v => { K.shuffle = v; save(); },
@@ -3326,7 +3344,9 @@ const Mist = {
   rec(src, it, ok) {
     if (ok || !it || it.id == null) return;
     const id = String(it.id);
-    if (!this.has(src, id)) { this.all().push({ s: src, id, t: Date.now() }); if (S.mist.length > 600) S.mist.shift(); save(); this.badge(); }
+    const ex = this.all().find(e => e.s === src && e.id === id);
+    if (ex) { ex.n = (ex.n || 1) + 1; ex.t = Date.now(); save(); }
+    else { this.all().push({ s: src, id, t: Date.now(), n: 1 }); if (S.mist.length > 600) S.mist.shift(); save(); this.badge(); }
   },
   remove(s, id) { S.mist = this.all().filter(e => !(e.s === s && e.id === id)); save(); this.badge(); },
   find(s, id) {
@@ -3344,7 +3364,7 @@ const Mist = {
     }
     return null;
   },
-  valid() { return this.all().map(e => { const it = this.find(e.s, e.id); return it ? { s: e.s, id: e.id, it } : null; }).filter(Boolean); },
+  valid() { return this.all().map(e => { const it = this.find(e.s, e.id); return it ? { s: e.s, id: e.id, it, n: e.n || 1 } : null; }).filter(Boolean).sort((a, b) => b.n - a.n); },
   label(w) {
     const it = w.it;
     if (w.s === "kana") return [it.ch, it.r + " · " + it.c];
@@ -3370,10 +3390,11 @@ const Mist = {
     const L = this.valid();
     const head = `<div class="lb-head"><h2>📓 ${esc(t("mistTitle"))}</h2><p>${esc(t("mistSub"))}</p></div>`;
     if (!L.length) { body.innerHTML = head + `<div class="empty-msg">${esc(t("mistEmpty"))}</div>`; return; }
-    body.innerHTML = head + `<div class="mist-list">` + L.map((w, i) => { const [a, b] = this.label(w); return `<div class="mist-row"><span class="mw jp">${esc(a)}</span><span class="mt"><b>${esc(b)}</b><small>${esc(this.srcName(w.s))}</small></span><button class="mx" type="button" data-i="${i}" aria-label="${esc(t("mistDel"))}" title="${esc(t("mistDel"))}">✕</button></div>`; }).join("") +
-      `</div><div class="col"><button class="btn" type="button" id="mGo">${esc(t("mistGo", L.length))}</button><button class="btn ghost" type="button" id="mClr">${esc(t("mistClear"))}</button></div>`;
+    body.innerHTML = head + `<div class="mist-list">` + L.map((w, i) => { const [a, b] = this.label(w); return `<div class="mist-row"><span class="mw jp">${esc(a)}</span><span class="mt"><b>${esc(b)}</b><small>${esc(this.srcName(w.s))}${w.n > 1 ? " · ✗ ×" + w.n : ""}</small></span><button class="mx" type="button" data-i="${i}" aria-label="${esc(t("mistDel"))}" title="${esc(t("mistDel"))}">✕</button></div>`; }).join("") +
+      `</div><div class="col"><button class="btn" type="button" id="mGo">${esc(t("mistGo", L.length))}</button>${L.filter(w => w.n > 1).length >= 3 ? `<button class="btn ghost" type="button" id="mHard">🔥 ${lang === "ru" ? "Только частые ошибки" : "Eng ko'p adashganlar"} (${L.filter(w => w.n > 1).length})</button>` : ""}<button class="btn ghost" type="button" id="mClr">${esc(t("mistClear"))}</button></div>`;
     $$(".mx", body).forEach(b => b.onclick = () => { const w = L[+b.dataset.i]; this.remove(w.s, w.id); this.draw(); });
     $("#mGo", body).onclick = () => this.review(L);
+    const mh = $("#mHard", body); if (mh) mh.onclick = () => this.review(L.filter(w => w.n > 1));
     $("#mClr", body).onclick = () => askConfirm(t("mistConfirm"), () => { S.mist = []; save(); this.badge(); this.draw(); });
   },
   review(L) {
@@ -5023,6 +5044,7 @@ const MobileHome = {
   }
 };
 const PG_DESC = () => lang === "ru" ? { kana: "Хирагана и катакана", kotoba: "Слова: карточки и тесты", gram: "Правила и примеры", kanji: "Кандзи и слова", exam: "Пробный экзамен" } : { kana: "Hiragana va katakana", kotoba: "So‘zlar: kartalar va test", gram: "Qoidalar va misollar", kanji: "Kanji va so‘zlari", exam: "Mock imtihon" };
+let HOME_RANK = 0, HOME_RANK_T = 0;
 MobileHome.render = function (sec = $("#pg-home")) {
   if (!sec) return;
   const ru = lang === "ru", T = PG_TTL(), D = PG_DESC();
@@ -5033,17 +5055,42 @@ MobileHome.render = function (sec = $("#pg-home")) {
   const wk = []; for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); wk.push([(S.act && S.act[dayStr(d)]) || 0, (ru ? ["Вс","Пн","Вт","Ср","Чт","Пт","Сб"] : ["Ya","Du","Se","Ch","Pa","Ju","Sh"])[d.getDay()]]); }
   const wmax = Math.max(g, ...wk.map(x => x[0])), wtot = wk.reduce((a, x) => a + x[0], 0);
   const week = `<div class="hm-card hm-week"><div class="hm-row"><span>${ru ? "Активность за неделю" : "Haftalik faollik"}</span><b>${wtot}</b></div><div class="hm-bars">${wk.map((x, i) => `<div><i class="${i === 6 ? "on" : ""}" style="height:${Math.max(6, Math.round(x[0] / wmax * 100))}%"></i><small>${x[1]}</small></div>`).join("")}</div></div>`;
+  const dk = Kotoba && vDueN ? vDueN() : 0, dj = Kanji.dueN ? Kanji.dueN() : 0;
+  const dueCard = dk + dj > 0 ? `<div class="hm-card hm-due"><div class="hm-row"><span>🔁 ${ru ? "Пора повторить" : "Takrorlash vaqti"}</span><b>${dk + dj}</b></div><div class="hm-duebtns">${dk ? `<button type="button" class="btn sm" data-due="kotoba">${T.kotoba} · ${dk}</button>` : ""}${dj ? `<button type="button" class="btn sm" data-due="kanji">${T.kanji} · ${dj}</button>` : ""}</div></div>` : `<div class="hm-card hm-due ok"><div class="hm-row"><span>🔁 ${ru ? "Повторение" : "Takrorlash"}</span><small>${ru ? "На сегодня всё ✓" : "Bugun hammasi tayyor ✓"}</small></div></div>`;
+  const cpd = { kana: "kana", kotoba: "kotoba", kanji: "kanji" }[last], cpv = cpd && S.cpn && S.cpn[cpd], cpTxt = cpv ? (ru ? "Карта " : "Karta ") + cpv[0] + " / " + cpv[1] : "";
   const tile = (k, d, ic) => `<button type="button" class="hm-sec" data-home-go="${k}"><span class="hm-g">${ic}</span><b>${T[k]}</b><small>${D[k]}</small></button>`;
   sec.innerHTML = `<div class="hm"><div class="hm-hi"><h1>${L.hi}, ${name} 👋</h1><p>${L.sub}</p></div>
-    <div class="hm-tiles"><button type="button" class="hm-tile" data-act="streak"><span class="hm-e">🔥</span><span><b>${liveStreak()}</b><small>${L.st}</small></span></button><button type="button" class="hm-tile" data-act="lb"><span class="hm-e">🏆</span><span><b>${S.sen ? "∞" : (S.score || 0)} ${L.pts}</b><small>${L.lb}</small></span></button></div>
+    <div class="hm-tiles"><button type="button" class="hm-tile" data-act="streak"><span class="hm-e">🔥</span><span><b>${liveStreak()}</b><small>${L.st}</small></span></button><button type="button" class="hm-tile" data-act="lb"><span class="hm-e">🏆</span><span><b>${S.sen ? "∞" : (S.score || 0)} ${L.pts}</b><small>${L.lb}${HOME_RANK ? " · #" + HOME_RANK : ""}</small></span></button></div>
     <button type="button" class="hm-card hm-goal" data-act="stats"><div class="hm-row"><span>${L.goal}</span><b>${pct}%</b></div><div class="hm-bar"><i style="width:${pct}%"></i></div><small>${n} / ${g}</small></button>
-    <button type="button" class="hm-card hm-cont" data-home-go="${last}"><span class="hm-g">${{ kana: "あ", kotoba: "語", gram: "文", kanji: "字", exam: "試" }[last]}</span><span class="hm-t"><small>${L.cont}</small><b>${T[last]}</b><em>${D[last]}</em></span><i>›</i></button>
+    ${dueCard}
+    <button type="button" class="hm-card hm-cont" data-home-go="${last}"><span class="hm-g">${{ kana: "あ", kotoba: "語", gram: "文", kanji: "字", exam: "試" }[last]}</span><span class="hm-t"><small>${L.cont}</small><b>${T[last]}</b><em>${cpTxt || D[last]}</em></span><i>›</i></button>
     <h3 class="hm-h">${L.sec}</h3><div class="hm-grid">${tile("kana", 0, "あ")}${tile("kotoba", 0, "語")}${tile("gram", 0, "文")}${tile("kanji", 0, "字")}</div>
     <button type="button" class="hm-card hm-mock" data-home-go="exam"><span class="hm-g">試</span><span class="hm-t"><b>${L.mock}</b><em>${L.mockd}</em></span><i>›</i></button>${week}</div>`;
   $$("[data-home-go]", sec).forEach(b => b.onclick = () => showPage(b.dataset.homeGo));
+  $$("[data-due]", sec).forEach(b => b.onclick = () => { const d = b.dataset.due; if (d === "kotoba") { S.kotoba.due = true; S.kotoba.star = false; S.kotoba.mode = "cards"; } else { S.kanji.due = true; S.kanji.star = false; S.kanji.tab = "cards"; } save(); showPage(d); (d === "kotoba" ? Kotoba : Kanji).main(); });
+  if (typeof Cloud !== "undefined" && Cloud.on && Date.now() - HOME_RANK_T > 60000) { HOME_RANK_T = Date.now(); Cloud.leaderboard().then(d => { if (d && d.rank) { HOME_RANK = d.rank; const sm = $("[data-act=lb] small", sec); if (sm && sm.isConnected) sm.textContent = L.lb + " · #" + HOME_RANK; } }).catch(() => {}); }
   const A = { streak: () => $("#streakBtn").click(), lb: () => $("#lbBtn").click(), stats: () => Act.stats() };
   $$("[data-act]", sec).forEach(b => b.onclick = () => A[b.dataset.act]());
 };
+const Streak = {
+  y: 0, m: 0,
+  best() { const ds = Object.keys(S.act || {}).filter(k => S.act[k] > 0).sort(); let b = 0, c = 0, prev = null; ds.forEach(k => { const d = new Date(k + "T00:00:00"); c = prev && Math.round((d - prev) / 864e5) === 1 ? c + 1 : 1; prev = d; if (c > b) b = c; }); return Math.max(b, liveStreak()); },
+  open() { const n = new Date(); this.y = n.getFullYear(); this.m = n.getMonth(); const m = openModal(`${SAKURA_BTN}<div id="stkBody"></div>`); $("[data-close]", m).onclick = () => closeModal(); this.draw(); },
+  draw() {
+    const body = $("#stkBody"); if (!body) return; const ru = lang === "ru";
+    const MN = ru ? ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"] : ["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","Sentyabr","Oktyabr","Noyabr","Dekabr"];
+    const WD = ru ? ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"] : ["Du","Se","Ch","Pa","Ju","Sh","Ya"];
+    const first = new Date(this.y, this.m, 1), off = (first.getDay() + 6) % 7, dim = new Date(this.y, this.m + 1, 0).getDate(), td = dayStr();
+    let cells = ""; for (let i = 0; i < off; i++) cells += "<i></i>";
+    let act = 0; for (let d = 1; d <= dim; d++) { const k = dayStr(new Date(this.y, this.m, d)), v = (S.act && S.act[k]) || 0; if (v > 0) act++; cells += `<b class="${v > 0 ? "on" : ""}${k === td ? " td" : ""}" title="${v}">${d}</b>`; }
+    body.innerHTML = `<div class="lb-head"><h2>🔥 ${ru ? "Серия" : "Seriya"}</h2><p>${ru ? "Дни, когда вы выполняли карточки" : "Karta bajargan kunlaringiz"}</p></div>
+      <div class="stk-sum"><div><b>${liveStreak()}</b><small>${ru ? "сейчас" : "hozir"}</small></div><div><b>${this.best()}</b><small>${ru ? "лучшая" : "eng uzun"}</small></div><div><b>${act}</b><small>${ru ? "дней в месяце" : "shu oyda"}</small></div></div>
+      <div class="stk-nav"><button class="btn ghost sm" type="button" data-n="-1">‹</button><span>${MN[this.m]} ${this.y}</span><button class="btn ghost sm" type="button" data-n="1">›</button></div>
+      <div class="stk-cal">${WD.map(w => `<em>${w}</em>`).join("")}${cells}</div>`;
+    $$("[data-n]", body).forEach(b => b.onclick = () => { this.m += +b.dataset.n; if (this.m < 0) { this.m = 11; this.y--; } if (this.m > 11) { this.m = 0; this.y++; } this.draw(); });
+  }
+};
+$("#streakBtn").onclick = () => Streak.open();
 const buildSide = () => {
   let sd = $("#side"); if (!sd) { sd = document.createElement("aside"); sd.id = "side"; document.body.appendChild(sd); }
   const ru = lang === "ru", T = PG_TTL(), dark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -5213,7 +5260,7 @@ function boot() {
   if (S.profile && !S.tour) { S.tour = 1; save(); }
   $("#langSel").onchange = e => setLang(e.target.value);
   $("#sealBtn").onclick = () => { if (S.profile) profileModal(); else askName(true); };
-  $("#streakBtn").onclick = () => toast(t("streakTip", liveStreak()));
+  $("#streakBtn").onclick = () => Streak.open();
   $$("#pages .pg-btn").forEach(b => b.onclick = () => showPage(b.dataset.pg));
   $$("#mobileNav [data-mpg]").forEach(b => b.onclick = () => {
     const key = b.dataset.mpg;
