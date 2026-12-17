@@ -1563,6 +1563,11 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
 :root[data-theme="dark"] .hm-cont{background:linear-gradient(135deg,#28443F,#1F3936);border-color:#33564E;}
 :root[data-theme="dark"] .hm-mock{background:linear-gradient(135deg,#1B2D2F,#1A262C);}
 :root[data-theme="dark"] .btn,:root[data-theme="dark"] .pg-btn.on{color:#06210F;}
+
+.tmr{position:relative;height:26px;border-radius:13px;background:var(--accent-soft);overflow:hidden;margin:0 0 10px;display:flex;align-items:center;justify-content:flex-end;padding:0 12px;font-weight:800;font-size:.9rem}
+.tmr i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);opacity:.55;transition:width .1s linear}
+.tmr span,.tmr em{position:relative;z-index:1}.tmr em{font-style:normal;margin-right:auto;color:var(--ink);font-size:.8rem}
+.tmr.lo i{background:#E5484D}.tmr.lo span{color:#E5484D}
 </style>
 </head>
 <body>
@@ -1773,7 +1778,7 @@ function hl(text, q) {
    ===================================================================== */
 const DEF = () => ({
   v: 5, sen: false, acct: false, pw: "", petOff: false, petSeen: 0, furi: false, profile: null, avatar: null, score: 0, streak: 0, lastDay: "", theme: null, lang: "uz",
-  lastPg: "", cpos: {}, cpn: {}, srs: {}, mist: [], mock: [], exam: [], star: {}, goal: 20, act: {}, actIds: {}, stat: {}, bn: 0, bnv: 2, bseen: {}, tour: 0, home: 0,
+  lastPg: "", qt: 0, cpos: {}, cpn: {}, srs: {}, mist: [], mock: [], exam: [], star: {}, goal: 20, act: {}, actIds: {}, stat: {}, bn: 0, bnv: 2, bseen: {}, tour: 0, home: 0,
   kana: { script: "hira", groups: ["basic"], chart: "hira", sys: "lat", dir: "mix", count: 20, shuffle: false },
   read: { level: 1, mode: "cards", dir: "mix", count: 10, stats: {}, shuffle: false },
   gram: { lv: 5, done: [] },
@@ -2254,18 +2259,36 @@ class FlashView {
 class Quiz {
   constructor(host, o) { this.host = host; host._fv = this; this.o = o; this.phase = "idle"; }
   start(items) {
-    this.items = shuffle(items); this.i = 0; this.ok = 0; this.earned = 0; this.wrong = []; this.phase = "run";
+    this.items = shuffle(items); this.i = 0; this.ok = 0; this.earned = 0; this.wrong = []; this.phase = "run"; this.streak = 0; this.bonusT = 0;
     if (this.o.onRun) this.o.onRun(true);
     this.prep(); this.render();
     this.host.scrollIntoView && this.host.scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  prep() { this.q = this.o.makeQ(this.items[this.i]); this.q.opts = shuffle(this.q.opts); this.answered = false; this.chosen = null; this.gain = 0; }
+  prep() { this.q = this.o.makeQ(this.items[this.i]); this.q.opts = shuffle(this.q.opts); this.answered = false; this.chosen = null; this.gain = 0; this.tmStart(); }
+  isTimed() { return !!(this.o.tm && S.qt); }
+  tmStop() { clearInterval(this._tm); this._tm = 0; }
+  tmStart() {
+    this.tmStop(); if (!this.isTimed()) return;
+    const it = this.items[this.i], len = String(it.w || it.k || it.c || "").length;
+    this.lim = 8 + Math.min(6, Math.round(len * 1.5)) + this.bonusT; this.extra = this.bonusT; this.bonusT = 0; this.t0 = Date.now();
+    this._tm = setInterval(() => {
+      if (!this.host.isConnected || this.phase !== "run" || this.answered) { this.tmStop(); return; }
+      const left = this.lim - (Date.now() - this.t0) / 1e3, tm = $(".tmr", this.host);
+      if (tm) { $("i", tm).style.width = Math.max(0, left / this.lim * 100) + "%"; $("span", tm).textContent = Math.max(0, Math.ceil(left)) + "s"; tm.classList.toggle("lo", left < 3); }
+      if (left <= 0) this.answer("__timeout");
+    }, 100);
+  }
   answer(id) {
     if (this.answered) return;
     this.chosen = id; this.answered = true;
-    const ok = id === this.q.correct;
+    const ok = id === this.q.correct; this.tmStop();
     if (ok) this.ok++; else this.wrong.push(this.items[this.i]);
-    this.gain = this.o.noPts ? 0 : addPoints(ok ? this.q.pts : -1);
+    this.fast = false; this.bnote = "";
+    if (this.isTimed()) {
+      if (ok) { this.streak++; this.fast = (Date.now() - this.t0) / 1e3 < this.lim / 2; if (this.streak % 3 === 0) { this.bonusT = 3; this.bnote = "🔥 x" + this.streak + " · +3s"; } }
+      else this.streak = 0;
+    }
+    this.gain = this.o.noPts ? 0 : addPoints(ok ? this.q.pts + (this.fast ? 1 : 0) : -1);
     this.earned += this.gain;
     if (ok && !this.o.noPts) { const it = this.items[this.i]; Act.card(it.s || this.o.src || "q", it.id); }
     if (this.o.src) { Mist.rec(this.o.src, this.items[this.i], ok); Act.ans(this.o.src, ok); }
@@ -2281,10 +2304,11 @@ class Quiz {
     this.render();
     this.host.scrollIntoView && this.host.scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  quit() { document.body.classList.remove("inquiz"); ffSet(this.host, false); this.host.classList.remove("qz"); this.phase = "idle"; if (this.o.onRun) this.o.onRun(false); this.o.onSetup(); }
+  quit() { this.tmStop(); document.body.classList.remove("inquiz"); ffSet(this.host, false); this.host.classList.remove("qz"); this.phase = "idle"; if (this.o.onRun) this.o.onRun(false); this.o.onSetup(); }
   render() {
     KB.quiz = this;
     document.body.classList.toggle("inquiz", this.phase === "run"); const fs = this.phase === "run" && this.o.fs !== false; this.host.classList.toggle("qz", fs); ffSet(this.host, fs);
+    if (this.phase !== "run") this.tmStop();
     if (this.phase === "result") {
       const n = this.items.length, pct = Math.round(this.ok / n * 100);
       this.host.innerHTML = `<div class="done glass"><div class="em">${pct >= 90 ? "🏆" : pct >= 70 ? "🎉" : pct >= 40 ? "👍" : "💪"}</div><h2>${esc(t("resultTitle"))}</h2><div class="score-big">${pct}%</div>
@@ -2308,10 +2332,11 @@ class Quiz {
     if (this.answered) {
       const ok = this.chosen === q.correct;
       const ch = q.opts.find(o => o.id === this.chosen);
-      fb = `<div class="fb ${ok ? "ok" : "no"}"><div class="ft"><span>${ok ? "✓ " + esc(t("right")) : "✗ " + esc(t("wrong"))}</span><span>${this.gain > 0 ? "+" + this.gain : this.gain < 0 ? this.gain : "0"}</span></div>${q.explain(ch, ok)}</div>`;
+      fb = `<div class="fb ${ok ? "ok" : "no"}"><div class="ft"><span>${ok ? "✓ " + esc(t("right")) + (this.fast ? " ⚡" : "") + (this.bnote ? " · " + this.bnote : "") : this.chosen === "__timeout" ? "⏱ " + esc(t("wrong")) : "✗ " + esc(t("wrong"))}</span><span>${this.gain > 0 ? "+" + this.gain : this.gain < 0 ? this.gain : "0"}</span></div>${q.explain(ch, ok)}</div>`;
     }
     this.host.innerHTML = `<div class="qtop"><span><b>${this.i + 1}</b> / ${n}</span><span>✓ ${this.ok} · ✗ ${this.wrong.length}</span><button class="btn ghost sm" data-a="quit" type="button">✕ ${esc(t("quit"))}</button></div>
       <div class="bar" style="margin-bottom:12px"><i style="width:${pct}%"></i></div>
+      ${this.isTimed() && !this.answered ? `<div class="tmr"><i style="width:100%"></i><span>${Math.ceil(this.lim)}s</span>${this.extra ? `<em>+${this.extra}s</em>` : ""}</div>` : ""}
       <div class="qcard">${q.prompt}${q.say ? spk(q.say) : ""}</div>
       <div class="opts ${q.layout === "grid" ? "grid" : ""}">${opts}</div>${fb}
       ${this.answered ? `<button class="btn block" data-a="next" type="button">${esc(this.i + 1 >= n ? t("finish") : t("next"))}</button>` : ""}`;
@@ -3001,12 +3026,14 @@ const Kotoba = {
     const n = vWords().length;
     b.innerHTML = `<div id="qSetup" class="panel glass"><div class="lbl">${esc(t("direction"))}</div>${chipsHtml("vdir", [["mix", t("dirMix")], ["fwd", t("jp2tr")], ["rev", t("tr2jp")]], K.dir)}
       <div class="lbl" style="margin-top:10px">${esc(t("howMany"))}</div><div class="cntrow">${chipsHtml("vcount", [["10", "10"], ["20", "20"], ["30", "30"], ["0", t("all")]], String(K.count))}${cntBox(K.count, [["10", "10"], ["20", "20"], ["30", "30"], ["0", t("all")]])}</div>
+      <div class="lbl" style="margin-top:10px">⏱ Vaqt</div>${chipsHtml("vtm", [["0", "O'chiq"], ["1", "⏱ Vaqtli o'yin"]], String(S.qt))}
       <div class="info">${t("lessonInfo", n)}</div>
       <button class="btn block" id="qGo" type="button" style="margin-top:14px" ${n < 4 ? "disabled" : ""}>${esc(t("startTest"))}</button></div><div id="qz"></div>`;
     bindChips(b, "vdir", v => { K.dir = v; save(); this.test(); });
     bindChips(b, "vcount", v => { K.count = +v; save(); this.test(); });
+    bindChips(b, "vtm", v => { S.qt = +v; save(); this.test(); });
     bindCnt(b, "vcount", n => { K.count = n; save(); });
-    const qz = this.qz = new Quiz($("#qz", b), { src: "kotoba", onSetup: () => this.test(), onRun: on => { $("#qSetup", b).hidden = on; }, makeQ: x => this.makeQ(x) });
+    const qz = this.qz = new Quiz($("#qz", b), { src: "kotoba", tm: true, onSetup: () => this.test(), onRun: on => { $("#qSetup", b).hidden = on; }, makeQ: x => this.makeQ(x) });
     $("#qGo", b).onclick = () => { let p = shuffle(vWords()); if (K.count) p = p.slice(0, K.count); qz.start(p); };
   },
   makeQ(x) {
@@ -3210,6 +3237,7 @@ const Kanji = {
     const K = S.kanji, b = this.body(), n = this.cardsOf(K.kind).length;
     b.innerHTML = `<div id="qSetup">${this.kindChips()}<div class="panel glass"><div class="lbl">${esc(t("askAbout"))}</div>${chipsHtml("kdir", [["mix", t("dirMix")], ["read", t("askRead")], ["mean", t("askMean")]], K.dir)}${K.dir === "mix" ? `<div class="lbl" style="margin-top:10px">${esc(t("mixOpt"))}</div>${chipsHtml("kmm", [["0", t("mixNo")], ["1", t("mixYes")]], K.mixMean ? "1" : "0")}` : ""}
       <div class="lbl" style="margin-top:10px">${esc(t("howMany"))}</div><div class="cntrow">${chipsHtml("kcount", [["10", "10"], ["20", "20"], ["30", "30"], ["0", t("all")]], String(K.count))}${cntBox(K.count, [["10", "10"], ["20", "20"], ["30", "30"], ["0", t("all")]])}</div>
+      <div class="lbl" style="margin-top:10px">⏱ Vaqt</div>${chipsHtml("ktm", [["0", "O'chiq"], ["1", "⏱ Vaqtli o'yin"]], String(S.qt))}
       <div class="info">${t("kanjiInfo", this.list().length, KLV[K.level].length)}</div>
       <button class="btn block" id="qGo" type="button" style="margin-top:14px" ${n < 4 ? "disabled" : ""}>${esc(t("startTest"))}</button></div></div><div id="qz"></div>`;
     Mock.bind(b);
@@ -3217,8 +3245,9 @@ const Kanji = {
     bindChips(b, "kdir", v => { K.dir = v; save(); this.test(); });
     bindChips(b, "kmm", v => { K.mixMean = v === "1"; save(); this.test(); });
     bindChips(b, "kcount", v => { K.count = +v; save(); this.test(); });
+    bindChips(b, "ktm", v => { S.qt = +v; save(); this.test(); });
     bindCnt(b, "kcount", n => { K.count = n; save(); });
-    const qz = this.qz = new Quiz($("#qz", b), { src: "kanji", onSetup: () => this.test(), onRun: on => { $("#qSetup", b).hidden = on; }, makeQ: c => this.makeQ(c) });
+    const qz = this.qz = new Quiz($("#qz", b), { src: "kanji", tm: true, onSetup: () => this.test(), onRun: on => { $("#qSetup", b).hidden = on; }, makeQ: c => this.makeQ(c) });
     $("#qGo", b).onclick = () => { let p = shuffle(this.cardsOf(K.kind)); if (K.count) p = p.slice(0, K.count); qz.start(p); };
   },
   makeQ(c) {
