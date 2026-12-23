@@ -1570,6 +1570,21 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
 .tmr.lo i{background:#E5484D}.tmr.lo span{color:#E5484D}
 
 .res .rw.vpi{min-width:0;max-width:none;color:var(--accent);font-weight:700;white-space:nowrap;margin-right:-4px;}
+
+@media (max-width:640px){
+  .res.haspt .vpn{display:none;}
+  .res.haspt .rw.vpi{margin-right:-6px;}
+}
+
+@media (max-width:640px){
+  .res{flex-wrap:wrap;row-gap:2px;column-gap:9px;padding:10px 14px;}
+  .res .rw{max-width:none;}
+  .res .rt{order:5;flex:1 1 100%;padding-left:0;}
+  .res .rt b{font-size:14px;}
+  .res .spk{order:3;margin-left:auto;}
+  .res .pill{order:2;}
+  .res.haspt .rw{font-size:20px;}
+}
 </style>
 </head>
 <body>
@@ -3216,6 +3231,7 @@ function vForms(x) {
   return x._fm;
 }
 
+function vPtH(x) { const t = x.pt[0].replace(/[\[\]〜~]/g, ""); return `<span class="vpn">${esc(t.slice(0, -1))}</span>${esc(t.slice(-1))}`; }
 function vFormsTable(x) {
   const f = vForms(x); if (!f) return "";
   const L = FM_L[lang === "ru" ? "ru" : "uz"];
@@ -3293,7 +3309,7 @@ const Kotoba = {
   list() {
     const ws = vWords(), by = new Map();
     ws.forEach(x => { if (!by.has(x.n)) by.set(x.n, []); by.get(x.n).push(x); });
-    this.body().innerHTML = Array.from(by).map(([n, a]) => `<div class="vgroup">${esc(t("lessonOpt", n, a.length))}</div><div class="vlist glass">${a.map(x => { const m = vMain(x), s = vSub(x); return `<div class="res" data-wid="${x.id}">${x.pt ? `<span class="rw vpi jp">${esc(x.pt[0].replace(/[\[\]〜~]/g, ""))}</span>` : ""}<span class="rw">${esc(m)}${s ? `<small>${esc(s)}</small>` : ""}</span>${x.g ? `<span class="pill vg vg${x.g} vgl">${VG_SHORT[x.g]}</span>` : ""}<span class="rt"><b>${esc(tr(x))}</b><span>${esc(x.rom)}</span></span>${spk(sayOf(x.r), true)}</div>`; }).join("")}</div>`).join("") || `<div class="empty-msg">${esc(t("noCards"))}</div>`;
+    this.body().innerHTML = Array.from(by).map(([n, a]) => `<div class="vgroup">${esc(t("lessonOpt", n, a.length))}</div><div class="vlist glass">${a.map(x => { const m = vMain(x), s = vSub(x); return `<div class="res${x.pt ? " haspt" : ""}" data-wid="${x.id}">${x.pt ? `<span class="rw vpi jp">${vPtH(x)}</span>` : ""}<span class="rw">${esc(m)}${s ? `<small>${esc(s)}</small>` : ""}</span>${x.g ? `<span class="pill vg vg${x.g} vgl">${VG_SHORT[x.g]}</span>` : ""}<span class="rt"><b>${esc(tr(x))}</b><span>${esc(x.rom)}</span></span>${spk(sayOf(x.r), true)}</div>`; }).join("")}</div>`).join("") || `<div class="empty-msg">${esc(t("noCards"))}</div>`;
     $$(".res[data-wid]", this.body()).forEach(r => r.onclick = e => { if (!e.target.closest(".spk")) openWordInfo(VMAP.get(r.dataset.wid)); });
   },
 
@@ -3411,7 +3427,7 @@ function uniSearch(res, q, mode) {
   if (!wh.length && !kh.length) { res.innerHTML = `<div class="empty-msg">${esc(t("noResults", q))}</div>`; return; }
   const head = (ic, n, k) => `<div class="res-head">${ic} ${esc(t("foundN", n))}${n > k ? " · " + esc(t("showingN", k)) : ""}</div>`;
   const fl = lang === "ru" ? "ru" : "uz";
-  const wr = wh.slice(0, lim).map(([x]) => `<div class="res" data-wid="${x.id}" role="button" tabindex="0">${x.pt ? `<span class="rw vpi jp">${esc(x.pt[0].replace(/[\[\]〜~]/g, ""))}</span>` : ""}<span class="rw">${hl(x.w, q)}${x.k ? `<small>${hl(x.r, q)}</small>` : ""}</span><span class="rt"><b>${hl(tr(x), q)}</b><span>${x._ff ? esc(FM_L[fl][x._ff.key] + " · " + x._ff.kana) : hl(x.rom, q)}</span></span><span class="pill">${x.n}</span>${spk(sayOf(x.r), true)}</div>`).join("");
+  const wr = wh.slice(0, lim).map(([x]) => `<div class="res${x.pt ? " haspt" : ""}" data-wid="${x.id}" role="button" tabindex="0">${x.pt ? `<span class="rw vpi jp">${vPtH(x)}</span>` : ""}<span class="rw">${hl(x.w, q)}${x.k ? `<small>${hl(x.r, q)}</small>` : ""}</span><span class="rt"><b>${hl(tr(x), q)}</b><span>${x._ff ? esc(FM_L[fl][x._ff.key] + " · " + x._ff.kana) : hl(x.rom, q)}</span></span><span class="pill">${x.n}</span>${spk(sayOf(x.r), true)}</div>`).join("");
   const kr = kh.slice(0, lim).map(([k, m]) => {
     const w = m.via != null ? k.comp[m.via] : null;
     return `<div class="res" data-i="${k.idx}" role="button" tabindex="0"><span class="rw">${esc(k.k)}</span><span class="rt"><b>${hl(tr(k), q)}</b><span>${hl(readTxt(k), q)}</span>${w ? `<span>${hl(w.w, q)} ${hl(w.r, q)} — ${hl(tr(w), q)}</span>` : ""}</span><span class="pill">N${k.lv}</span></div>`;
