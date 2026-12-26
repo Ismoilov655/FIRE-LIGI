@@ -1585,6 +1585,13 @@ details.ex-hist .mist-row+.mist-row,.ex-hist>.mist-row{margin-top:10px;}
   .res .pill{order:2;}
   .res.haspt .rw{font-size:20px;}
 }
+
+/* mobil: to'liq ekran rejimi - holat paneli va Chiqish tugmasi bir-birini bosmasin */
+@media (max-width:700px){
+.flashfocus,.flashfocus.qz{padding-top:calc(env(safe-area-inset-top) + 66px)!important;padding-bottom:max(16px,env(safe-area-inset-bottom));}
+.flashfocus .ff-x{top:calc(env(safe-area-inset-top) + 10px)!important;right:12px!important;height:44px!important;padding:0 18px!important;border-radius:14px!important;font-size:14px!important;}
+.flashfocus .stats{padding-right:0!important;}
+}
 </style>
 </head>
 <body>
@@ -2837,6 +2844,7 @@ const VPT = {
   "33_8": ["[車に〜]", "[くるまに〜]", "mashinaga ehtiyot bo'lmoq"],
   "33_9": ["[席を〜]", "[せきを〜]", "o'rinni bo'shatmoq"],
   "34_0": ["[歯を〜]", "[はを〜]", "tish tozalamoq"],
+  "34_3": ["[忘れ物に〜]", "[わすれものに〜]", "yo'qotilgan narsani ko'rib qolmoq"],
   "34_4": ["[しょうゆを〜]", "[しょうゆを〜]", "soya sousidan qo'shmoq"],
   "34_5": ["[かぎが〜]", "[かぎが〜]", "kalit topilmoq"],
   "34_6": ["[ネクタイを〜]", "[ネクタイを〜]", "bo'yinbog' taqmoq"],
@@ -3029,9 +3037,6 @@ const VPT = {
   "33_6": ["[値段を〜]", "[ねだんを〜]", "narxni tushirmoq"],
   "33_7": ["[メッセージを〜]", "[メッセージを〜]", "xabarni yetkazmoq"],
   "33_39": ["[電報を〜]", "[でんぽうを〜]", "telegramma jo'natmoq"],
-  "34_1": ["[棚を〜]", "[たなを〜]", "javonni yig'ib yasamoq"],
-  "34_2": ["[紙を〜]", "[かみを〜]", "qog'ozni bukmoq"],
-  "34_7": ["[先生に〜]", "[せんせいに〜]", "ustozga savol bermoq"],
   "34_49": ["[魚を〜]", "[さかなを〜]", "baliqni qaynatmoq"],
   "34_50": ["[肉が〜]", "[にくが〜]", "go'sht qaynamoq"],
   "35_4": ["[お金を〜]", "[おかねを〜]", "pulni yerdan terib olmoq"],
@@ -3144,10 +3149,10 @@ const VG_L = { uz: ["I guruh", "II guruh", "III guruh"], ru: ["I группа", 
 const VG_SHORT = ["", "I", "II", "III"];
 const vgLabel = g => VG_L[lang === "ru" ? "ru" : "uz"][g - 1];
 const FM_L = {
-  uz: { dict: "Lug'at shakli", masu: "Ko'rsatma (ます)", nai: "Inkor (ない)", te: "て-shakl", ta: "O'tgan zamon (た)", tai: "Xohlash (たい)", ba: "Shart (ば)", vol: "Taklif (よう)", pot: "Imkon (られる)" },
-  ru: { dict: "Словарная форма", masu: "Вежливая (ます)", nai: "Отрицание (ない)", te: "て-форма", ta: "Прошедшее (た)", tai: "Желание (たい)", ba: "Условная (ば)", vol: "Волевая (よう)", pot: "Возможность (られる)" }
+  uz: { dict: "Lug'at shakli", masu: "Ko'rsatma (ます)", nai: "Inkor (ない)", te: "て-shakl", ta: "O'tgan zamon (た)", tai: "Xohlash (たい)", ba: "Shart (ば)", vol: "Taklif (よう)", pot: "Imkon (られる)", imp: "Buyruq (命令形)", proh: "Taqiq (禁止形)" },
+  ru: { dict: "Словарная форма", masu: "Вежливая (ます)", nai: "Отрицание (ない)", te: "て-форма", ta: "Прошедшее (た)", tai: "Желание (たい)", ba: "Условная (ば)", vol: "Волевая (よう)", pot: "Возможность (られる)", imp: "Повелительная (命令形)", proh: "Запрет (禁止形)" }
 };
-const FM_KEYS = ["dict", "masu", "nai", "te", "ta", "tai", "ba", "vol", "pot"];
+const FM_KEYS = ["dict", "masu", "nai", "te", "ta", "tai", "ba", "vol", "pot", "imp", "proh"];
 const FM_I = { う: "い", く: "き", ぐ: "ぎ", す: "し", つ: "ち", ぬ: "に", ぶ: "び", む: "み", る: "り" };
 const FM_A = { う: "わ", く: "か", ぐ: "が", す: "さ", つ: "た", ぬ: "な", ぶ: "ば", む: "ま", る: "ら" };
 const FM_E = { う: "え", く: "け", ぐ: "げ", す: "せ", つ: "て", ぬ: "ね", ぶ: "べ", む: "め", る: "れ" };
@@ -3159,18 +3164,18 @@ function vConj(s, g) {
   s = String(s).replace(/\s+/g, ""); const L = s.slice(-1), B = s.slice(0, -1), o = {};
   o.dict = s;
   if (g === 3) {
-    if (/(する|為る)$/.test(s)) { const b = s.slice(0, -2); Object.assign(o, { masu: b + "します", nai: b + "しない", te: b + "して", ta: b + "した", tai: b + "したい", ba: b + "すれば", vol: b + "しよう", pot: b + "できる" }); }
-    else if (/来る$/.test(s)) { const b = s.slice(0, -1); Object.assign(o, { masu: b + "ます", nai: b + "ない", te: b + "て", ta: b + "た", tai: b + "たい", ba: b + "れば", vol: b + "よう", pot: b + "られる" }); }
-    else { const b = s.slice(0, -2); Object.assign(o, { masu: b + "きます", nai: b + "こない", te: b + "きて", ta: b + "きた", tai: b + "きたい", ba: b + "くれば", vol: b + "こよう", pot: b + "こられる" }); }
+    if (/(する|為る)$/.test(s)) { const b = s.slice(0, -2); Object.assign(o, { masu: b + "します", nai: b + "しない", te: b + "して", ta: b + "した", tai: b + "したい", ba: b + "すれば", vol: b + "しよう", pot: b + "できる", imp: b + "しろ", proh: s + "な" }); }
+    else if (/来る$/.test(s)) { const b = s.slice(0, -1); Object.assign(o, { masu: b + "ます", nai: b + "ない", te: b + "て", ta: b + "た", tai: b + "たい", ba: b + "れば", vol: b + "よう", pot: b + "られる", imp: b + "い", proh: s + "な" }); }
+    else { const b = s.slice(0, -2); Object.assign(o, { masu: b + "きます", nai: b + "こない", te: b + "きて", ta: b + "きた", tai: b + "きたい", ba: b + "くれば", vol: b + "こよう", pot: b + "こられる", imp: b + "こい", proh: s + "な" }); }
   } else if (g === 2) {
-    Object.assign(o, { masu: B + "ます", nai: B + "ない", te: B + "て", ta: B + "た", tai: B + "たい", ba: B + "れば", vol: B + "よう", pot: B + "られる" });
+    Object.assign(o, { masu: B + "ます", nai: B + "ない", te: B + "て", ta: B + "た", tai: B + "たい", ba: B + "れば", vol: B + "よう", pot: B + "られる", imp: (s === "くれる" || s === "呉れる") ? s.slice(0,-1) : B + "ろ", proh: s + "な" });
   } else if (g === 1 && FM_I[L]) {
     const kg = FM_KEIGO.test(s), ik = /(いく|行く)$/.test(s) && !/(おもいく|ゆく)$/.test(s);
     let te = FM_TE[L]; if (ik) te = "って";
     const ta = te.replace("て", "た").replace("で", "だ");
     o.masu = B + (kg ? "い" : FM_I[L]) + "ます";
     o.nai = (s === "ある" || s === "有る") ? "ない" : B + FM_A[L] + "ない";
-    o.te = B + te; o.ta = B + ta; o.tai = B + FM_I[L] + "たい"; o.ba = B + FM_E[L] + "ば"; o.vol = B + FM_O[L] + "う"; o.pot = B + FM_E[L] + "る";
+    o.te = B + te; o.ta = B + ta; o.tai = B + FM_I[L] + "たい"; o.ba = B + FM_E[L] + "ば"; o.vol = B + FM_O[L] + "う"; o.pot = B + FM_E[L] + "る"; o.imp = (/(くださる|なさる|いらっしゃる|おっしゃる)$/.test(s)) ? B + "い" : B + FM_E[L]; o.proh = s + "な";
   } else return null;
   if (/(ある|有る|わかる|分かる|できる|出来る|ござる)$/.test(s)) delete o.pot;
   return o;
